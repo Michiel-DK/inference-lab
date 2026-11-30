@@ -1,0 +1,1593 @@
+{
+ "anchor_discrepancies": [],
+ "bootstrap": {
+  "lower_rank": 251,
+  "resamples": 10000,
+  "seed": 19,
+  "upper_rank": 9750
+ },
+ "currency": "hosted in USD; review cost in EUR compared at parity 1 EUR = 1 USD (amendment 7); live rate not checked",
+ "decider": {
+  "call-fields": {
+   "clears_against_comparator_only": [],
+   "default": "local",
+   "flips_to_hosted": []
+  },
+  "email-triage": {
+   "clears_against_comparator_only": [
+    "hosted-claude-sonnet-5-5",
+    "hosted-claude-opus-5-5"
+   ],
+   "default": "local",
+   "flips_to_hosted": []
+  },
+  "recap": {
+   "clears_against_comparator_only": [],
+   "default": "local",
+   "flips_to_hosted": []
+  }
+ },
+ "exams_with_crossover_vs_comparator": [
+  "call-fields",
+  "email-triage"
+ ],
+ "inputs": {
+  "calib4-gemma-4-e4b-it-qat-mixed": {
+   "path": "results/calib4-gemma-4-e4b-it-qat-mixed.json",
+   "sha256": "9d91eef194c146a0ad6e6415d040cb7dd6e766fa2df9acb77df603e3a835f87e"
+  },
+  "champion-e4b-8bit": {
+   "path": "results/champion-e4b-8bit.json",
+   "sha256": "4c5b4aec7bf5bb451a0698521b34262d3fa7a6faa7219d8e2c2952a7c4144367"
+  },
+  "hosted-claude-haiku-5-5": {
+   "path": "results/hosted-claude-haiku-5-5.json",
+   "sha256": "a3f13b9915b018ff904f8fdcc6dd58b38d99aa5b1b47981cbb9ab1586345615a"
+  },
+  "hosted-claude-opus-5-5": {
+   "path": "results/hosted-claude-opus-5-5.json",
+   "sha256": "d45c356cd3adacc739615fa7d496a32acd6f64de2879c0f37a7e3f7edcbec374"
+  },
+  "hosted-claude-sonnet-5-5": {
+   "path": "results/hosted-claude-sonnet-5-5.json",
+   "sha256": "f41b0279295c4e014e5c6c792e1a6047f183ceeef649b74bffee499861d29e6c"
+  }
+ },
+ "kill1_discrepancies": [],
+ "kill2_fires": false,
+ "lane": "cost-per-correct",
+ "ledger": {
+  "missing_from_live_file": [],
+  "path": "/Users/michieldekoninck/code/Michiel-DK/repo-radar/data/prices/ledger.tsv",
+  "rows": {
+   "haiku": {
+    "completion_per_m": 0.5,
+    "date": "2026-11-30",
+    "id": "anthropic/claude-haiku-5.5",
+    "prompt_per_m": 0.1
+   },
+   "opus": {
+    "completion_per_m": 20.0,
+    "date": "2026-11-30",
+    "id": "anthropic/claude-opus-5.5",
+    "prompt_per_m": 4.0
+   },
+   "sonnet": {
+    "completion_per_m": 10.0,
+    "date": "2026-11-30",
+    "id": "anthropic/claude-sonnet-5.5",
+    "prompt_per_m": 2.0
+   }
+  },
+  "sha256_at_build": "c3c195911ba05518896ff87e7c255c1190501f814097b5794d7a26ffa65a4fde",
+  "tag": "(ledger 2026-11-30)"
+ },
+ "metered_tag": "(metered 9 Nov)",
+ "pairs": [
+  {
+   "P_local_over_N": 0.8,
+   "ci95": [
+    0,
+    6
+   ],
+   "decided_by_construction": false,
+   "dpass": 3,
+   "dpass_per_sit": [
+    3,
+    2,
+    3
+   ],
+   "dpass_sit_span": 1,
+   "exam": "email-triage",
+   "excludes_zero": false,
+   "hosted": "hosted-claude-haiku-5-5",
+   "hosted_input_tokens_per_case": 343.25,
+   "hosted_output_tokens_per_case": 40.9,
+   "hosted_pass": 19,
+   "hosted_single_sit": false,
+   "hosted_usd_for_exam_metered": 0.0010955,
+   "hosted_wins": 3,
+   "ledger_vs_metered": 0.0,
+   "local": "champion-e4b-8bit",
+   "local_pass": 16,
+   "local_wins": 0,
+   "n": 20,
+   "r_star_per_correct_usd_metered": 0.0002921333334,
+   "r_star_usd_ledger": 0.0003651666667,
+   "r_star_usd_metered": 0.0003651666667,
+   "role": "comparator",
+   "sweep": [
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.0510955,
+     "local_total_plus_unpriced": 0.2,
+     "r_eur": 0.05
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.1010955,
+     "local_total_plus_unpriced": 0.4,
+     "r_eur": 0.1
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.2510955,
+     "local_total_plus_unpriced": 1.0,
+     "r_eur": 0.25
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.5010955,
+     "local_total_plus_unpriced": 2.0,
+     "r_eur": 0.5
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 1.0010955,
+     "local_total_plus_unpriced": 4.0,
+     "r_eur": 1.0
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 2.0010955,
+     "local_total_plus_unpriced": 8.0,
+     "r_eur": 2.0
+    }
+   ]
+  },
+  {
+   "P_local_over_N": 0.6842105263,
+   "ci95": [
+    -3,
+    7
+   ],
+   "decided_by_construction": false,
+   "dpass": 2,
+   "dpass_per_sit": [
+    0,
+    2,
+    2
+   ],
+   "dpass_sit_span": 2,
+   "exam": "call-fields",
+   "excludes_zero": false,
+   "hosted": "hosted-claude-haiku-5-5",
+   "hosted_input_tokens_per_case": 4511.526316,
+   "hosted_output_tokens_per_case": 451.6666667,
+   "hosted_pass": 15,
+   "hosted_single_sit": false,
+   "hosted_usd_for_exam_metered": 0.01286273333,
+   "hosted_wins": 4,
+   "ledger_vs_metered": 0.0,
+   "local": "champion-e4b-8bit",
+   "local_pass": 13,
+   "local_wins": 2,
+   "n": 19,
+   "r_star_per_correct_usd_metered": 0.004400408772,
+   "r_star_usd_ledger": 0.006431366667,
+   "r_star_usd_metered": 0.006431366667,
+   "role": "comparator",
+   "sweep": [
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.2128627333,
+     "local_total_plus_unpriced": 0.3,
+     "r_eur": 0.05
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.4128627333,
+     "local_total_plus_unpriced": 0.6,
+     "r_eur": 0.1
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 1.012862733,
+     "local_total_plus_unpriced": 1.5,
+     "r_eur": 0.25
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 2.012862733,
+     "local_total_plus_unpriced": 3.0,
+     "r_eur": 0.5
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 4.012862733,
+     "local_total_plus_unpriced": 6.0,
+     "r_eur": 1.0
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 8.012862733,
+     "local_total_plus_unpriced": 12.0,
+     "r_eur": 2.0
+    }
+   ]
+  },
+  {
+   "P_local_over_N": 0.75,
+   "ci95": [
+    -10,
+    -2
+   ],
+   "decided_by_construction": true,
+   "dpass": -6,
+   "dpass_per_sit": [
+    -5,
+    -7,
+    -6
+   ],
+   "dpass_sit_span": 2,
+   "exam": "recap",
+   "excludes_zero": true,
+   "hosted": "hosted-claude-haiku-5-5",
+   "hosted_input_tokens_per_case": 1754.125,
+   "hosted_output_tokens_per_case": 433.6666667,
+   "hosted_pass": 6,
+   "hosted_single_sit": false,
+   "hosted_usd_for_exam_metered": 0.006275933333,
+   "hosted_wins": 0,
+   "ledger_vs_metered": null,
+   "local": "champion-e4b-8bit",
+   "local_pass": 12,
+   "local_wins": 6,
+   "n": 16,
+   "r_star_per_correct_usd_metered": null,
+   "r_star_usd_ledger": null,
+   "r_star_usd_metered": null,
+   "role": "comparator",
+   "sweep": [
+    {
+     "cheaper": "local*",
+     "hosted_total": 0.5062759333,
+     "local_total_plus_unpriced": 0.2,
+     "r_eur": 0.05
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 1.006275933,
+     "local_total_plus_unpriced": 0.4,
+     "r_eur": 0.1
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 2.506275933,
+     "local_total_plus_unpriced": 1.0,
+     "r_eur": 0.25
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 5.006275933,
+     "local_total_plus_unpriced": 2.0,
+     "r_eur": 0.5
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 10.00627593,
+     "local_total_plus_unpriced": 4.0,
+     "r_eur": 1.0
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 20.00627593,
+     "local_total_plus_unpriced": 8.0,
+     "r_eur": 2.0
+    }
+   ]
+  },
+  {
+   "P_local_over_N": 0.85,
+   "ci95": [
+    -2,
+    6
+   ],
+   "decided_by_construction": false,
+   "dpass": 2,
+   "dpass_per_sit": [
+    2,
+    1,
+    2
+   ],
+   "dpass_sit_span": 1,
+   "exam": "email-triage",
+   "excludes_zero": false,
+   "hosted": "hosted-claude-haiku-5-5",
+   "hosted_input_tokens_per_case": 343.25,
+   "hosted_output_tokens_per_case": 40.9,
+   "hosted_pass": 19,
+   "hosted_single_sit": false,
+   "hosted_usd_for_exam_metered": 0.0010955,
+   "hosted_wins": 3,
+   "ledger_vs_metered": 0.0,
+   "local": "calib4-gemma-4-e4b-it-qat-mixed",
+   "local_pass": 17,
+   "local_wins": 1,
+   "n": 20,
+   "r_star_per_correct_usd_metered": 0.0004655875,
+   "r_star_usd_ledger": 0.00054775,
+   "r_star_usd_metered": 0.00054775,
+   "role": "best local (decider)",
+   "sweep": [
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.0510955,
+     "local_total_plus_unpriced": 0.15,
+     "r_eur": 0.05
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.1010955,
+     "local_total_plus_unpriced": 0.3,
+     "r_eur": 0.1
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.2510955,
+     "local_total_plus_unpriced": 0.75,
+     "r_eur": 0.25
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.5010955,
+     "local_total_plus_unpriced": 1.5,
+     "r_eur": 0.5
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 1.0010955,
+     "local_total_plus_unpriced": 3.0,
+     "r_eur": 1.0
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 2.0010955,
+     "local_total_plus_unpriced": 6.0,
+     "r_eur": 2.0
+    }
+   ]
+  },
+  {
+   "P_local_over_N": 0.7368421053,
+   "ci95": [
+    -3,
+    5
+   ],
+   "decided_by_construction": false,
+   "dpass": 1,
+   "dpass_per_sit": [
+    -1,
+    1,
+    1
+   ],
+   "dpass_sit_span": 2,
+   "exam": "call-fields",
+   "excludes_zero": false,
+   "hosted": "hosted-claude-haiku-5-5",
+   "hosted_input_tokens_per_case": 4511.526316,
+   "hosted_output_tokens_per_case": 451.6666667,
+   "hosted_pass": 15,
+   "hosted_single_sit": false,
+   "hosted_usd_for_exam_metered": 0.01286273333,
+   "hosted_wins": 3,
+   "ledger_vs_metered": 0.0,
+   "local": "calib4-gemma-4-e4b-it-qat-mixed",
+   "local_pass": 14,
+   "local_wins": 2,
+   "n": 19,
+   "r_star_per_correct_usd_metered": 0.009477803506,
+   "r_star_usd_ledger": 0.01286273333,
+   "r_star_usd_metered": 0.01286273333,
+   "role": "best local (decider)",
+   "sweep": [
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.2128627333,
+     "local_total_plus_unpriced": 0.25,
+     "r_eur": 0.05
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.4128627333,
+     "local_total_plus_unpriced": 0.5,
+     "r_eur": 0.1
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 1.012862733,
+     "local_total_plus_unpriced": 1.25,
+     "r_eur": 0.25
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 2.012862733,
+     "local_total_plus_unpriced": 2.5,
+     "r_eur": 0.5
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 4.012862733,
+     "local_total_plus_unpriced": 5.0,
+     "r_eur": 1.0
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 8.012862733,
+     "local_total_plus_unpriced": 10.0,
+     "r_eur": 2.0
+    }
+   ]
+  },
+  {
+   "P_local_over_N": 0.75,
+   "ci95": [
+    -10,
+    -2
+   ],
+   "decided_by_construction": true,
+   "dpass": -6,
+   "dpass_per_sit": [
+    -5,
+    -7,
+    -6
+   ],
+   "dpass_sit_span": 2,
+   "exam": "recap",
+   "excludes_zero": true,
+   "hosted": "hosted-claude-haiku-5-5",
+   "hosted_input_tokens_per_case": 1754.125,
+   "hosted_output_tokens_per_case": 433.6666667,
+   "hosted_pass": 6,
+   "hosted_single_sit": false,
+   "hosted_usd_for_exam_metered": 0.006275933333,
+   "hosted_wins": 0,
+   "ledger_vs_metered": null,
+   "local": "calib4-gemma-4-e4b-it-qat-mixed",
+   "local_pass": 12,
+   "local_wins": 6,
+   "n": 16,
+   "r_star_per_correct_usd_metered": null,
+   "r_star_usd_ledger": null,
+   "r_star_usd_metered": null,
+   "role": "best local (decider)",
+   "sweep": [
+    {
+     "cheaper": "local*",
+     "hosted_total": 0.5062759333,
+     "local_total_plus_unpriced": 0.2,
+     "r_eur": 0.05
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 1.006275933,
+     "local_total_plus_unpriced": 0.4,
+     "r_eur": 0.1
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 2.506275933,
+     "local_total_plus_unpriced": 1.0,
+     "r_eur": 0.25
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 5.006275933,
+     "local_total_plus_unpriced": 2.0,
+     "r_eur": 0.5
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 10.00627593,
+     "local_total_plus_unpriced": 4.0,
+     "r_eur": 1.0
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 20.00627593,
+     "local_total_plus_unpriced": 8.0,
+     "r_eur": 2.0
+    }
+   ]
+  },
+  {
+   "P_local_over_N": 0.8,
+   "ci95": [
+    1,
+    8
+   ],
+   "decided_by_construction": false,
+   "dpass": 4,
+   "exam": "email-triage",
+   "excludes_zero": true,
+   "hosted": "hosted-claude-sonnet-5-5",
+   "hosted_input_tokens_per_case": 343.25,
+   "hosted_output_tokens_per_case": 43.25,
+   "hosted_pass": 20,
+   "hosted_single_sit": true,
+   "hosted_usd_for_exam_metered": 0.02238,
+   "hosted_wins": 4,
+   "ledger_vs_metered": 0.0,
+   "local": "champion-e4b-8bit",
+   "local_pass": 16,
+   "local_wins": 0,
+   "n": 20,
+   "r_star_per_correct_usd_metered": 0.004476,
+   "r_star_usd_ledger": 0.005595,
+   "r_star_usd_metered": 0.005595,
+   "role": "comparator",
+   "sweep": [
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.02238,
+     "local_total_plus_unpriced": 0.2,
+     "r_eur": 0.05
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.02238,
+     "local_total_plus_unpriced": 0.4,
+     "r_eur": 0.1
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.02238,
+     "local_total_plus_unpriced": 1.0,
+     "r_eur": 0.25
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.02238,
+     "local_total_plus_unpriced": 2.0,
+     "r_eur": 0.5
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.02238,
+     "local_total_plus_unpriced": 4.0,
+     "r_eur": 1.0
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.02238,
+     "local_total_plus_unpriced": 8.0,
+     "r_eur": 2.0
+    }
+   ]
+  },
+  {
+   "P_local_over_N": 0.6842105263,
+   "ci95": [
+    0,
+    8
+   ],
+   "decided_by_construction": false,
+   "dpass": 4,
+   "exam": "call-fields",
+   "excludes_zero": false,
+   "hosted": "hosted-claude-sonnet-5-5",
+   "hosted_input_tokens_per_case": 4511.526316,
+   "hosted_output_tokens_per_case": 280.5789474,
+   "hosted_pass": 17,
+   "hosted_single_sit": true,
+   "hosted_usd_for_exam_metered": 0.2247480001,
+   "hosted_wins": 5,
+   "ledger_vs_metered": 0.0,
+   "local": "champion-e4b-8bit",
+   "local_pass": 13,
+   "local_wins": 1,
+   "n": 19,
+   "r_star_per_correct_usd_metered": 0.03844373686,
+   "r_star_usd_ledger": 0.05618700002,
+   "r_star_usd_metered": 0.05618700002,
+   "role": "comparator",
+   "sweep": [
+    {
+     "cheaper": "local*",
+     "hosted_total": 0.3247480001,
+     "local_total_plus_unpriced": 0.3,
+     "r_eur": 0.05
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.4247480001,
+     "local_total_plus_unpriced": 0.6,
+     "r_eur": 0.1
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.7247480001,
+     "local_total_plus_unpriced": 1.5,
+     "r_eur": 0.25
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 1.224748,
+     "local_total_plus_unpriced": 3.0,
+     "r_eur": 0.5
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 2.224748,
+     "local_total_plus_unpriced": 6.0,
+     "r_eur": 1.0
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 4.224748,
+     "local_total_plus_unpriced": 12.0,
+     "r_eur": 2.0
+    }
+   ]
+  },
+  {
+   "P_local_over_N": 0.75,
+   "ci95": [
+    -9,
+    -2
+   ],
+   "decided_by_construction": true,
+   "dpass": -5,
+   "exam": "recap",
+   "excludes_zero": true,
+   "hosted": "hosted-claude-sonnet-5-5",
+   "hosted_input_tokens_per_case": 1754.125,
+   "hosted_output_tokens_per_case": 218.125,
+   "hosted_pass": 7,
+   "hosted_single_sit": true,
+   "hosted_usd_for_exam_metered": 0.091032,
+   "hosted_wins": 0,
+   "ledger_vs_metered": null,
+   "local": "champion-e4b-8bit",
+   "local_pass": 12,
+   "local_wins": 5,
+   "n": 16,
+   "r_star_per_correct_usd_metered": null,
+   "r_star_usd_ledger": null,
+   "r_star_usd_metered": null,
+   "role": "comparator",
+   "sweep": [
+    {
+     "cheaper": "local*",
+     "hosted_total": 0.541032,
+     "local_total_plus_unpriced": 0.2,
+     "r_eur": 0.05
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 0.991032,
+     "local_total_plus_unpriced": 0.4,
+     "r_eur": 0.1
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 2.341032,
+     "local_total_plus_unpriced": 1.0,
+     "r_eur": 0.25
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 4.591032,
+     "local_total_plus_unpriced": 2.0,
+     "r_eur": 0.5
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 9.091032,
+     "local_total_plus_unpriced": 4.0,
+     "r_eur": 1.0
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 18.091032,
+     "local_total_plus_unpriced": 8.0,
+     "r_eur": 2.0
+    }
+   ]
+  },
+  {
+   "P_local_over_N": 0.85,
+   "ci95": [
+    0,
+    6
+   ],
+   "decided_by_construction": false,
+   "dpass": 3,
+   "exam": "email-triage",
+   "excludes_zero": false,
+   "hosted": "hosted-claude-sonnet-5-5",
+   "hosted_input_tokens_per_case": 343.25,
+   "hosted_output_tokens_per_case": 43.25,
+   "hosted_pass": 20,
+   "hosted_single_sit": true,
+   "hosted_usd_for_exam_metered": 0.02238,
+   "hosted_wins": 3,
+   "ledger_vs_metered": 0.0,
+   "local": "calib4-gemma-4-e4b-it-qat-mixed",
+   "local_pass": 17,
+   "local_wins": 0,
+   "n": 20,
+   "r_star_per_correct_usd_metered": 0.006341,
+   "r_star_usd_ledger": 0.00746,
+   "r_star_usd_metered": 0.00746,
+   "role": "best local (decider)",
+   "sweep": [
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.02238,
+     "local_total_plus_unpriced": 0.15,
+     "r_eur": 0.05
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.02238,
+     "local_total_plus_unpriced": 0.3,
+     "r_eur": 0.1
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.02238,
+     "local_total_plus_unpriced": 0.75,
+     "r_eur": 0.25
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.02238,
+     "local_total_plus_unpriced": 1.5,
+     "r_eur": 0.5
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.02238,
+     "local_total_plus_unpriced": 3.0,
+     "r_eur": 1.0
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.02238,
+     "local_total_plus_unpriced": 6.0,
+     "r_eur": 2.0
+    }
+   ]
+  },
+  {
+   "P_local_over_N": 0.7368421053,
+   "ci95": [
+    0,
+    6
+   ],
+   "decided_by_construction": false,
+   "dpass": 3,
+   "exam": "call-fields",
+   "excludes_zero": false,
+   "hosted": "hosted-claude-sonnet-5-5",
+   "hosted_input_tokens_per_case": 4511.526316,
+   "hosted_output_tokens_per_case": 280.5789474,
+   "hosted_pass": 17,
+   "hosted_single_sit": true,
+   "hosted_usd_for_exam_metered": 0.2247480001,
+   "hosted_wins": 3,
+   "ledger_vs_metered": 0.0,
+   "local": "calib4-gemma-4-e4b-it-qat-mixed",
+   "local_pass": 14,
+   "local_wins": 0,
+   "n": 19,
+   "r_star_per_correct_usd_metered": 0.05520126318,
+   "r_star_usd_ledger": 0.07491600003,
+   "r_star_usd_metered": 0.07491600003,
+   "role": "best local (decider)",
+   "sweep": [
+    {
+     "cheaper": "local*",
+     "hosted_total": 0.3247480001,
+     "local_total_plus_unpriced": 0.25,
+     "r_eur": 0.05
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.4247480001,
+     "local_total_plus_unpriced": 0.5,
+     "r_eur": 0.1
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.7247480001,
+     "local_total_plus_unpriced": 1.25,
+     "r_eur": 0.25
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 1.224748,
+     "local_total_plus_unpriced": 2.5,
+     "r_eur": 0.5
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 2.224748,
+     "local_total_plus_unpriced": 5.0,
+     "r_eur": 1.0
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 4.224748,
+     "local_total_plus_unpriced": 10.0,
+     "r_eur": 2.0
+    }
+   ]
+  },
+  {
+   "P_local_over_N": 0.75,
+   "ci95": [
+    -9,
+    -2
+   ],
+   "decided_by_construction": true,
+   "dpass": -5,
+   "exam": "recap",
+   "excludes_zero": true,
+   "hosted": "hosted-claude-sonnet-5-5",
+   "hosted_input_tokens_per_case": 1754.125,
+   "hosted_output_tokens_per_case": 218.125,
+   "hosted_pass": 7,
+   "hosted_single_sit": true,
+   "hosted_usd_for_exam_metered": 0.091032,
+   "hosted_wins": 0,
+   "ledger_vs_metered": null,
+   "local": "calib4-gemma-4-e4b-it-qat-mixed",
+   "local_pass": 12,
+   "local_wins": 5,
+   "n": 16,
+   "r_star_per_correct_usd_metered": null,
+   "r_star_usd_ledger": null,
+   "r_star_usd_metered": null,
+   "role": "best local (decider)",
+   "sweep": [
+    {
+     "cheaper": "local*",
+     "hosted_total": 0.541032,
+     "local_total_plus_unpriced": 0.2,
+     "r_eur": 0.05
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 0.991032,
+     "local_total_plus_unpriced": 0.4,
+     "r_eur": 0.1
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 2.341032,
+     "local_total_plus_unpriced": 1.0,
+     "r_eur": 0.25
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 4.591032,
+     "local_total_plus_unpriced": 2.0,
+     "r_eur": 0.5
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 9.091032,
+     "local_total_plus_unpriced": 4.0,
+     "r_eur": 1.0
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 18.091032,
+     "local_total_plus_unpriced": 8.0,
+     "r_eur": 2.0
+    }
+   ]
+  },
+  {
+   "P_local_over_N": 0.8,
+   "ci95": [
+    1,
+    8
+   ],
+   "decided_by_construction": false,
+   "dpass": 4,
+   "exam": "email-triage",
+   "excludes_zero": true,
+   "hosted": "hosted-claude-opus-5-5",
+   "hosted_input_tokens_per_case": 343.25,
+   "hosted_output_tokens_per_case": 68.75,
+   "hosted_pass": 20,
+   "hosted_single_sit": true,
+   "hosted_usd_for_exam_metered": 0.05496,
+   "hosted_wins": 4,
+   "ledger_vs_metered": 0.0,
+   "local": "champion-e4b-8bit",
+   "local_pass": 16,
+   "local_wins": 0,
+   "n": 20,
+   "r_star_per_correct_usd_metered": 0.010992,
+   "r_star_usd_ledger": 0.01374,
+   "r_star_usd_metered": 0.01374,
+   "role": "comparator",
+   "sweep": [
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.05496,
+     "local_total_plus_unpriced": 0.2,
+     "r_eur": 0.05
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.05496,
+     "local_total_plus_unpriced": 0.4,
+     "r_eur": 0.1
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.05496,
+     "local_total_plus_unpriced": 1.0,
+     "r_eur": 0.25
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.05496,
+     "local_total_plus_unpriced": 2.0,
+     "r_eur": 0.5
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.05496,
+     "local_total_plus_unpriced": 4.0,
+     "r_eur": 1.0
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.05496,
+     "local_total_plus_unpriced": 8.0,
+     "r_eur": 2.0
+    }
+   ]
+  },
+  {
+   "P_local_over_N": 0.6842105263,
+   "ci95": [
+    -3,
+    5
+   ],
+   "decided_by_construction": false,
+   "dpass": 1,
+   "exam": "call-fields",
+   "excludes_zero": false,
+   "hosted": "hosted-claude-opus-5-5",
+   "hosted_input_tokens_per_case": 4511.526316,
+   "hosted_output_tokens_per_case": 247.2631579,
+   "hosted_pass": 14,
+   "hosted_single_sit": true,
+   "hosted_usd_for_exam_metered": 0.436836,
+   "hosted_wins": 3,
+   "ledger_vs_metered": 0.0,
+   "local": "champion-e4b-8bit",
+   "local_pass": 13,
+   "local_wins": 2,
+   "n": 19,
+   "r_star_per_correct_usd_metered": 0.2988877895,
+   "r_star_usd_ledger": 0.436836,
+   "r_star_usd_metered": 0.436836,
+   "role": "comparator",
+   "sweep": [
+    {
+     "cheaper": "local*",
+     "hosted_total": 0.686836,
+     "local_total_plus_unpriced": 0.3,
+     "r_eur": 0.05
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 0.936836,
+     "local_total_plus_unpriced": 0.6,
+     "r_eur": 0.1
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 1.686836,
+     "local_total_plus_unpriced": 1.5,
+     "r_eur": 0.25
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 2.936836,
+     "local_total_plus_unpriced": 3.0,
+     "r_eur": 0.5
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 5.436836,
+     "local_total_plus_unpriced": 6.0,
+     "r_eur": 1.0
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 10.436836,
+     "local_total_plus_unpriced": 12.0,
+     "r_eur": 2.0
+    }
+   ]
+  },
+  {
+   "P_local_over_N": 0.75,
+   "ci95": [
+    -10,
+    -2
+   ],
+   "decided_by_construction": true,
+   "dpass": -6,
+   "exam": "recap",
+   "excludes_zero": true,
+   "hosted": "hosted-claude-opus-5-5",
+   "hosted_input_tokens_per_case": 1754.125,
+   "hosted_output_tokens_per_case": 388.6875,
+   "hosted_pass": 6,
+   "hosted_single_sit": true,
+   "hosted_usd_for_exam_metered": 0.236644,
+   "hosted_wins": 0,
+   "ledger_vs_metered": null,
+   "local": "champion-e4b-8bit",
+   "local_pass": 12,
+   "local_wins": 6,
+   "n": 16,
+   "r_star_per_correct_usd_metered": null,
+   "r_star_usd_ledger": null,
+   "r_star_usd_metered": null,
+   "role": "comparator",
+   "sweep": [
+    {
+     "cheaper": "local*",
+     "hosted_total": 0.736644,
+     "local_total_plus_unpriced": 0.2,
+     "r_eur": 0.05
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 1.236644,
+     "local_total_plus_unpriced": 0.4,
+     "r_eur": 0.1
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 2.736644,
+     "local_total_plus_unpriced": 1.0,
+     "r_eur": 0.25
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 5.236644,
+     "local_total_plus_unpriced": 2.0,
+     "r_eur": 0.5
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 10.236644,
+     "local_total_plus_unpriced": 4.0,
+     "r_eur": 1.0
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 20.236644,
+     "local_total_plus_unpriced": 8.0,
+     "r_eur": 2.0
+    }
+   ]
+  },
+  {
+   "P_local_over_N": 0.85,
+   "ci95": [
+    0,
+    6
+   ],
+   "decided_by_construction": false,
+   "dpass": 3,
+   "exam": "email-triage",
+   "excludes_zero": false,
+   "hosted": "hosted-claude-opus-5-5",
+   "hosted_input_tokens_per_case": 343.25,
+   "hosted_output_tokens_per_case": 68.75,
+   "hosted_pass": 20,
+   "hosted_single_sit": true,
+   "hosted_usd_for_exam_metered": 0.05496,
+   "hosted_wins": 3,
+   "ledger_vs_metered": 0.0,
+   "local": "calib4-gemma-4-e4b-it-qat-mixed",
+   "local_pass": 17,
+   "local_wins": 0,
+   "n": 20,
+   "r_star_per_correct_usd_metered": 0.015572,
+   "r_star_usd_ledger": 0.01832,
+   "r_star_usd_metered": 0.01832,
+   "role": "best local (decider)",
+   "sweep": [
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.05496,
+     "local_total_plus_unpriced": 0.15,
+     "r_eur": 0.05
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.05496,
+     "local_total_plus_unpriced": 0.3,
+     "r_eur": 0.1
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.05496,
+     "local_total_plus_unpriced": 0.75,
+     "r_eur": 0.25
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.05496,
+     "local_total_plus_unpriced": 1.5,
+     "r_eur": 0.5
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.05496,
+     "local_total_plus_unpriced": 3.0,
+     "r_eur": 1.0
+    },
+    {
+     "cheaper": "hosted",
+     "hosted_total": 0.05496,
+     "local_total_plus_unpriced": 6.0,
+     "r_eur": 2.0
+    }
+   ]
+  },
+  {
+   "P_local_over_N": 0.7368421053,
+   "ci95": [
+    -5,
+    5
+   ],
+   "decided_by_construction": false,
+   "dpass": 0,
+   "exam": "call-fields",
+   "excludes_zero": false,
+   "hosted": "hosted-claude-opus-5-5",
+   "hosted_input_tokens_per_case": 4511.526316,
+   "hosted_output_tokens_per_case": 247.2631579,
+   "hosted_pass": 14,
+   "hosted_single_sit": true,
+   "hosted_usd_for_exam_metered": 0.436836,
+   "hosted_wins": 3,
+   "ledger_vs_metered": null,
+   "local": "calib4-gemma-4-e4b-it-qat-mixed",
+   "local_pass": 14,
+   "local_wins": 3,
+   "n": 19,
+   "r_star_per_correct_usd_metered": null,
+   "r_star_usd_ledger": null,
+   "r_star_usd_metered": null,
+   "role": "best local (decider)",
+   "sweep": [
+    {
+     "cheaper": "local*",
+     "hosted_total": 0.686836,
+     "local_total_plus_unpriced": 0.25,
+     "r_eur": 0.05
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 0.936836,
+     "local_total_plus_unpriced": 0.5,
+     "r_eur": 0.1
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 1.686836,
+     "local_total_plus_unpriced": 1.25,
+     "r_eur": 0.25
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 2.936836,
+     "local_total_plus_unpriced": 2.5,
+     "r_eur": 0.5
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 5.436836,
+     "local_total_plus_unpriced": 5.0,
+     "r_eur": 1.0
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 10.436836,
+     "local_total_plus_unpriced": 10.0,
+     "r_eur": 2.0
+    }
+   ]
+  },
+  {
+   "P_local_over_N": 0.75,
+   "ci95": [
+    -10,
+    -2
+   ],
+   "decided_by_construction": true,
+   "dpass": -6,
+   "exam": "recap",
+   "excludes_zero": true,
+   "hosted": "hosted-claude-opus-5-5",
+   "hosted_input_tokens_per_case": 1754.125,
+   "hosted_output_tokens_per_case": 388.6875,
+   "hosted_pass": 6,
+   "hosted_single_sit": true,
+   "hosted_usd_for_exam_metered": 0.236644,
+   "hosted_wins": 0,
+   "ledger_vs_metered": null,
+   "local": "calib4-gemma-4-e4b-it-qat-mixed",
+   "local_pass": 12,
+   "local_wins": 6,
+   "n": 16,
+   "r_star_per_correct_usd_metered": null,
+   "r_star_usd_ledger": null,
+   "r_star_usd_metered": null,
+   "role": "best local (decider)",
+   "sweep": [
+    {
+     "cheaper": "local*",
+     "hosted_total": 0.736644,
+     "local_total_plus_unpriced": 0.2,
+     "r_eur": 0.05
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 1.236644,
+     "local_total_plus_unpriced": 0.4,
+     "r_eur": 0.1
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 2.736644,
+     "local_total_plus_unpriced": 1.0,
+     "r_eur": 0.25
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 5.236644,
+     "local_total_plus_unpriced": 2.0,
+     "r_eur": 0.5
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 10.236644,
+     "local_total_plus_unpriced": 4.0,
+     "r_eur": 1.0
+    },
+    {
+     "cheaper": "local*",
+     "hosted_total": 20.236644,
+     "local_total_plus_unpriced": 8.0,
+     "r_eur": 2.0
+    }
+   ]
+  }
+ ],
+ "pareto": [
+  {
+   "exams": {
+    "call-fields": {
+     "input_tokens_per_case": 4511.526316,
+     "majority_pass": 15,
+     "n": 19,
+     "output_tokens_per_case": 451.6666667,
+     "pass_per_sit": [
+      13,
+      15,
+      15
+     ],
+     "range": 2,
+     "usd_per_case_ledger": 0.0006769859649,
+     "usd_per_case_metered": 0.0006769859649
+    },
+    "email-triage": {
+     "input_tokens_per_case": 343.25,
+     "majority_pass": 19,
+     "n": 20,
+     "output_tokens_per_case": 40.9,
+     "pass_per_sit": [
+      19,
+      18,
+      19
+     ],
+     "range": 1,
+     "usd_per_case_ledger": 5.4775e-05,
+     "usd_per_case_metered": 5.4775e-05
+    },
+    "recap": {
+     "input_tokens_per_case": 1754.125,
+     "majority_pass": 6,
+     "n": 16,
+     "output_tokens_per_case": 433.6666667,
+     "pass_per_sit": [
+      7,
+      5,
+      6
+     ],
+     "range": 2,
+     "usd_per_case_ledger": 0.0003922458333,
+     "usd_per_case_metered": 0.0003922458333
+    },
+    "total": {
+     "input_tokens_per_case": 2193.636364,
+     "majority_pass": 40,
+     "n": 55,
+     "output_tokens_per_case": 297.0606061,
+     "pass_per_sit": [
+      39,
+      38,
+      40
+     ],
+     "range": 2,
+     "usd_per_case_ledger": 0.0003678939394,
+     "usd_per_case_metered": 0.0003678939394
+    }
+   },
+   "kind": "hosted",
+   "row": "hosted-claude-haiku-5-5",
+   "single_sit": false,
+   "sits": 3
+  },
+  {
+   "exams": {
+    "call-fields": {
+     "input_tokens_per_case": 4511.526316,
+     "majority_pass": 17,
+     "n": 19,
+     "output_tokens_per_case": 280.5789474,
+     "pass_per_sit": [
+      17
+     ],
+     "range": 0,
+     "usd_per_case_ledger": 0.01182884211,
+     "usd_per_case_metered": 0.01182884211
+    },
+    "email-triage": {
+     "input_tokens_per_case": 343.25,
+     "majority_pass": 20,
+     "n": 20,
+     "output_tokens_per_case": 43.25,
+     "pass_per_sit": [
+      20
+     ],
+     "range": 0,
+     "usd_per_case_ledger": 0.001119,
+     "usd_per_case_metered": 0.001119
+    },
+    "recap": {
+     "input_tokens_per_case": 1754.125,
+     "majority_pass": 7,
+     "n": 16,
+     "output_tokens_per_case": 218.125,
+     "pass_per_sit": [
+      7
+     ],
+     "range": 0,
+     "usd_per_case_ledger": 0.0056895,
+     "usd_per_case_metered": 0.0056895
+    },
+    "total": {
+     "input_tokens_per_case": 2193.636364,
+     "majority_pass": 44,
+     "n": 55,
+     "output_tokens_per_case": 176.1090909,
+     "pass_per_sit": [
+      44
+     ],
+     "range": 0,
+     "usd_per_case_ledger": 0.006148363636,
+     "usd_per_case_metered": 0.006148363636
+    }
+   },
+   "kind": "hosted",
+   "row": "hosted-claude-sonnet-5-5",
+   "single_sit": true,
+   "sits": 1
+  },
+  {
+   "exams": {
+    "call-fields": {
+     "input_tokens_per_case": 4511.526316,
+     "majority_pass": 14,
+     "n": 19,
+     "output_tokens_per_case": 247.2631579,
+     "pass_per_sit": [
+      14
+     ],
+     "range": 0,
+     "usd_per_case_ledger": 0.02299136842,
+     "usd_per_case_metered": 0.02299136842
+    },
+    "email-triage": {
+     "input_tokens_per_case": 343.25,
+     "majority_pass": 20,
+     "n": 20,
+     "output_tokens_per_case": 68.75,
+     "pass_per_sit": [
+      20
+     ],
+     "range": 0,
+     "usd_per_case_ledger": 0.002748,
+     "usd_per_case_metered": 0.002748
+    },
+    "recap": {
+     "input_tokens_per_case": 1754.125,
+     "majority_pass": 6,
+     "n": 16,
+     "output_tokens_per_case": 388.6875,
+     "pass_per_sit": [
+      6
+     ],
+     "range": 0,
+     "usd_per_case_ledger": 0.01479025,
+     "usd_per_case_metered": 0.01479025
+    },
+    "total": {
+     "input_tokens_per_case": 2193.636364,
+     "majority_pass": 40,
+     "n": 55,
+     "output_tokens_per_case": 223.4909091,
+     "pass_per_sit": [
+      40
+     ],
+     "range": 0,
+     "usd_per_case_ledger": 0.01324436364,
+     "usd_per_case_metered": 0.01324436364
+    }
+   },
+   "kind": "hosted",
+   "row": "hosted-claude-opus-5-5",
+   "single_sit": true,
+   "sits": 1
+  },
+  {
+   "exams": {
+    "call-fields": {
+     "input_tokens_per_case": 3113.263158,
+     "majority_pass": 13,
+     "n": 19,
+     "output_tokens_per_case": 539.1578947,
+     "pass_per_sit": [
+      13,
+      13,
+      13
+     ],
+     "range": 0,
+     "usd_per_case": "unpriced"
+    },
+    "email-triage": {
+     "input_tokens_per_case": 237.4,
+     "majority_pass": 16,
+     "n": 20,
+     "output_tokens_per_case": 294.45,
+     "pass_per_sit": [
+      16,
+      16,
+      16
+     ],
+     "range": 0,
+     "usd_per_case": "unpriced"
+    },
+    "recap": {
+     "input_tokens_per_case": 1162.4375,
+     "majority_pass": 12,
+     "n": 16,
+     "output_tokens_per_case": 943.0,
+     "pass_per_sit": [
+      12,
+      12,
+      12
+     ],
+     "range": 0,
+     "usd_per_case": "unpriced"
+    },
+    "total": {
+     "input_tokens_per_case": 1499.981818,
+     "majority_pass": 41,
+     "n": 55,
+     "output_tokens_per_case": 567.6545455,
+     "pass_per_sit": [
+      41,
+      41,
+      41
+     ],
+     "range": 0,
+     "usd_per_case": "unpriced"
+    }
+   },
+   "kind": "local",
+   "row": "champion-e4b-8bit",
+   "single_sit": false,
+   "sits": 3
+  },
+  {
+   "exams": {
+    "call-fields": {
+     "input_tokens_per_case": 3113.263158,
+     "majority_pass": 14,
+     "n": 19,
+     "output_tokens_per_case": 622.1052632,
+     "pass_per_sit": [
+      14,
+      14,
+      14
+     ],
+     "range": 0,
+     "usd_per_case": "unpriced"
+    },
+    "email-triage": {
+     "input_tokens_per_case": 237.4,
+     "majority_pass": 17,
+     "n": 20,
+     "output_tokens_per_case": 330.65,
+     "pass_per_sit": [
+      17,
+      17,
+      17
+     ],
+     "range": 0,
+     "usd_per_case": "unpriced"
+    },
+    "recap": {
+     "input_tokens_per_case": 1162.4375,
+     "majority_pass": 12,
+     "n": 16,
+     "output_tokens_per_case": 931.3125,
+     "pass_per_sit": [
+      12,
+      12,
+      12
+     ],
+     "range": 0,
+     "usd_per_case": "unpriced"
+    },
+    "total": {
+     "input_tokens_per_case": 1499.981818,
+     "majority_pass": 43,
+     "n": 55,
+     "output_tokens_per_case": 606.0727273,
+     "pass_per_sit": [
+      43,
+      43,
+      43
+     ],
+     "range": 0,
+     "usd_per_case": "unpriced"
+    }
+   },
+   "kind": "local",
+   "row": "calib4-gemma-4-e4b-it-qat-mixed",
+   "single_sit": false,
+   "sits": 3
+  }
+ ],
+ "prediction": "predictions/cost-per-correct.md"
+}
