@@ -3,6 +3,51 @@
 The post: one headline number with its spread, what was refused, the reopen threshold, and how to re-derive it
 (`python3 -m lab check <results file>`).
 
+## Lane 19 cost-per-correct: at what review cost per miss does a hosted model cost less than the laptop, and is the gap real? (30 Nov 2026)
+
+**Who this is for.** The operator, choosing which model a flow-studio quote names for a triage or field-extraction step (reader
+question B5). No model was loaded or called and no key was used: the lane reads the committed hosted and local results and the
+repo-radar price ledger. Prediction committed first: `predictions/cost-per-correct.md` (`1bf2048`), with the 27 and 30 Nov amendments
+from the full literature read (`docs/literature-2026-11-26-early-exit-cost.md`, section 4).
+
+**The quantity.** r* = the review cost per miss above which the hosted model costs less **in total** (local cost left unpriced). It
+is `hosted dollars for the exam / Δpass`, an upper bound on the true crossover because the laptop's electricity is not metered here.
+It is not a cost per correct answer; that crossover is `r* · P_local / N`, lower, and shown in the table. The €30 an hour review rate
+(€0.50 per miss = one minute) is our assumption, not a client figure; dollars and euros are compared at parity (the live rate is not checked).
+
+**Headline.** The price never decides: every r* that exists is at most **$0.44** (Opus, call-fields), and **$0.02 or less on email**
+(decided by construction by the metered prices). The gap does. Against the best local row (the calib4 QAT pack, 17 · 14 · 12),
+**no hosted email or call gap clears zero** on a paired 95% case bootstrap, so at €0.50 per miss **local stays the default on all
+three exams**. Against the pre-registered champion (16 · 13 · 12), Sonnet and Opus on email (+4, four cases won, none lost) do clear
+zero; one case less of gap (+3, 3/0 against calib4) does not.
+
+| hosted vs local, Δpass (won/lost) [95% CI] | email-triage /20 | call-fields /19 | recap /16 |
+|---|---|---|---|
+| Haiku (3 sits, majority) vs champion | +3 (3/0) [0, 6] | +2 (4/2) [−3, 7] | −6 [−10, −2] |
+| Sonnet (**single sit**) vs champion | +4 (4/0) **[1, 8]** | +4 (5/1) [0, 8] | −5 [−9, −2] |
+| Opus (**single sit**) vs champion | +4 (4/0) **[1, 8]** | +1 (3/2) [−3, 5] | −6 [−10, −2] |
+| Haiku vs calib4 (decider's row) | +2 (3/1) [−2, 6] | +1 (3/2) [−3, 5] | −6 [−10, −2] |
+| Sonnet (single sit) vs calib4 | +3 (3/0) [0, 6] | +3 (3/0) [0, 6] | −5 [−9, −2] |
+| Opus (single sit) vs calib4 | +3 (3/0) [0, 6] | 0 (3/3) [−5, 5] | −6 [−10, −2] |
+| r* $ (metered 9 Nov) vs champion: Haiku · Sonnet · Opus | 0.0004 · 0.0056 · 0.0137 | 0.0064 · 0.0562 · 0.4368 | none |
+| **€0.50 line (decider)** | **local** | **local** | **local** (by construction) |
+
+Accuracy against dollars per case (held-out /55, tokens per case per sitting): Haiku 40 (sits 38–40) at $0.00037, 2,194 in / 297 out;
+Sonnet 44 (single sit) at $0.00615, 2,194 / 176; Opus 40 (single sit) at $0.01324, 2,194 / 223; champion 41 and calib4 43, unpriced,
+1,500 / 568 and 1,500 / 606. The ledger (2026-11-30) carries the same rates as the metered ones, so its column moves no r*.
+
+**What was refused or not shown.** Haiku's email Δpass spans 1 case across its sits, not the predicted ≥ 2 (call spans 2). The
+bootstrap is over cases only: Sonnet and Opus are single sits, and one hosted sit moves ±2–4 cases (lane 09), which the interval does
+not include, so even the two email intervals that clear zero against the champion overstate how settled they are. A cheap-first
+cascade (FrugalGPT; the escalation baseline of AI Agents That Matter) is **not tested** here. Not said: the cost of a miss in a
+client's business, the laptop's cost per case, anything beyond these 55 cases, flows.
+
+**Reopen when** a second Sonnet or Opus sit exists (the single-sit marks go), the laptop's Wh per case is metered (r* stops being a
+bound), or a local row changes on email.
+
+**Re-derive.** `~/.pyenv/versions/lewagon/bin/python3 scripts/lane19_cost.py --check` (exit 0; re-derives `docs/probes/cost-per-correct/table.json`
+and `table.md` from the five committed results files and the ledger rows recorded in the table; exit 2 if a pair's cases or grader differ).
+
 ## Lane 15 cold-start-worker: where a cold start goes on a laptop, behind Runpod's worker interface (26–27 Nov 2026)
 
 **Question.** Runpod took a vLLM worker's `delayTime` from a median of 324 s to ~91 s (3 against 2 trials, Qwen3-32B-FP8 on
