@@ -15,29 +15,31 @@ is `hosted dollars for the exam / Δpass`, an upper bound on the true crossover 
 It is not a cost per correct answer; that crossover is `r* · P_local / N`, lower, and shown in the table. The €30 an hour review rate
 (€0.50 per miss = one minute) is our assumption, not a client figure; dollars and euros are compared at parity (the live rate is not checked).
 
-**Headline.** The price never decides: every r* that exists is at most **$0.44** (Opus, call-fields), and **$0.02 or less on email**
-(decided by construction by the metered prices). The gap does. Against the best local row (the calib4 QAT pack, 17 · 14 · 12),
-**no hosted email or call gap clears zero** on a paired 95% case bootstrap, so at €0.50 per miss **local stays the default on all
-three exams**. Against the pre-registered champion (16 · 13 · 12), Sonnet and Opus on email (+4, four cases won, none lost) do clear
-zero; one case less of gap (+3, 3/0 against calib4) does not.
+<!-- lane19:table.json begin -->
+**Headline.** The price never decides: every r* that exists is at most **$0.44** (Opus against the champion, call-fields), and **$0.02 or less on email** (decided by construction by the metered prices). The gap does.
+Against the best local row (the calib4 QAT pack, 17 · 14 · 12), **no hosted email or call gap clears zero** on a paired 95% case bootstrap.
+At €0.50 per miss **local stays the default on all three exams**.
+Against the pre-registered champion (16 · 13 · 12), these clear zero: Sonnet email-triage +4 (4/0) [1, 8], against calib4 +3 (3/0) [0, 6]; Opus email-triage +4 (4/0) [1, 8], against calib4 +3 (3/0) [0, 6].
 
 | hosted vs local, Δpass (won/lost) [95% CI] | email-triage /20 | call-fields /19 | recap /16 |
 |---|---|---|---|
-| Haiku (3 sits, majority) vs champion | +3 (3/0) [0, 6] | +2 (4/2) [−3, 7] | −6 [−10, −2] |
-| Sonnet (**single sit**) vs champion | +4 (4/0) **[1, 8]** | +4 (5/1) [0, 8] | −5 [−9, −2] |
-| Opus (**single sit**) vs champion | +4 (4/0) **[1, 8]** | +1 (3/2) [−3, 5] | −6 [−10, −2] |
-| Haiku vs calib4 (decider's row) | +2 (3/1) [−2, 6] | +1 (3/2) [−3, 5] | −6 [−10, −2] |
-| Sonnet (single sit) vs calib4 | +3 (3/0) [0, 6] | +3 (3/0) [0, 6] | −5 [−9, −2] |
-| Opus (single sit) vs calib4 | +3 (3/0) [0, 6] | 0 (3/3) [−5, 5] | −6 [−10, −2] |
-| r* $ (metered 9 Nov) vs champion: Haiku · Sonnet · Opus | 0.0004 · 0.0056 · 0.0137 | 0.0064 · 0.0562 · 0.4368 | none |
+| Haiku (3 sits, majority) vs champion (comparator) | +3 (3/0) [0, 6] | +2 (4/2) [−3, 7] | −6 [−10, −2] |
+| Sonnet (single sit) vs champion (comparator) | +4 (4/0) **[1, 8]** | +4 (5/1) [0, 8] | −5 [−9, −2] |
+| Opus (single sit) vs champion (comparator) | +4 (4/0) **[1, 8]** | +1 (3/2) [−3, 5] | −6 [−10, −2] |
+| Haiku (3 sits, majority) vs calib4 (decider's row) | +2 (3/1) [−2, 6] | +1 (3/2) [−3, 5] | −6 [−10, −2] |
+| Sonnet (single sit) vs calib4 (decider's row) | +3 (3/0) [0, 6] | +3 (3/0) [0, 6] | −5 [−9, −2] |
+| Opus (single sit) vs calib4 (decider's row) | +3 (3/0) [0, 6] | 0 (3/3) [−5, 5] | −6 [−10, −2] |
+| r* $ (metered 9 Nov) vs champion: Haiku · Sonnet · Opus | 0.0004 · 0.0056 · 0.0137 | 0.0064 · 0.0562 · 0.4368 | none · none · none |
+| r* $ (metered 9 Nov) vs calib4: Haiku · Sonnet · Opus | 0.0005 · 0.0075 · 0.0183 | 0.0129 · 0.0749 · none | none · none · none |
 | **€0.50 line (decider)** | **local** | **local** | **local** (by construction) |
 
-Accuracy against dollars per case (held-out /55, tokens per case per sitting): Haiku 40 (sits 38–40) at $0.00037, 2,194 in / 297 out;
-Sonnet 44 (single sit) at $0.00615, 2,194 / 176; Opus 40 (single sit) at $0.01324, 2,194 / 223; champion 41 and calib4 43, unpriced,
-1,500 / 568 and 1,500 / 606. The ledger (2026-11-30) carries the same rates as the metered ones, so its column moves no r*.
+Accuracy against dollars per case (held-out /55, tokens per case per sitting): Haiku 40 (sits 38–40) at $0.00037, 2,194 in / 297 out; Sonnet 44 (single sit) at $0.00615, 2,194 in / 176 out; Opus 40 (single sit) at $0.01324, 2,194 in / 223 out; champion 41 (3 loads), unpriced, 1,500 in / 568 out; calib4 43 (3 loads), unpriced, 1,500 in / 606 out. The ledger column (ledger 2026-11-30) carries the same rates as the metered ones, so its column moves no r*.
 
-**What was refused or not shown.** Haiku's email Δpass spans 1 case across its sits, not the predicted ≥ 2 (call spans 2). The
-bootstrap is over cases only: Sonnet and Opus are single sits, and one hosted sit moves ±2–4 cases (lane 09), which the interval does
+Haiku's Δpass across its sits spans 1 on email-triage, 2 on call-fields (predicted ≥ 2 on both). 2 of 6 email and call pairs against the champion exclude zero (predicted 0 to 2); 0 of 6 against calib4.
+<!-- lane19:table.json end -->
+
+**What was refused or not shown.** The numbers between the markers above are rendered from `table.json` by
+`scripts/lane19_cost.py`, and `--check` requires them verbatim. The bootstrap is over cases only: Sonnet and Opus are single sits, and one hosted sit moves ±2–4 cases (lane 09), which the interval does
 not include, so even the two email intervals that clear zero against the champion overstate how settled they are. A cheap-first
 cascade (FrugalGPT; the escalation baseline of AI Agents That Matter) is **not tested** here. Not said: the cost of a miss in a
 client's business, the laptop's cost per case, anything beyond these 55 cases, flows.
@@ -46,7 +48,8 @@ client's business, the laptop's cost per case, anything beyond these 55 cases, f
 bound), or a local row changes on email.
 
 **Re-derive.** `~/.pyenv/versions/lewagon/bin/python3 scripts/lane19_cost.py --check` (exit 0; re-derives `docs/probes/cost-per-correct/table.json`
-and `table.md` from the five committed results files and the ledger rows recorded in the table; exit 2 if a pair's cases or grader differ).
+and `table.md` from the five committed results files and the ledger rows recorded in the table, and requires this section's
+marked block and the LESSONS row to equal their rendering; exit 2 if a pair's cases or grader differ).
 
 ## Lane 15 cold-start-worker: where a cold start goes on a laptop, behind Runpod's worker interface (26–27 Nov 2026)
 

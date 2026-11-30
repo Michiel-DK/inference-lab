@@ -17,6 +17,7 @@ Definitions are the ones fixed in predictions/cost-per-correct.md (commit 1bf204
 import argparse
 import hashlib
 import json
+import math
 import os
 import random
 import sys
@@ -310,9 +311,16 @@ def render(t):
             f"kill 2 fires: {t['kill2_fires']}. Ledger sha256 at build: `{t['ledger']['sha256_at_build']}`.", ""]
     return "\n".join(out)
 
+NAMES = {"haiku": "Haiku", "sonnet": "Sonnet", "opus": "Opus"}
+MARK_BEGIN, MARK_END = "<!-- lane19:table.json begin -->", "<!-- lane19:table.json end -->"
+LESSONS_PREFIX = "| cost-per-correct "
+MINUS = "−"
+DASH = "–"
+
+
 def _i(x):
-    """Signed integer as the prose writes it: +3, 0, −6 (Unicode minus)."""
-    return "0" if x == 0 else (f"+{x}" if x > 0 else f"\u2212{-x}")
+    """Signed integer as the prose writes it: +3, 0, -6 with a Unicode minus."""
+    return "0" if x == 0 else (f"+{x}" if x > 0 else f"{MINUS}{-x}")
 
 
 def _ci(p):
@@ -323,62 +331,209 @@ def _n(x):
     return f"{x:,.0f}"
 
 
-def prose_problems(t):
-    """Every number in the lane 19 LESSONS row and SHOWCASE section, rebuilt from the table and looked up in the text.
+def _up(x, step):
+    """Round up to the step, so a posted bound is never below the value it bounds."""
+    return math.ceil(x / step - 1e-9) * step
 
-    The prose is hand-written; this ties each figure it posts to table.json (a missing fragment is a mismatch)."""
-    with open(os.path.join(ROOT, "LESSONS.md")) as fh:
-        les = next((ln for ln in fh if ln.startswith("| cost-per-correct ")), "")
-    with open(os.path.join(ROOT, "SHOWCASE.md")) as fh:
-        sc = fh.read()
-    start = sc.find("## Lane 19 cost-per-correct")
-    sc = sc[start:sc.find("\n## ", start + 1)] if start >= 0 else ""
-    les, sc = les.replace("**", ""), sc.replace("**", "")
-    pr = {(p["hosted"].split("-")[2], p["local"].split("-")[0], p["exam"]): p for p in t["pairs"]}
-    par = {r["row"].split("-")[2] if r["kind"] == "hosted" else r["row"].split("-")[0]: r for r in t["pareto"]}
-    need = {"LESSONS": [], "SHOWCASE": []}
-    for (m, loc, e), p in pr.items():
-        full = f"{_i(p['dpass'])} ({p['hosted_wins']}/{p['local_wins']}) {_ci(p)}"
-        short = f"{_i(p['dpass'])} {_ci(p)}"
-        if e == "recap":
-            need["SHOWCASE"].append(short)
-            continue
-        need["SHOWCASE"].append(full)
-        need["LESSONS"].append(full if loc == "champion" else short)
-        if loc == "champion":
-            need["SHOWCASE"].append(f"{p['r_star_usd_metered']:.4f}")
-    excl = lambda loc: sum(p["excludes_zero"] for (m, l, e), p in pr.items() if l == loc and e != "recap")
-    need["LESSONS"] += [f"{excl('champion')} of 6 exclude zero", f"{excl('calib4')} of 6"]
-    h = par["haiku"]["exams"]
-    need["LESSONS"] += [f"email {min(h['email-triage']['pass_per_sit'])}\u2013{max(h['email-triage']['pass_per_sit'])} "
-                        f"(span {h['email-triage']['range']})",
-                        f"call {min(h['call-fields']['pass_per_sit'])}\u2013{max(h['call-fields']['pass_per_sit'])} "
-                        f"(span {h['call-fields']['range']})"]
-    hin = {par[m]["exams"]["total"]["input_tokens_per_case"] for m in ("haiku", "sonnet", "opus")}
-    hout = sorted(par[m]["exams"]["total"]["output_tokens_per_case"] for m in ("haiku", "sonnet", "opus"))
-    lin = {par[m]["exams"]["total"]["input_tokens_per_case"] for m in ("champion", "calib4")}
-    lout = sorted(par[m]["exams"]["total"]["output_tokens_per_case"] for m in ("champion", "calib4"))
-    if len(hin) == 1 and len(lin) == 1:
-        need["LESSONS"].append(f"{_n(hin.pop())} / {_n(hout[0])}\u2013{_n(hout[-1])}; local {_n(lin.pop())} / "
-                               f"{_n(lout[0])}\u2013{_n(lout[-1])}")
-    for m, name in (("haiku", "Haiku"), ("sonnet", "Sonnet"), ("opus", "Opus")):
+
+def _views(t):
+    pr = {(p["hosted"].split("-")[2], "champion" if p["local"] == LOCAL["champion"] else "calib4", p["exam"]): p for p in t["pairs"]}
+    par = {(r["row"].split("-")[2] if r["kind"] == "hosted" else ("champion" if r["row"] == LOCAL["champion"] else "calib4")): r
+           for r in t["pareto"]}
+    return pr, par
+
+
+def _scores(par, m):
+    return " · ".join(str(par[m]["exams"][e]["majority_pass"]) for e in EXAMS)
+
+
+def _assess(t):
+    """The prediction bullets scored from the table (predictions/cost-per-correct.md, 1bf2048)."""
+    pr, par = _views(t)
+    ec = [e for e in EXAMS if e != "recap"]
+    clear = {loc: [(m, e) for m in NAMES for e in ec if pr[(m, loc, e)]["excludes_zero"]] for loc in ("champion", "calib4")}
+    spans = {e: par["haiku"]["exams"][e]["range"] for e in ec}
+    led = [abs(p["ledger_vs_metered"]) for p in t["pairs"] if p["ledger_vs_metered"] is not None]
+    return {"pr": pr, "par": par, "clear": clear, "spans": spans,
+            "p1": len(clear["champion"]) <= 2, "p2": {e: spans[e] >= 2 for e in ec},
+            "p3": max(led) <= 0.30, "ledger_max": max(led),
+            "p4": t["decider"]["recap"]["default"] == "local" and all(
+                t["decider"][e]["flips_to_hosted"] == [HOSTED[m] for m in NAMES if (m, e) in clear["calib4"]
+                                                       and pr[(m, "calib4", e)]["r_star_usd_metered"] < DECIDER_R] for e in ec),
+            "rmax": max((p for p in t["pairs"] if p["r_star_usd_metered"] is not None), key=lambda p: p["r_star_usd_metered"]),
+            "rmax_email": max(p["r_star_usd_metered"] for p in t["pairs"]
+                              if p["r_star_usd_metered"] is not None and p["exam"] == "email-triage")}
+
+
+def _pairs_txt(a, m, e, loc, full=True, bold=True):
+    p = a["pr"][(m, loc, e)]
+    ci = _ci(p)
+    if bold and p["excludes_zero"] and e != "recap":
+        ci = f"**{ci}**"
+    return f"{_i(p['dpass'])} ({p['hosted_wins']}/{p['local_wins']}) {ci}" if full else f"{_i(p['dpass'])} {ci}"
+
+
+def render_showcase_block(t):
+    """The numeric part of the SHOWCASE lane 19 section, between the markers; --check requires it verbatim."""
+    a = _assess(t)
+    pr, par = a["pr"], a["par"]
+    dec = t["decider"]
+    rm = a["rmax"]
+    lines = [MARK_BEGIN,
+             f"**Headline.** The price never decides: every r* that exists is at most **${_up(rm['r_star_usd_metered'], 0.01):.2f}** "
+             f"({NAMES[rm['hosted'].split('-')[2]]} against the {'champion' if rm['local'] == LOCAL['champion'] else 'calib4 row'}, "
+             f"{rm['exam']}), and **${_up(a['rmax_email'], 0.01):.2f} or less on email** (decided by construction by the metered "
+             "prices). The gap does."]
+    if not a["clear"]["calib4"]:
+        lines.append(f"Against the best local row (the calib4 QAT pack, {_scores(par, 'calib4')}), **no hosted email or call gap "
+                     "clears zero** on a paired 95% case bootstrap.")
+    else:
+        lines.append(f"Against the best local row (the calib4 QAT pack, {_scores(par, 'calib4')}), these gaps clear zero on a "
+                     "paired 95% case bootstrap: " + ", ".join(f"{NAMES[m]} {e}" for m, e in a["clear"]["calib4"]) + ".")
+    defaults = {e: dec[e]["default"] for e in EXAMS}
+    if set(defaults.values()) == {"local"}:
+        lines.append("At €0.50 per miss **local stays the default on all three exams**.")
+    else:
+        lines.append("At €0.50 per miss the default is " + "; ".join(f"{e}: **{d}**" for e, d in defaults.items()) + ".")
+    if a["clear"]["champion"]:
+        lines.append(f"Against the pre-registered champion ({_scores(par, 'champion')}), these clear zero: " + "; ".join(
+            f"{NAMES[m]} {e} {_pairs_txt(a, m, e, 'champion', bold=False)}, against calib4 {_pairs_txt(a, m, e, 'calib4', bold=False)}"
+            for m, e in a["clear"]["champion"]) + ".")
+    else:
+        lines.append(f"Against the pre-registered champion ({_scores(par, 'champion')}) no email or call gap clears zero either.")
+    lines += ["", "| hosted vs local, Δpass (won/lost) [95% CI] | email-triage /20 | call-fields /19 | recap /16 |",
+              "|---|---|---|---|"]
+    for loc in ("champion", "calib4"):
+        for m in NAMES:
+            sits = par[m]["sits"]
+            label = f"{NAMES[m]} ({'single sit' if sits == 1 else f'{sits} sits, majority'}) vs {loc}" + \
+                    (" (decider's row)" if loc == "calib4" else " (comparator)")
+            cells = [_pairs_txt(a, m, e, loc, full=(e != "recap")) for e in EXAMS]
+            lines.append(f"| {label} | " + " | ".join(cells) + " |")
+    for loc in ("champion", "calib4"):
+        lines.append(f"| r* $ {METERED_TAG} vs {loc}: Haiku · Sonnet · Opus | " + " | ".join(
+            " · ".join("none" if pr[(m, loc, e)]["r_star_usd_metered"] is None else f"{pr[(m, loc, e)]['r_star_usd_metered']:.4f}"
+                            for m in NAMES) for e in EXAMS) + " |")
+    lines.append("| **€0.50 line (decider)** | " + " | ".join(
+        f"**{dec[e]['default']}**" + (" (by construction)" if e == "recap" else "") for e in EXAMS) + " |")
+    pareto = []
+    for m in NAMES:
         c = par[m]["exams"]["total"]
-        rng = f" (sits {min(c['pass_per_sit'])}\u2013{max(c['pass_per_sit'])})" if par[m]["sits"] > 1 else " (single sit)"
-        need["SHOWCASE"].append(f"{name} {c['majority_pass']}{rng} at ${c['usd_per_case_metered']:.5f}, "
-                                f"{_n(c['input_tokens_per_case'])}" + (" in" if m == "haiku" else "") +
-                                f" / {_n(c['output_tokens_per_case'])}")
+        rng = f"sits {min(c['pass_per_sit'])}{DASH}{max(c['pass_per_sit'])}" if par[m]["sits"] > 1 else "single sit"
+        pareto.append(f"{NAMES[m]} {c['majority_pass']} ({rng}) at ${c['usd_per_case_metered']:.5f}, "
+                      f"{_n(c['input_tokens_per_case'])} in / {_n(c['output_tokens_per_case'])} out")
     for m in ("champion", "calib4"):
         c = par[m]["exams"]["total"]
-        need["SHOWCASE"].append(f"{m} {c['majority_pass']}")
-        need["SHOWCASE"].append(f"{_n(c['input_tokens_per_case'])} / {_n(c['output_tokens_per_case'])}")
-    rs = [p["r_star_usd_metered"] for p in t["pairs"] if p["r_star_usd_metered"] is not None]
-    rs_email = [p["r_star_usd_metered"] for p in t["pairs"] if p["r_star_usd_metered"] is not None and p["exam"] == "email-triage"]
-    probs = [f"{where}: no '{f}'" for where, text in (("LESSONS", les), ("SHOWCASE", sc)) for f in need[where] if f not in text]
-    if not (max(rs) <= 0.44 and "$0.44" in sc and max(rs_email) <= 0.02 and "$0.02 or less on email" in sc):
-        probs.append("SHOWCASE: the r* bounds ($0.44 overall, $0.02 on email) do not hold or are not posted")
-    if any(t["decider"][e]["default"] != "local" for e in EXAMS) or "local stays the default on all" not in sc:
-        probs.append("SHOWCASE: the decider line does not match the table")
-    return probs, sum(len(v) for v in need.values())
+        pareto.append(f"{m} {c['majority_pass']} ({par[m]['sits']} loads), unpriced, {_n(c['input_tokens_per_case'])} in / "
+                      f"{_n(c['output_tokens_per_case'])} out")
+    led = t["ledger"]["tag"]
+    lines += ["", "Accuracy against dollars per case (held-out /55, tokens per case per sitting): " + "; ".join(pareto) + ". " +
+              (f"The ledger column {led} carries the same rates as the metered ones, so its column moves no r*."
+               if a["ledger_max"] == 0 else f"The ledger column {led} moves r* by at most {a['ledger_max'] * 100:.1f} %."), ""]
+    sp = a["spans"]
+    lines.append("Haiku's Δpass across its sits spans " + ", ".join(f"{sp[e]} on {e}" for e in sp) +
+                 " (predicted ≥ 2 on both). " + f"{len(a['clear']['champion'])} of 6 email and call pairs against the "
+                 f"champion exclude zero (predicted 0 to 2); {len(a['clear']['calib4'])} of 6 against calib4.")
+    lines.append(MARK_END)
+    return "\n".join(lines)
+
+
+def render_lessons_row(t):
+    """The whole lane 19 LESSONS row; --check requires it verbatim."""
+    a = _assess(t)
+    pr, par = a["pr"], a["par"]
+    anc = " ".join(f"{NAMES[m]} " + " · ".join(f"${ANCHORS[(m, e)][1]:.4f}" for e in ("email-triage", "call-fields")) +
+                   ("," if m != "opus" else "") for m in NAMES)
+    pred = ("Per exam, each hosted row against `champion-e4b-8bit` (pre-registered) and calib4 (the decider's best local row): "
+            "Δpass, a paired 95% bootstrap on it (10,000, seed 19), r* = the review cost per miss above which hosted costs "
+            "less in total (local cost left unpriced; an upper bound, not a cost per correct answer). Anchors (decided by "
+            f"construction): r* {anc} (email · call), recap none. Open: 0 to 2 of the six email and call pairs exclude "
+            "zero; Haiku's Δpass spans ≥ 2 across sits on email and call; the ledger moves no r* by > 30 %. Kills: a "
+            "re-derived number differs; < 2 exams with Δpass > 0")
+    ec = ("email-triage", "call-fields")
+    champ = "; ".join(f"{NAMES[m]}{' (single sit)' if par[m]['single_sit'] else ''} " +
+                      " · ".join(_pairs_txt(a, m, e, "champion") for e in ec) for m in NAMES)
+    cal = ", ".join(f"{NAMES[m]} " + " · ".join(_pairs_txt(a, m, e, "calib4", full=False) for e in ec) for m in NAMES)
+    recap = sorted(pr[(m, l, "recap")]["dpass"] for m in NAMES for l in ("champion", "calib4"))
+    recap_hi = max(pr[(m, l, "recap")]["ci95"][1] for m in NAMES for l in ("champion", "calib4"))
+    h = par["haiku"]["exams"]
+    hin = {par[m]["exams"]["total"]["input_tokens_per_case"] for m in NAMES}
+    hout = sorted(par[m]["exams"]["total"]["output_tokens_per_case"] for m in NAMES)
+    lin = {par[m]["exams"]["total"]["input_tokens_per_case"] for m in ("champion", "calib4")}
+    lout = sorted(par[m]["exams"]["total"]["output_tokens_per_case"] for m in ("champion", "calib4"))
+    tok = (f"{'/'.join(_n(x) for x in sorted(hin))} / {_n(hout[0])}{DASH}{_n(hout[-1])}; local "
+           f"{'/'.join(_n(x) for x in sorted(lin))} / {_n(lout[0])}{DASH}{_n(lout[-1])}")
+    defaults = {e: t["decider"][e]["default"] for e in EXAMS}
+    dline = ("local is the default on all three exams" if set(defaults.values()) == {"local"}
+             else "; ".join(f"{e} {d}" for e, d in defaults.items()))
+    res = (f"`scripts/lane19_cost.py --check` exits 0 (`docs/probes/cost-per-correct/table.json`). Kill 1: "
+           f"{len(t['kill1_discrepancies'])} discrepancies, {len(ANCHORS) - len(t['anchor_discrepancies'])} of {len(ANCHORS)} anchors "
+           f"re-derived. Against the champion, email · call: {champ}: **{len(a['clear']['champion'])} of 6 exclude zero**. "
+           f"Against calib4: {cal}: **{len(a['clear']['calib4'])} of 6**. Recap {_i(recap[-1])} to {_i(recap[0])} on every pair"
+           + (", intervals below zero" if recap_hi < 0 else "") + ". Haiku per-sit passes " +
+           ", ".join(f"{e.split('-')[0]} {min(h[e]['pass_per_sit'])}{DASH}{max(h[e]['pass_per_sit'])} (span {h[e]['range']})"
+                     for e in ec) + f". Ledger column {t['ledger']['tag']}: every r* moves {a['ledger_max'] * 100:.0f} %"
+           + (" (its rates equal the metered rates)" if a["ledger_max"] == 0 else "") +
+           f". Hosted input/output tokens per case: {tok}, dollars unpriced. €0.50 line: {dline}")
+    held, refuted = [], []
+    (held if a["p1"] else refuted).append(f"{len(a['clear']['champion'])} of 6 exclude zero against the champion (predicted 0 to 2: "
+                                          + ", ".join(f"{NAMES[m]} {e}" for m, e in a["clear"]["champion"]) + ")")
+    for e, ok in a["p2"].items():
+        (held if ok else refuted).append(f"Haiku's {e} span ({a['spans'][e]}, predicted ≥ 2)")
+    (held if a["p3"] else refuted).append("ledger within 30 %" + (" (decided by construction: same rates)" if a["ledger_max"] == 0 else ""))
+    (held if a["p4"] else refuted).append("decider reading (local on recap by construction; on email and call hosted only where "
+                                          "an interval against the best local row clears zero)")
+    kills = bool(t["kill1_discrepancies"] or t["anchor_discrepancies"]) or t["kill2_fires"]
+    word = "killed" if kills else ("held" if not refuted else ("mostly held" if len(held) > len(refuted) else "mostly refuted"))
+    verdict = (f"**{word}.** Held: {'; '.join(held) or 'none'}. Refuted: {'; '.join(refuted) or 'none'}. Kills "
+               f"{'fired' if kills else 'did not fire'}. Lesson: on these exams the price never decides (every r* ≤ "
+               f"${_up(a['rmax']['r_star_usd_metered'], 0.01):.2f}, and ≤ ${_up(a['rmax_email'], 0.01):.2f} on email); which "
+               "local row the gap is measured against does, on email. The bootstrap is over cases only; Sonnet and Opus are single "
+               "sits and one sit moves ±2–4 (hosted row), which the interval does not include. A cheap-first cascade is not tested")
+    origin = ('{"kind": "repo", "url": "https://github.com/RightNow-AI/inference-cost-truth", "label": "RightNow AI '
+              "inference-cost-truth ('874 verified price rows across 24 providers', licence NOASSERTION, last push 18 Sep 2026): "
+              "the question taken, not the data; our prices are the metered costs in the lab's hosted results and the repo-radar "
+              'daily ledger"}')
+    first = ("cost-per-correct (no run: committed results only; one prediction: `predictions/cost-per-correct.md`, 1bf2048, with "
+             f"the 27 and 30 Nov amendments). origin: {origin}")
+    return f"| {first} | {pred} | {res} | {verdict} | posted (SHOWCASE lane 19) |"
+
+
+def _read_prose():
+    with open(os.path.join(ROOT, "LESSONS.md")) as fh:
+        les = fh.read()
+    with open(os.path.join(ROOT, "SHOWCASE.md")) as fh:
+        sc = fh.read()
+    return les, sc
+
+
+def write_prose(t):
+    les, sc = _read_prose()
+    lines = les.split("\n")
+    row = render_lessons_row(t)
+    idx = [i for i, ln in enumerate(lines) if ln.startswith(LESSONS_PREFIX)]
+    if idx:
+        lines[idx[0]] = row
+    else:
+        lines.insert(len(lines) - (1 if lines[-1] == "" else 0), row)
+    with open(os.path.join(ROOT, "LESSONS.md"), "w") as fh:
+        fh.write("\n".join(lines))
+    i, j = sc.find(MARK_BEGIN), sc.find(MARK_END)
+    if i >= 0 and j > i:
+        with open(os.path.join(ROOT, "SHOWCASE.md"), "w") as fh:
+            fh.write(sc[:i] + render_showcase_block(t) + sc[j + len(MARK_END):])
+
+
+def prose_problems(t):
+    """The LESSONS row and the SHOWCASE block are rendered from the table; each must appear verbatim (exactly once)."""
+    les, sc = _read_prose()
+    probs = []
+    rows = [ln for ln in les.split("\n") if ln.startswith(LESSONS_PREFIX)]
+    if rows != [render_lessons_row(t)]:
+        probs.append("LESSONS.md: the cost-per-correct row differs from its rendering from table.json")
+    if sc.count(render_showcase_block(t)) != 1 or sc.count(MARK_BEGIN) != 1:
+        probs.append("SHOWCASE.md: the lane 19 block differs from its rendering from table.json")
+    return probs, 2
 
 
 def main():
@@ -410,7 +565,7 @@ def main():
                   f"recorded rows present: {not t['ledger']['missing_from_live_file']}")
             for p in probs:
                 print("MISMATCH:", p)
-            print(f"check: {len(t['pairs'])} pairs, {len(t['pareto'])} rows re-derived, {n_frag} LESSONS/SHOWCASE figures checked; " + ("FAIL" if probs else "ok"))
+            print(f"check: {len(t['pairs'])} pairs, {len(t['pareto'])} rows re-derived, LESSONS row and SHOWCASE block compared verbatim; " + ("FAIL" if probs else "ok"))
             return 1 if probs else 0
         t = build()
         os.makedirs(OUT_DIR, exist_ok=True)
@@ -419,6 +574,7 @@ def main():
             fh.write("\n")
         with open(mp, "w") as fh:
             fh.write(render(t))
+        write_prose(t)
         print(render(t))
         return 0
     except PairMismatch as exc:
