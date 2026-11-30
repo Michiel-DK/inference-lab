@@ -310,6 +310,76 @@ def render(t):
             f"kill 2 fires: {t['kill2_fires']}. Ledger sha256 at build: `{t['ledger']['sha256_at_build']}`.", ""]
     return "\n".join(out)
 
+def _i(x):
+    """Signed integer as the prose writes it: +3, 0, −6 (Unicode minus)."""
+    return "0" if x == 0 else (f"+{x}" if x > 0 else f"\u2212{-x}")
+
+
+def _ci(p):
+    return "[" + ", ".join(_i(v).lstrip("+") for v in p["ci95"]) + "]"
+
+
+def _n(x):
+    return f"{x:,.0f}"
+
+
+def prose_problems(t):
+    """Every number in the lane 19 LESSONS row and SHOWCASE section, rebuilt from the table and looked up in the text.
+
+    The prose is hand-written; this ties each figure it posts to table.json (a missing fragment is a mismatch)."""
+    with open(os.path.join(ROOT, "LESSONS.md")) as fh:
+        les = next((ln for ln in fh if ln.startswith("| cost-per-correct ")), "")
+    with open(os.path.join(ROOT, "SHOWCASE.md")) as fh:
+        sc = fh.read()
+    start = sc.find("## Lane 19 cost-per-correct")
+    sc = sc[start:sc.find("\n## ", start + 1)] if start >= 0 else ""
+    les, sc = les.replace("**", ""), sc.replace("**", "")
+    pr = {(p["hosted"].split("-")[2], p["local"].split("-")[0], p["exam"]): p for p in t["pairs"]}
+    par = {r["row"].split("-")[2] if r["kind"] == "hosted" else r["row"].split("-")[0]: r for r in t["pareto"]}
+    need = {"LESSONS": [], "SHOWCASE": []}
+    for (m, loc, e), p in pr.items():
+        full = f"{_i(p['dpass'])} ({p['hosted_wins']}/{p['local_wins']}) {_ci(p)}"
+        short = f"{_i(p['dpass'])} {_ci(p)}"
+        if e == "recap":
+            need["SHOWCASE"].append(short)
+            continue
+        need["SHOWCASE"].append(full)
+        need["LESSONS"].append(full if loc == "champion" else short)
+        if loc == "champion":
+            need["SHOWCASE"].append(f"{p['r_star_usd_metered']:.4f}")
+    excl = lambda loc: sum(p["excludes_zero"] for (m, l, e), p in pr.items() if l == loc and e != "recap")
+    need["LESSONS"] += [f"{excl('champion')} of 6 exclude zero", f"{excl('calib4')} of 6"]
+    h = par["haiku"]["exams"]
+    need["LESSONS"] += [f"email {min(h['email-triage']['pass_per_sit'])}\u2013{max(h['email-triage']['pass_per_sit'])} "
+                        f"(span {h['email-triage']['range']})",
+                        f"call {min(h['call-fields']['pass_per_sit'])}\u2013{max(h['call-fields']['pass_per_sit'])} "
+                        f"(span {h['call-fields']['range']})"]
+    hin = {par[m]["exams"]["total"]["input_tokens_per_case"] for m in ("haiku", "sonnet", "opus")}
+    hout = sorted(par[m]["exams"]["total"]["output_tokens_per_case"] for m in ("haiku", "sonnet", "opus"))
+    lin = {par[m]["exams"]["total"]["input_tokens_per_case"] for m in ("champion", "calib4")}
+    lout = sorted(par[m]["exams"]["total"]["output_tokens_per_case"] for m in ("champion", "calib4"))
+    if len(hin) == 1 and len(lin) == 1:
+        need["LESSONS"].append(f"{_n(hin.pop())} / {_n(hout[0])}\u2013{_n(hout[-1])}; local {_n(lin.pop())} / "
+                               f"{_n(lout[0])}\u2013{_n(lout[-1])}")
+    for m, name in (("haiku", "Haiku"), ("sonnet", "Sonnet"), ("opus", "Opus")):
+        c = par[m]["exams"]["total"]
+        rng = f" (sits {min(c['pass_per_sit'])}\u2013{max(c['pass_per_sit'])})" if par[m]["sits"] > 1 else " (single sit)"
+        need["SHOWCASE"].append(f"{name} {c['majority_pass']}{rng} at ${c['usd_per_case_metered']:.5f}, "
+                                f"{_n(c['input_tokens_per_case'])}" + (" in" if m == "haiku" else "") +
+                                f" / {_n(c['output_tokens_per_case'])}")
+    for m in ("champion", "calib4"):
+        c = par[m]["exams"]["total"]
+        need["SHOWCASE"].append(f"{m} {c['majority_pass']}")
+        need["SHOWCASE"].append(f"{_n(c['input_tokens_per_case'])} / {_n(c['output_tokens_per_case'])}")
+    rs = [p["r_star_usd_metered"] for p in t["pairs"] if p["r_star_usd_metered"] is not None]
+    rs_email = [p["r_star_usd_metered"] for p in t["pairs"] if p["r_star_usd_metered"] is not None and p["exam"] == "email-triage"]
+    probs = [f"{where}: no '{f}'" for where, text in (("LESSONS", les), ("SHOWCASE", sc)) for f in need[where] if f not in text]
+    if not (max(rs) <= 0.44 and "$0.44" in sc and max(rs_email) <= 0.02 and "$0.02 or less on email" in sc):
+        probs.append("SHOWCASE: the r* bounds ($0.44 overall, $0.02 on email) do not hold or are not posted")
+    if any(t["decider"][e]["default"] != "local" for e in EXAMS) or "local stays the default on all" not in sc:
+        probs.append("SHOWCASE: the decider line does not match the table")
+    return probs, sum(len(v) for v in need.values())
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -332,13 +402,15 @@ def main():
             with open(mp) as fh:
                 if fh.read() != render(t):
                     probs.append("table.md differs from its re-derivation")
+            pp, n_frag = prose_problems(t)
+            probs += pp
             if t["kill1_discrepancies"] or t["anchor_discrepancies"]:
                 probs.append("kill 1: re-derived numbers differ from committed files or anchors (posted as the result)")
             print(f"ledger sha256 now {live} ({'same as' if live == posted['ledger']['sha256_at_build'] else 'moved since'} build); "
                   f"recorded rows present: {not t['ledger']['missing_from_live_file']}")
             for p in probs:
                 print("MISMATCH:", p)
-            print(f"check: {len(t['pairs'])} pairs, {len(t['pareto'])} rows re-derived; " + ("FAIL" if probs else "ok"))
+            print(f"check: {len(t['pairs'])} pairs, {len(t['pareto'])} rows re-derived, {n_frag} LESSONS/SHOWCASE figures checked; " + ("FAIL" if probs else "ok"))
             return 1 if probs else 0
         t = build()
         os.makedirs(OUT_DIR, exist_ok=True)
