@@ -87,6 +87,10 @@ def pool_stats(rs):
     out.update({"ref_mismatch": len(mm), "ref_mismatch_share": r4(len(mm) / n),
                 "ref_mismatch_max_margin": r4(max((r["margin"] for r in mm), default=None)) if mm else None,
                 "ref_mismatch_margin_ge_0_5": sum(r["margin"] >= 0.5 for r in mm),
+                "ref_mismatch_margin_gt_near_tie": sum(r["margin"] > NEAR_TIE for r in mm),
+                "cos_final_median_by_checkpoint": {str(l): r4(med([r["cf"][k] for r in rs])) for k, l in enumerate(CK)},
+                "cos_final_max_by_checkpoint": {str(l): r4(max(r["cf"][k] for r in rs)) for k, l in enumerate(CK)},
+                "median_margin": r4(med([r["margin"] for r in rs])),
                 "ref_mismatch_seq_lt512": sum(r["seq_pos"] < 512 for r in mm),
                 "ref_mismatch_seq_ge512": sum(r["seq_pos"] >= 512 for r in mm),
                 "positions_seq_lt512": sum(r["seq_pos"] < 512 for r in rs)})
