@@ -1,0 +1,6 @@
+2026-12-01T10:42:11 drive start (gates): swap used 330.2 MB now; lane start 330.2 MB; stop at lane start + 2048 MB
+2026-12-01T10:42:32 gate-a: rc 0  20.6s  swap peak 330.2 MB (start of drive 330.2, delta +0.0)
+2026-12-01T10:44:04 gate-b: rc 0  92.7s  swap peak 444.0 MB (start of drive 330.2, delta +113.8)
+2026-12-01T10:44:19 gate-c-p0: rc 0  14.5s  swap peak 444.0 MB (start of drive 330.2, delta +113.8)
+2026-12-01T10:44:31 gate-c-p1: rc 0  12.4s  swap peak 436.0 MB (start of drive 330.2, delta +105.8)
+2026-12-01T10:44:31 drive done

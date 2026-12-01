@@ -83,3 +83,13 @@ the single-request one. A short JSON label has few near-ties, so exam verdicts s
   it too, the lane stops at the gates with both attempts posted; no third set-up (smaller prefill steps, fewer long cases) is tried,
   because each would change the design (chunked prefill is one of the causes the source names).
 - The scope job's numbers are unchanged; they now read for the 4-bit pack.
+
+## Note, 1 Dec 2026 10:50 (rerun, after the gates, before any arm)
+- Gates re-sat on the 4-bit e4b on a rebooted box (lane-start swap 330.25 MB, commit ef6820d): (a) `batch_generate` returned
+  text for both train prompts; (b) the 8 longest train prompts in one batch, 200 tokens: peak 8.19 GB, swap +113.8 MB; (c) the
+  same train prompt alone in two fresh processes gave identical token ids. Log: `docs/probes/batch-invariance/drive.log`.
+- **A harness fix, not a design change.** The solo path dropped the last token of a completion that ended on `max_tokens`
+  (`stream_generate` yields it on the final `length` response; the loop kept tokens only while `finish_reason` was None), so
+  gate (c) recorded 199 tokens where the batch path records 200. Every length-capped solo answer would have counted as "differs
+  in bytes". Fixed in `scripts/lane16_batch.py` before any arm ran: a token is kept unless `finish_reason == "stop"` (EOS, excluded
+  on both paths as defined above). Gate (c) is not re-sat: both its processes ran the same code and its conclusion stands.

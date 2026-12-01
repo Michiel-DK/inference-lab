@@ -177,7 +177,9 @@ class Gen:
         t0 = time.perf_counter()
         for r in stream_generate(self.model, self.tok, ids, max_tokens=max_tokens, sampler=make_sampler(temp=0.0)):
             parts.append(r.text)
-            if r.finish_reason is None:
+            # stream_generate (mlx_lm/generate.py:721-752) puts the max_tokens-th token on the final "length" response; only
+            # a "stop" response carries the EOS token, which is excluded as on the batch path (fix of 1 Dec, before any arm).
+            if r.finish_reason != "stop":
                 toks.append(int(r.token))
             last = r
         return [{"tokens": toks, "stream_text": "".join(parts), "finish_reason": last.finish_reason,
