@@ -3,6 +3,72 @@
 The post: one headline number with its spread, what was refused, the reopen threshold, and how to re-derive it
 (`python3 -m lab check <results file>`).
 
+## Lane 18 early-exit-settle: where a 2B Gemma's tokens settle, and what TIDE's label would do (1 Dec 2026)
+
+**What this is, and is not.** An upper bound, read off the full-depth run, on the share of **layers** a perfect per-token exit
+rule could skip on `mlx-community/gemma-4-e2b-it-8bit` (the lab's MLX 2B, not wilco's Ollama champion `gemma4:e2b-it-qat`, of
+which no MLX build exists here) over the 83 cases of the three exams. Every layer ran on every token. Nothing here measures speed,
+compute (layers 15–34 have a double-width MLP, so a layer is not an equal share of FLOPs) or an answer after a real exit. The lens
+is the plain logit lens through the model's own head (`embed_tokens.as_linear(norm(h_l))`). A model not trained for exit is
+biased at intermediate layers, so these settle layers are an upper bound on lateness; the size of that bias on a Gemma is not
+published and none is claimed. Origin: TIDE (`2603.21365`, RightNow AI). Its "98–99 % of tokens exit early" counts exits at its
+last layer and is not set beside anything here (lane 17's read, `docs/literature-2026-11-26-early-exit-cost.md`). Prediction
+committed first: `predictions/early-exit-settle.md` (`0fae6b1`), with the 27 and 30 Nov amendments above the scope job's stub.
+
+**Headline.** On thinking and answer tokens together (55,436 of 55,768 generated tokens), a perfect exit at each token's
+**prediction depth** (the layer from which the lens top-1 stays equal to the final top-1) would skip **16.2 %** of layers. At
+**first-agree** (CALM's oracle: first layer that agrees, whatever comes after) the figure is 19.3 %. Answer tokens: 14.6 %. No
+token settles before layer **19**, so 100 % settle past the KV boundary (layer 14): an exit here would leave no KV hole. **TIDE's
+convergence label (`cos(h_l, h_34) > 0.98`) never fires** at any checkpoint 3, 7, ..., 31: the cosine is ≈ 0 up to layer 19
+(median −0.01 to 0.003) and reaches a median of 0.909 (max 0.975) at layer 31. Load (1) reproduced lane 04 exactly: 0 of 83
+verdicts moved, per-call token counts identical on 83 of 83, held-out 32/55. No kill fired.
+
+| tokens (prediction depth) | n | median | first-agree median | layer saving (depth) | (first-agree) | settle at 34 (no saving) |
+|---|---|---|---|---|---|---|
+| thinking | 50,050 | 29 | 26 | 16.4 % | 19.5 % | 12.6 % |
+| answer | 5,386 | 29 | 29 | 14.6 % | 17.5 % | 8.3 % |
+| · answer content (not JSON punctuation) | 3,326 | 29 | 29 | 14.1 % | 17.5 % | 11.5 % |
+| JSON punctuation and whitespace (thinking ∪ answer) | 10,675 | 27 | 25 | 20.6 % | 23.3 % | 3.9 % |
+| thinking ∪ answer (the decider's pool) | 55,436 | 29 | 27 | **16.2 %** | 19.3 % | 12.2 % |
+| all generated (+ 249 channel markers, 83 stop tokens) | 55,768 | 29 | 27 | 16.3 % | 19.3 % | 12.1 % |
+
+Settle histogram (prediction depth, % of the channel's tokens; counts per layer in `posted.json` `hist_depth`):
+
+| layers | ≤ 18 | 19–21 | 22–24 | 25–27 | 28–30 | 31–33 | 34 |
+|---|---|---|---|---|---|---|---|
+| thinking | 0.0 | 1.1 | 27.7 | 14.0 | 24.4 | 20.1 | 12.6 |
+| answer | 0.0 | 1.0 | 18.6 | 10.0 | 32.2 | 30.0 | 8.3 |
+| JSON punctuation | 0.0 | 0.8 | 37.4 | 20.8 | 26.2 | 11.1 | 3.9 |
+
+**The reference.** Teacher-forced layer-34 top-1 differs from the generated id at 314 of 55,768 positions (0.56 %): 49 of 7,617
+below sequence position 512 and 265 of 48,151 past it (no sliding-window jump). 307 sit at margins ≤ 0.375 nats, 7 above, 6 at
+≥ 0.5 (max 1.5). Answer tokens: 13 mismatches, none above 0.375. Median final margin 14.8 nats; near-ties (≤ 0.375) are 3.8 % of
+tokens, and the median depth without them is unchanged (29).
+
+**The CALM-style arm (added by the amendment, no band).** Cosine to the previous layer > 0.98 at the live checkpoints fires on
+65.5 % of tokens, almost all at layer 31 (34,324) and 2,226 at layer 27. 30.9 % of its firings disagree with the final top-1
+(59.3 % of the layer-27 ones); its layer saving is 6.1 %.
+
+**Prediction against result.** Held (8 of 10 bands): answer median 29 (27–33), thinking median 29 (24–32), saving on all tokens
+16.3 % (12–30 %), on answer tokens 14.6 % (5–20 %), settled at ≥ 15: 100 % (≥ 85 %), the label fires before 31 on 0 % (0–20 %;
+the mis-exit band is met vacuously), reference mismatches 0.56 % (0–3 %). Refuted: JSON punctuation settles at ≤ 20 on **0.07 %**
+of those tokens, not ≥ 60 % (they settle at a median of 27, earlier than content but not early); and 6 reference mismatches sit at
+margins ≥ 0.5 nats (predicted: all under 0.5).
+
+**Decider (operator, as briefed).** Queue needs saving ≥ 25 % AND ≥ 90 % past the boundary AND label mis-exits < 1 % of answer
+tokens. Close needs saving < 10 %. Here: saving 16.2 % (fails the first clause), 100 % past 15 and past 14 (holds as written and as
+amended), label mis-exits 0 % of answer tokens (holds, but only because the label never fires). **Neither flip fires**; the
+operator decides. A real exit lane would need a rule other than TIDE's label, which on this model would exit nothing at 0.98.
+
+**What was not run.** No arm on the 4-bit e2b, the e4b or Ollama; no tuned lens (it would move settle layers earlier, by an
+unknown amount); no real exit (a skipped layer changes later tokens' context). These are the follow-ups the result would open.
+
+Re-derive (every number in this section and the LESSONS row):
+```sh
+python3 scripts/lane18_rows.py                                         # rows.jsonl.gz -> posted.json; exit 1 on drift
+~/.pyenv/versions/lewagon/bin/python3 -m lab check results/early-exit-settle.json   # load (1): held-out 32/55
+```
+
 ## Lane 15 cold-start-worker: where a cold start goes on a laptop, behind Runpod's worker interface (26–27 Nov 2026)
 
 **Question.** Runpod took a vLLM worker's `delayTime` from a median of 324 s to ~91 s (3 against 2 trials, Qwen3-32B-FP8 on
