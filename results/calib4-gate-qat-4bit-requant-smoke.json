@@ -5,14 +5,14 @@
  "prediction_commit": "d4ca681aa4627ebfb0e78522e4e82ef1891fb1f8",
  "lab_commit": "c594cc5dd93d70f3d270d936f2a0b766942c44e8",
  "model": {
-  "ref": "/Users/michieldekoninck/.cache/inference-lab/packs/gemma-4-e4b-it-qat-4bit-requant",
+  "ref": "~/.cache/inference-lab/packs/gemma-4-e4b-it-qat-4bit-requant",
   "snapshot": "gemma-4-e4b-it-qat-4bit-requant",
   "load_s": 2.6324835830018856,
   "mlx": "0.32.2",
   "mlx_lm": "0.31.3"
  },
  "wilco": {
-  "dir": "/Users/michieldekoninck/code/Michiel-DK/inference-lab/.claude/worktrees/wilco-pin-62fcd449",
+  "dir": ".claude/worktrees/wilco-pin-62fcd449",
   "pin": "62fcd449d5cb3ef7359a0a0262f0f403c929062d",
   "cases_sha256": "955dd3000007048b6472b802a5b8825144bcafa63e584f3096df5a8939314bfd",
   "grader": "sandbox/runner.py run_exam (per case), adapter_for -> lab.metering.MeteredMLX",

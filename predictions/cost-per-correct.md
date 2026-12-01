@@ -3,9 +3,9 @@
 Lane 19 (stub written 25 Nov 2026 by the scope job; this file committed 30 Nov 2026 by the lane, before anything is computed):
 at what review cost per miss does a hosted model cost less in total than the laptop, and is the pass gap behind it real? Reader
 question B5, studio path, publish level. Who it is for: the operator, deciding which model a flow-studio quote names for a triage
-or field-extraction step. No model is loaded or called; no key is used; committed files and the repo-radar price ledger only.
+or field-extraction step. No model is loaded or called; no key is used; committed files and the private-radar-repo price ledger only.
 
-origin: {"kind": "repo", "url": "https://github.com/RightNow-AI/inference-cost-truth", "label": "RightNow AI inference-cost-truth ('874 verified price rows across 24 providers', licence NOASSERTION, last push 18 Sep 2026): the question taken, not the data; our prices are the metered costs in the lab's hosted results and the repo-radar daily ledger"}
+origin: {"kind": "repo", "url": "https://github.com/RightNow-AI/inference-cost-truth", "label": "RightNow AI inference-cost-truth ('874 verified price rows across 24 providers', licence NOASSERTION, last push 18 Sep 2026): the question taken, not the data; our prices are the metered costs in the lab's hosted results and the private-radar-repo daily ledger"}
 
 **Step 0 (literature at [F]).** `docs/literature-2026-11-26-early-exit-cost.md` (26 Nov 2026) ranks both papers this lane leans on at
 [F]: Kapoor et al., *AI Agents That Matter*, `2407.01502` (§2.5 of the read) and Chen, Zaharia & Zou, *FrugalGPT*, `2305.05176` (§2.6).
@@ -41,7 +41,7 @@ Applied here, in the read's wording where it gives one:
 5. **Not tested.** A cheap-first cascade ("cheap first, hosted on doubt", FrugalGPT; AI Agents That Matter's escalation baseline) is
    **not** what this lane tests: a cascade needs a scoring function and model calls, and this lane loads no model. The post says it
    was not tested, not that it was considered and found worse (read §4 change 5).
-6. **Price sources.** The repo-radar ledger is the second price column; `inference-cost-truth` adds no column (dated 31 Jul, carries
+6. **Price sources.** The private-radar-repo ledger is the second price column; `inference-cost-truth` adds no column (dated 31 Jul, carries
    no accuracy; read §4 change 4).
 7. **Currency (lane's own note, no source).** Hosted dollars are USD; the decider's line is in EUR. No FX rate is in a committed file,
    so the comparison is made at parity (1 € = 1 $) and labelled so; at any rate where 1 € buys at least 1 $, parity can only understate
@@ -79,7 +79,7 @@ What is computed does not otherwise change. The stub below is the scope job's te
 > review cost per miss above which the hosted model costs less in total (local cost left unpriced) `[amended 30 Nov]` (only where
 > Δpass > 0; where Δpass ≤ 0 the local row
 > dominates and r* is "none"). Interval: a paired bootstrap over cases (10,000 resamples, seed fixed in the script) on Δpass, and for
-> Haiku the spread of Δpass over its three sits. A second price column re-prices the hosted tokens at the newest repo-radar ledger rate
+> Haiku the spread of Δpass over its three sits. A second price column re-prices the hosted tokens at the newest private-radar-repo ledger rate
 > (tagged `(ledger <date>)`; the metered column is tagged `(metered 9 Nov)`).
 > **Anchors, not predictions** (computed by the scope job on 25 Nov from the committed per-exam `heldout_majority_pass` and
 > `cost_usd_per_case` at `origin/main` cd91e60; the lane re-derives them and kill 1 fires on any difference). Against
@@ -98,7 +98,7 @@ What is computed does not otherwise change. The stub below is the scope job's te
 > **Kills.** (1) A re-derived pass count or metered $/case differs from its committed file: the post is the discrepancy. (2) Fewer than
 > two exams have a hosted row with Δpass > 0: there is no crossover to report; the post says local dominates and stops.
 > **What this cannot say.** The cost of a miss in a client's business (the €30 an hour is our assumption, shown as a parameter); the
-> laptop's own cost per case; anything outside these 55 cases; flows (the flow replays in roger3000_automations are the follow-up).
+> laptop's own cost per case; anything outside these 55 cases; flows (the flow replays in private-flow-repo are the follow-up).
 
 ## Mechanism
 

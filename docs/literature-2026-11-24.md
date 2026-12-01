@@ -156,7 +156,7 @@ Columns: setup, n, metric as written, headline with its location, what our run w
 - Comparable to any run of ours: not yet (no divergence lane exists; lane 04 keeps no logprobs, see the last section).
 
 ### 7. `mlx-lm` 0.31.3 batching source (F, code read; nothing run)
-Paths under `~/.pyenv/versions/lewagon/lib/python3.10/site-packages/mlx_lm/`.
+Paths under `<python-env>/lib/python3.10/site-packages/mlx_lm/`.
 - `batch_generate` (`generate.py:1887-1964`) builds a `BatchGenerator` (`:1486`, `__init__` `:1497-1520`: `completion_batch_size=32`,
   `prefill_batch_size=8`, `prefill_step_size=2048`, default sampler `mx.argmax`, `kwargs` pass through so `sampler=make_sampler(temp=0.0)`
   works) and returns **decoded texts only** (`:1952`, `BatchResponse(texts, stats, caches)`): no token counts or token ids.

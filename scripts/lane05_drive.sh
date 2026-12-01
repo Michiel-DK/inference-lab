@@ -3,7 +3,7 @@
 # 5 h of GPU have passed since the gate smoke (.lab-gpu-start). Each arm is its own results file; nothing is overwritten.
 set -u
 export HF_HUB_OFFLINE=1
-P=~/.pyenv/versions/lewagon/bin/python3
+P=python3
 E=mlx-community/gemma-4-e4b-it-4bit; L=LiquidAI/LFM2.5-8B-A1B-MLX-4bit
 start=$(date -j -u -f %Y-%m-%dT%H:%M:%SZ "$(cat .lab-gpu-start)" +%s)
 arms=(

@@ -1,7 +1,7 @@
 # 8bit-champion
 
 Lane 10 (written 10 Nov 2026, before any lane-10 load): is the 8-bit e4b good enough to be the lab's default local pack?
-One run: `champion-e4b-8bit`, the mlx arm (a). The flow arm (b) in roger3000_automations does not run. No 8-bit gemma4
+One run: `champion-e4b-8bit`, the mlx arm (a). The flow arm (b) in private-flow-repo does not run. No 8-bit gemma4
 Ollama tag exists on this machine (see "Not run"), so it has no prediction here or there.
 
 **This is a reproduction, not a first measurement.** Lane 04 already sat this pack on all 83 cases, three loads, at this
@@ -59,7 +59,7 @@ refuted.
 
 **Re-derive.**
 ```sh
-P=~/.pyenv/versions/lewagon/bin/python3
+P=python3
 $P -m lab check results/champion-e4b-8bit.json results/quant-gemma-4-e4b-it-8bit.json results/dense-gemma-4-e4b-it-4bit.json
 $P -m lab diff results/quant-gemma-4-e4b-it-8bit.json results/champion-e4b-8bit.json
 $P scripts/lane04_rows.py quant-gemma-4-e4b-it-8bit champion-e4b-8bit       # flip ids between the two 8-bit sits
@@ -67,7 +67,7 @@ $P scripts/lane04_rows.py dense-gemma-4-e4b-it-4bit champion-e4b-8bit       # 4 
 ```
 
 **Not run: the flow arm (b).** It was briefed as "does an 8-bit local model beat `gemma4-e2b-ctx16k` (76/155) on
-roger3000_automations' 155 flow sentences". It needs an 8-bit Ollama gemma4 tag.
+private-flow-repo's 155 flow sentences". It needs an 8-bit Ollama gemma4 tag.
 - `ollama show` on 10 Nov reads Q4_0 or Q4_K_M on every gemma4 tag: `gemma4-e2b-ctx16k`, `gemma4:e2b`,
   `gemma4-e2b-ctx16k-plain`, `gemma4-e4b-ctx16k`, `gemma4:e4b`, `gemma4-e4b-ctx16k-plain`, `gemma4:e4b-it-qat`,
   `gemma4:e2b-it-qat`.

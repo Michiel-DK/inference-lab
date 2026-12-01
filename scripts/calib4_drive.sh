@@ -8,7 +8,7 @@ set -u
 cd "$(dirname "$0")/.."
 export HF_HUB_OFFLINE=1
 export LAB_WILCO_DIR=${LAB_WILCO_DIR:-$HOME/code/Michiel-DK/inference-lab/.claude/worktrees/wilco-pin-62fcd449}
-P=~/.pyenv/versions/lewagon/bin/python3
+P=python3
 PRED=calibrated-4bit
 PK=$HOME/.cache/inference-lab/packs
 BASE=dense-gemma-4-e4b-it-4bit

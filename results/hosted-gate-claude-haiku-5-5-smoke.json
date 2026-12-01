@@ -30,7 +30,7 @@
  },
  "ceiling_usd": 2.0,
  "wilco": {
-  "dir": "/Users/michieldekoninck/code/Michiel-DK/inference-lab/.claude/worktrees/sched-lab-inf-09-hosted-baseline/../wilco-pin-62fcd449",
+  "dir": ".claude/worktrees/sched-lab-inf-09-hosted-baseline/../wilco-pin-62fcd449",
   "pin": "62fcd449d5cb3ef7359a0a0262f0f403c929062d",
   "cases_sha256": {
    "email-triage": "955dd3000007048b6472b802a5b8825144bcafa63e584f3096df5a8939314bfd",

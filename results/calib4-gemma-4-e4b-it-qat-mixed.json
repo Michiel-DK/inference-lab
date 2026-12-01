@@ -30,7 +30,7 @@
   "load_protocol": "each load is its own python process (fresh mlx-lm load, weights re-read from disk)"
  },
  "wilco": {
-  "dir": "/Users/michieldekoninck/code/Michiel-DK/inference-lab/.claude/worktrees/wilco-pin-62fcd449",
+  "dir": ".claude/worktrees/wilco-pin-62fcd449",
   "pin": "62fcd449d5cb3ef7359a0a0262f0f403c929062d",
   "cases_sha256": {
    "call-fields": "16ea5b0295a4ff2cf4911cbfa55a451014d99f6759875d1eb5098b717d4951af",

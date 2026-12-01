@@ -19,7 +19,7 @@ regenerated, and a number is posted only with the command that re-derives it.
   83 unstable, for +2.3 to +3.9 GB peak and ≤ ×1.16 wall.
 - Lane 10: re-sat e4b-8bit: 41/55 again, 0 of 83 flips, peak 9.18 GB (`results/champion-e4b-8bit.json`).
 - Scope: measured for mlx packs on the wilco exams. It is not shown to carry over to Ollama on the flow sentences. In
-  roger3000_automations experiment 15-local-8bit (10 Nov, draft PR #50 there), one pass of Q8_0 e4b at 16k scored
+  private-flow-repo experiment 15-local-8bit (10 Nov, draft PR #50 there), one pass of Q8_0 e4b at 16k scored
   99/155, against 105 for the stock 4-bit `gemma4:e4b` (three passes). That one pass does not separate precision from
   runtime and task. See SHOWCASE lane 10.
 
@@ -35,7 +35,7 @@ After the upgrade to macOS 27.2.1 (same pins: mlx 0.32.2, mlx-lm 0.31.3), the e4
 83 cases unstable on any model. Re-derive it (no model, no GPU, no wilco checkout needed):
 
 ```sh
-~/.pyenv/versions/lewagon/bin/python3 -m lab check results/dense-gemma-4-e2b-it-4bit.json \
+python3 -m lab check results/dense-gemma-4-e2b-it-4bit.json \
   results/dense-gemma-4-e4b-it-4bit.json results/dense-llama-3.1-8b-instruct-4bit.json
 ```
 
@@ -43,7 +43,7 @@ After the upgrade to macOS 27.2.1 (same pins: mlx 0.32.2, mlx-lm 0.31.3), the e4
 `LESSONS.md` has prediction-to-result rows.
 
 ```sh
-P=~/.pyenv/versions/lewagon/bin/python3          # mlx 0.32.2, mlx-lm 0.31.3 (requirements.txt pins)
+P=python3          # mlx 0.32.2, mlx-lm 0.31.3 (requirements.txt pins)
 $P -m pytest -q                                  # lab gate, no GPU, no model (needs wilco at the pin, else one test fails)
 $P -m lab diff <a> <b>                           # difference of two results files
 $P -m lab run <model> --name <run> --smoke       # refuses without a committed predictions/<run>.md

@@ -7,7 +7,7 @@ Rank letters: **A** measured on our cases on this machine; **B** adjacent measur
 
 ## Prediction
 
-**Box and price.** One 24 GB L4-class card. Prices the radar read on 2 Oct 2026 (`repo-radar/data/prices/gpu-hours.tsv`, rank
+**Box and price.** One 24 GB L4-class card. Prices the radar read on 2 Oct 2026 (`private-radar-repo/data/prices/gpu-hours.tsv`, rank
 C, will have moved): RunPod L4 secure $0.49/h, Scaleway `L4-1-24G` €0.79/h, OVH L4 $1.00/h; an AWS `g6.xlarge` (L4) is in the
 same band (⚠️ UNVERIFIED, from memory, around $0.80/h on-demand). I predict the lane picks Scaleway or RunPod and the posted
 hourly rate is **€0.45–0.80**. Total spent for the lane: **€2–6** (2–4 box-hours: image pull, two model loads, three exams × two

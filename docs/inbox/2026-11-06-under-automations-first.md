@@ -1,6 +1,6 @@
 # metal-kernels under automations-first (6 Nov 2026)
 
-> STATUS: working-note, pointer. Written 2026-11-06 from `roger3000-hq/strategy/automations-first-repo-plan-2026-11-06.md` (private hq repo). Verb for this repo: **lab, standby (no result yet)**.
+> STATUS: working-note, pointer. Written 2026-11-06 from `private-strategy-repo/strategy/automations-first-repo-plan-2026-11-06.md` (private hq repo). Verb for this repo: **lab, standby (no result yet)**.
 > Verbs: code = takes commits · lab = research repo on standby, fires under the lab rule below · freeze = no commits, stays as is · write-up = one public page, then freeze · archive = GitHub archive flag · leave = concept, nothing to do.
 
 ## What this repo is now

@@ -8,7 +8,7 @@ decider: the operator, on which local model / quantisation / runtime the inferen
 was read from the PDF text this session (`pdftotext`, saved outside the repo); arXiv ids were checked against the PDF's own title page.
 Numbers marked **(computed)** are my arithmetic on a read formula and our posted figures, not a published number.
 
-Before this read, `LITERATURE.md` held no paper at all: its rows are mlx-lm source, wilco snapshots, vendor cards and agent-sandbox
+Before this read, `LITERATURE.md` held no paper at all: its rows are mlx-lm source, wilco snapshots, vendor cards and private-exam-repo
 probes, and the closest papers were named only in `predictions/*.md` mechanisms ("rank C, not read") or not at all.
 
 ## 0. Decider outcome

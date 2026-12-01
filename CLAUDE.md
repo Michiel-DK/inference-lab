@@ -7,7 +7,7 @@ and keeps its own rules (README, bottom half).
 ## Bearings
 
 ```sh
-P=~/.pyenv/versions/lewagon/bin/python3     # the env with mlx 0.32.2 / mlx-lm 0.31.3 (requirements.txt pins)
+P=python3     # the env with mlx 0.32.2 / mlx-lm 0.31.3 (requirements.txt pins)
 $P -m pytest -q                             # the lab gate (tests/lab; no GPU, no model)
 $P -m lab check results/<run>.json          # re-derives every posted aggregate; exit 1 on drift
 $P -m lab diff <a> <b>
@@ -23,3 +23,6 @@ $P -m lab energy results/<run>.json --capture F --idle-start ISO --idle-end ISO 
 - wilco is read-only and pinned (`docs/CASES.md`); moving the pin is its own commit with the new hashes.
 - Wh comes only from an operator-started `sudo powermetrics` capture (`lab/energy.py`); without one it is `null`, never 0.
 - Work in a worktree from `origin/main`; open a PR; never merge from a lane.
+- Lanes work in the private working repo. The public `Michiel-DK/inference-lab` is a cut of it, built by
+  `scripts/publish-public-snapshot.sh` (home paths become repo-relative, private repository names neutral; the script, its
+  rules and its test stay private). Never push to the public repo from a lane: the standing refresh or the operator does.

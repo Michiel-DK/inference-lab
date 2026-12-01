@@ -11,7 +11,7 @@ Rank letters: **A** measured on our cases on this machine; **B** adjacent measur
 outcomes, by pair:
 
 1. **Gemma 4 target with a Gemma 4 draft (e4b + e2b) on mlx-lm 0.31.3: the harness breaks, and that is the finding.** The
-   sandbox ran exactly this through `mlx_lm.server` on 1 Nov (`agent-sandbox/docs/probes/mlx-s1-2026-11-01`, rank A): every
+   sandbox ran exactly this through `mlx_lm.server` on 1 Nov (`private-exam-repo/docs/probes/mlx-s1-2026-11-01`, rank A): every
    email-triage call raised `broadcast_shapes` in `scaled_dot_product_attention` once the context passed ~512 tokens, and below
    that the drafted text was wrong and 2× slower. I predict the in-process `generate` path reproduces it: 0 gradable answers on
    ≥ 80 of 83 cases, so no tokens/s number. Probability I put on this if the lane picks the Gemma pair: 0.8.

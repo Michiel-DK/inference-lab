@@ -2,7 +2,7 @@
 # Lane 06 arms in the pre-registered order (predictions/speculative.md addendum). Each arm is its own results file.
 set -u
 export HF_HUB_OFFLINE=1
-P=~/.pyenv/versions/lewagon/bin/python3
+P=python3
 T=mlx-community/gemma-4-e4b-it-4bit; D=mlx-community/gemma-4-e2b-it-4bit
 arms=(
   "spec-gate-gemma-4-e4b-it-4bit-control-smoke --smoke"

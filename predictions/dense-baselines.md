@@ -16,7 +16,7 @@ the rows marked † apply to it. The predictions below are per named model; a di
 
 **Baseline.** wilco's committed snapshots at the pin (`agent-exam-suite@62fcd449`, `evals/<exam>/snapshot.json`, Ollama 0.40.11,
 QAT Q4_0 champions, 3 loads, rank B because the engine differs) and the sandbox's mlx_lm.server run of `gemma-4-e4b-it-4bit` on
-email-triage (`agent-sandbox/docs/probes/mlx-s1-2026-11-01`, arm A, 3 loads, 16/20 held-out, 37.6 tok/s, rank A).
+email-triage (`private-exam-repo/docs/probes/mlx-s1-2026-11-01`, arm A, 3 loads, 16/20 held-out, 37.6 tok/s, rank A).
 
 **Pass fraction (held-out; all-cases in brackets where I have a view). Metric `pass_rate` per exam.**
 

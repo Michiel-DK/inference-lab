@@ -11,7 +11,7 @@ set -u
 cd "$(dirname "$0")/.."
 export HF_HUB_OFFLINE=1
 export LAB_WILCO_DIR=${LAB_WILCO_DIR:-$HOME/code/Michiel-DK/inference-lab/.claude/worktrees/wilco-pin-62fcd449}
-P=~/.pyenv/versions/lewagon/bin/python3
+P=python3
 M=mlx-community/Qwen3-4B-4bit
 PRED=context-kv-truncation
 mkdir -p .lab-scratch

@@ -1,6 +1,6 @@
 """Wh per case from a macOS `powermetrics` capture. Stdlib only, never starts a process, never needs root.
 
-The method is agent-sandbox's, not new here: `scripts/energy_report.py` at agent-sandbox@2806cbd0 (PR #158), as used for
+The method is private-exam-repo's, not new here: `scripts/energy_report.py` at private-exam-repo@2806cbd0 (PR #158), as used for
 docs/probes/energy-resnapshot-2026-11-01/RESULTS.md (0.031-0.169 Wh per case, 1 Nov). Same rules, restated:
 
   capture   the OPERATOR runs, under sudo, around `lab run`:
@@ -24,7 +24,7 @@ import plistlib
 import statistics
 from datetime import datetime, timedelta, timezone
 
-METHOD = ("agent-sandbox@2806cbd0 scripts/energy_report.py (PR #158): powermetrics cpu_power,gpu_power,ane_power, "
+METHOD = ("private-exam-repo@2806cbd0 scripts/energy_report.py (PR #158): powermetrics cpu_power,gpu_power,ane_power, "
           "processor.combined_power, overlap-weighted, median idle subtracted, coverage >= 0.9; per case = run net J / n")
 TAG = "metered: powermetrics package power (CPU+GPU+ANE), laptop, serial"
 PARTS = ("cpu_power", "gpu_power", "ane_power")

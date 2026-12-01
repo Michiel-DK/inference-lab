@@ -115,7 +115,7 @@ unknown amount); no real exit (a skipped layer changes later tokens' context). T
 Re-derive (every number in this section and the LESSONS row):
 ```sh
 python3 scripts/lane18_rows.py                                         # rows.jsonl.gz -> posted.json; exit 1 on drift
-~/.pyenv/versions/lewagon/bin/python3 -m lab check results/early-exit-settle.json   # load (1): held-out 32/55
+python3 -m lab check results/early-exit-settle.json   # load (1): held-out 32/55
 ```
 ## Lane 16 batch-invariance: does an answer change with the batch it shares? (MLX, temperature 0, 1 Dec 2026)
 
@@ -148,7 +148,7 @@ lanes 02, 04 and 10. It does not hold when a request shares a batch. There, the 
 of 60 cases. Not tested: a server under load, Ollama or llama.cpp, the 8-bit pack, other machines. Reopen: a batch-invariant MLX
 kernel, or the 8-bit pack sat in batches.
 
-Re-derive: `~/.pyenv/versions/lewagon/bin/python3 scripts/lane16_rows.py`. It reads `docs/probes/batch-invariance/rows.jsonl`,
+Re-derive: `python3 scripts/lane16_rows.py`. It reads `docs/probes/batch-invariance/rows.jsonl`,
 compares the result with `posted.json`, the LESSONS row and this section, and exits 1 on drift.
 
 ## Lane 15 cold-start-worker: where a cold start goes on a laptop, behind Runpod's worker interface (26–27 Nov 2026)
@@ -184,7 +184,7 @@ The weights are the largest stage (43 % / 51 %). A worker stopped with `SIGSTOP`
 
 Re-derive (every number in this section, the LESSONS row and the lane's article):
 ```sh
-~/.pyenv/versions/lewagon/bin/python3 scripts/lane15_rows.py    # reads docs/probes/cold-start-worker/rows.jsonl; exit 1 on drift
+python3 scripts/lane15_rows.py    # reads docs/probes/cold-start-worker/rows.jsonl; exit 1 on drift
 ```
 Rows were written by `scripts/lane15_drive.py --phase trial` (worker: `scripts/lane15_worker.py`, venv in
 `docs/probes/cold-start-worker/env.txt`). They are committed and are never regenerated: the driver refuses to run when trial rows exist.
@@ -493,7 +493,7 @@ fire.
 
 Re-derive:
 ```sh
-P=~/.pyenv/versions/lewagon/bin/python3
+P=python3
 $P -m lab check results/champion-e4b-8bit.json results/quant-gemma-4-e4b-it-8bit.json results/dense-gemma-4-e4b-it-4bit.json
 $P scripts/lane04_rows.py quant-gemma-4-e4b-it-8bit champion-e4b-8bit     # 0 of 83 flipped; wall 94.5 -> 95.1
 $P scripts/lane04_rows.py dense-gemma-4-e4b-it-4bit champion-e4b-8bit     # 36 -> 41, 16 ids, the same ids as lane 04
@@ -521,16 +521,16 @@ smaller model at 8-bit. bf16 never, on this box. The basis:
 
 On this 16 GB box the e4b-8bit peak (9.18 GB) fits with the headroom when ≥ 11.2 GB is free; it read 13.6 GB tonight.
 
-**Not run: the flow arm (b).** roger3000_automations' 155 flow sentences run on Ollama. `ollama show` reads every gemma4 tag
+**Not run: the flow arm (b).** private-flow-repo's 155 flow sentences run on Ollama. `ollama show` reads every gemma4 tag
 as Q4_0 or Q4_K_M. The manifests hold only `gemma4/{e2b, e2b-it-qat, e4b, e4b-it-qat}`, so no Q8_0 gemma4 base is on disk
 to build a 16k tag from. The only 16k Q8_0 tag is qwen3-8b, a different model, which would confound model and
-precision. For context: agent-sandbox's e31 probe killed a qwen3 Q8_0 arm at 16k at about 14× the 4k wall. So the local
-flow arm stays `gemma4-e2b-ctx16k`, at 76/155 on all three passes (roger3000_automations
+precision. For context: private-exam-repo's e31 probe killed a qwen3 Q8_0 arm at 16k at about 14× the 4k wall. So the local
+flow arm stays `gemma4-e2b-ctx16k`, at 76/155 on all three passes (private-flow-repo
 `experiments/RESULTS.md:133,143,153`, read-only), and this rule does not reach it. The mlx pack has no Ollama equivalent here.
 
 **Update, 10 Nov evening: the flow arm ran, and the rule does not carry over to it.** The operator pulled
 `gemma4:e4b-it-q8_0` at 11:14, which met the first reopen threshold below. This job built `gemma4-e4b-ctx16k-q8` from
-it (`num_ctx 16384`, digest `0f992909c10f…`). It ran roger3000_automations experiment 15-local-8bit once, with the
+it (`num_ctx 16384`, digest `0f992909c10f…`). It ran private-flow-repo experiment 15-local-8bit once, with the
 prediction committed first. That repo's draft PR #50 holds the files, and its `node experiments/check.js` exits 0. The
 three totals are table rows in `experiments/RESULTS.md` at `de60f16`: 99 at :193, 105 at :163, 76 at :133.
 - **Pass count: 99/155.** The prediction was 107, band 102–112.
@@ -1097,9 +1097,9 @@ e4b. `renewal-heldout-medium` goes up in e4b and Llama and down in e2b.
 
 Re-derive (every number above):
 ```sh
-~/.pyenv/versions/lewagon/bin/python3 -m lab check results/quant-*.json \
+python3 -m lab check results/quant-*.json \
   results/dense-gemma-4-e2b-it-4bit.json results/dense-gemma-4-e4b-it-4bit.json results/dense-llama-3.1-8b-instruct-4bit.json
-P=~/.pyenv/versions/lewagon/bin/python3
+P=python3
 $P scripts/lane04_rows.py dense-gemma-4-e2b-it-4bit quant-gemma-4-e2b-it-8bit quant-gemma-4-e2b-it-bf16
 $P scripts/lane04_rows.py quant-gemma-4-e2b-it-8bit quant-gemma-4-e2b-it-bf16
 $P scripts/lane04_rows.py dense-gemma-4-e4b-it-4bit quant-gemma-4-e4b-it-8bit
@@ -1223,10 +1223,10 @@ as in lane 02: all 83 cases at wilco pin `62fcd449`, three fresh loads, wilco's 
 
 Re-derive (every aggregate above):
 ```sh
-~/.pyenv/versions/lewagon/bin/python3 -m lab check results/moe-lfm2.5-8b-a1b-mlx-4bit.json \
+python3 -m lab check results/moe-lfm2.5-8b-a1b-mlx-4bit.json \
   results/moe-gate-gpt-oss-20b-smoke.json results/dense-gemma-4-e2b-it-4bit.json \
   results/dense-gemma-4-e4b-it-4bit.json results/dense-llama-3.1-8b-instruct-4bit.json
-~/.pyenv/versions/lewagon/bin/python3 scripts/lane03_rows.py moe-lfm2.5-8b-a1b-mlx-4bit moe-gate-gpt-oss-20b-smoke \
+python3 scripts/lane03_rows.py moe-lfm2.5-8b-a1b-mlx-4bit moe-gate-gpt-oss-20b-smoke \
   dense-gemma-4-e2b-it-4bit dense-gemma-4-e4b-it-4bit dense-llama-3.1-8b-instruct-4bit
 ```
 Three kinds of figure come from `scripts/lane03_rows.py` over the checked rows, which are covered by `rows_sha256`:
@@ -1306,7 +1306,7 @@ are the same number. Kill clause (more than 3 unstable cases on any model): not 
 
 Re-derive (every number in the table and below):
 ```sh
-LAB_WILCO_DIR=<clone at 62fcd449> ~/.pyenv/versions/lewagon/bin/python3 -m lab check \
+LAB_WILCO_DIR=<clone at 62fcd449> python3 -m lab check \
   results/dense-gemma-4-e2b-it-4bit.json results/dense-gemma-4-e4b-it-4bit.json results/dense-llama-3.1-8b-instruct-4bit.json
 ```
 (`lab check` needs no wilco checkout; the clone is only needed to re-run.) The numbers that are row-level reads, not aggregates

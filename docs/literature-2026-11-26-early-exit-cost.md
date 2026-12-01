@@ -217,7 +217,7 @@ safe boundary**:
   2026-08-31; the API's `pushed_at` is 18 Sep 2026. At 26 Nov the data is almost four months old.
 - **Licence.** The GitHub API reports NOASSERTION because the licence file is named `LICENSE-DATA`; it holds "Creative Commons Attribution
   4.0 International (CC BY 4.0)" and the README says "Licensed CC BY 4.0" for the data files. The scripts carry no code licence.
-- **Lane 19 takes the question, not the data** (as briefed). Its price column is the repo-radar ledger and the lab's own metered cost.
+- **Lane 19 takes the question, not the data** (as briefed). Its price column is the private-radar-repo ledger and the lab's own metered cost.
 
 ## 3. Lane 18 against the bar
 
@@ -267,7 +267,7 @@ runs on this evidence. Definitions that exist, and what the lane may and may not
      results files already hold them.
   3. Show the accuracy-against-dollars pair (the Pareto view) next to `r*`; AI Agents That Matter reports means over five runs with a
      range. Lane 19's Sonnet and Opus rows are **single sits** (Haiku has three), and the post should say so beside every Δpass. (2.5.)
-  4. The repo-radar ledger is the lane's price source; `inference-cost-truth` is dated 31 Jul and carries no accuracy, so it adds no column.
+  4. The private-radar-repo ledger is the lane's price source; `inference-cost-truth` is dated 31 Jul and carries no accuracy, so it adds no column.
   5. A cascade ("cheap first, hosted on doubt") is FrugalGPT's and AI Agents That Matter's baseline; lane 19 does not test one. The post
      should say it is not tested, not that it was considered and found worse.
 - **May not:** claim a published precedent for pricing a wrong answer (AI Agents That Matter §5.2 leaves it to future work); call the
@@ -281,7 +281,7 @@ runs on this evidence. Definitions that exist, and what the lane may and may not
 - Quote match: a `python3 -I` script checked 36 quoted source passages against the fetched text (whitespace, apostrophes and dashes normalised): 35 match; the one that does not, the repository description's "874 verified price rows ...", comes from the GitHub API, not from a file.
 - Algebra of section 4: a five-trial numeric check that total-cost and per-correct crossovers are `C_h/Δ` and `C_h·P_l/(N·Δ)`, ratio `P_l/N`.
 - Code: `gh api repos/RightNow-AI/TIDE/contents/python/TIDE/<file>.py` for the files named in 2.1 (head `8bdc187`);
-  `~/.pyenv/versions/lewagon/lib/python3.10/site-packages/mlx_lm/models/gemma4_text.py` (version printed `0.31.3`) and the cached e2b-8bit
+  `<python-env>/lib/python3.10/site-packages/mlx_lm/models/gemma4_text.py` (version printed `0.31.3`) and the cached e2b-8bit
   `config.json` for 2.7.
 
 ## 6. What our pages may and may not claim

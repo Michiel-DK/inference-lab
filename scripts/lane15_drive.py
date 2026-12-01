@@ -1,7 +1,7 @@
 """Lane 15 driver: start the Runpod worker fresh, time it stage by stage, append one JSON row per trial.
 
-    HF_HUB_OFFLINE=1 LAB_WILCO_DIR=<pin clone> ~/.pyenv/versions/lewagon/bin/python3 scripts/lane15_drive.py --phase gate
-    HF_HUB_OFFLINE=1 LAB_WILCO_DIR=<pin clone> ~/.pyenv/versions/lewagon/bin/python3 scripts/lane15_drive.py --phase trial
+    HF_HUB_OFFLINE=1 LAB_WILCO_DIR=<pin clone> python3 scripts/lane15_drive.py --phase gate
+    HF_HUB_OFFLINE=1 LAB_WILCO_DIR=<pin clone> python3 scripts/lane15_drive.py --phase trial
 
 Design: predictions/cold-start-worker.md ("Pre-run notes"). Per worker: cat the pack's weight files (warm cache, timed), spawn
 the worker in its own session, poll GET / every 20 ms until it answers (server accepting), POST /runsync twice, then SIGSTOP the

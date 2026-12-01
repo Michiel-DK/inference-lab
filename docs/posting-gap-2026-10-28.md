@@ -12,7 +12,7 @@ KV cache, speculative decoding (Eagle).
 | bucket | lines | portfolio |
 |---|---|---|
 | screen-out, zero files anywhere | MSL, mobile GPU kernels, kernel optimisation, TP/PP/EP, diffusion/ViT, PhD/pubs | nothing (the `metal` compiler was not even installed; MLX needs none) |
-| one bullet where the portfolio is strong | "apply empirical research to serving; design robust evaluation frameworks; iterate" | agent-sandbox: registered predictions, rule-A snapshots, quantisation + KV-cache bake-offs with per-case flips, prefix-cache measurement, a 27B paged on 16 GB with the memory recorded, a LoRA that cut output tokens 85% at held score |
+| one bullet where the portfolio is strong | "apply empirical research to serving; design robust evaluation frameworks; iterate" | private-exam-repo: registered predictions, rule-A snapshots, quantisation + KV-cache bake-offs with per-case flips, prefix-cache measurement, a 27B paged on 16 GB with the memory recorded, a LoRA that cut output tokens 85% at held score |
 | reading depth only | quantisation, KV cache, flash attention, speculative decoding, pruning | measured the first two, toggled the third, papers only on the last two |
 
 **The overlap is the method, not the craft.** The sentence that survives a check today: *"I have measured
@@ -29,9 +29,9 @@ written a kernel."*
 
 None of these reaches "proven mobile kernel experience". Do not claim it does.
 
-## The two cheapest things that are not kernels (agent-sandbox, one evening each, $0)
+## The two cheapest things that are not kernels (private-exam-repo, one evening each, $0)
 
 Speculative decoding (`mlx_lm.server --draft-model`, e2b drafting for e4b, rule A, prediction "0 flips")
 and MLX KV-bits (`--kv-bits 8/4`, same exams as M7). They put a measurement of our own behind the two
-"understanding of" items we only have paper rows for. Filed in agent-sandbox
+"understanding of" items we only have paper rows for. Filed in private-exam-repo
 `docs/inbox/2026-10-28-serving-and-inference-what-we-have-what-the-posting-wants-readme-gap.md` §4.

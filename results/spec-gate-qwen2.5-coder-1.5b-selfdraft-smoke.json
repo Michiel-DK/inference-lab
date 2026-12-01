@@ -6,7 +6,7 @@
  "prediction_commit": "043e8bd4b1e7a9b7cc7cde2c2161ed01c6d2e8cc",
  "lab_commit": "a2db8ef0efd099ff8540d78b152f5c7a3e56525a",
  "model": {
-  "ref": "/Users/michieldekoninck/.cache/huggingface/hub/models--mlx-community--Qwen2.5-Coder-1.5B-bf16/snapshots/f72319a490488467139c14f76b18f9416baf63a5",
+  "ref": "~/.cache/huggingface/hub/models--mlx-community--Qwen2.5-Coder-1.5B-bf16/snapshots/f72319a490488467139c14f76b18f9416baf63a5",
   "snapshot": "f72319a490488467139c14f76b18f9416baf63a5",
   "mlx": "0.32.2",
   "mlx_lm": "0.31.3",
@@ -20,7 +20,7 @@
   "load_protocol": "each load is its own python process (fresh mlx-lm load, weights re-read from disk)"
  },
  "wilco": {
-  "dir": "/Users/michieldekoninck/code/Michiel-DK/inference-lab/.claude/worktrees/wilco-pin-62fcd449",
+  "dir": ".claude/worktrees/wilco-pin-62fcd449",
   "pin": "62fcd449d5cb3ef7359a0a0262f0f403c929062d",
   "cases_sha256": {
    "email-triage": "955dd3000007048b6472b802a5b8825144bcafa63e584f3096df5a8939314bfd",
@@ -297,17 +297,17 @@
  "rows_sha256": "63d89b13bae43400b7d09db961fe29c47fd4d896a2f464699c1c70e94e93628a",
  "speculative": {
   "requested": {
-   "draft": "/Users/michieldekoninck/.cache/huggingface/hub/models--mlx-community--Qwen2.5-Coder-1.5B-bf16/snapshots/f72319a490488467139c14f76b18f9416baf63a5",
+   "draft": "~/.cache/huggingface/hub/models--mlx-community--Qwen2.5-Coder-1.5B-bf16/snapshots/f72319a490488467139c14f76b18f9416baf63a5",
    "num_draft_tokens": 3
   },
   "target": {
-   "ref": "/Users/michieldekoninck/.cache/huggingface/hub/models--mlx-community--Qwen2.5-Coder-1.5B-bf16/snapshots/f72319a490488467139c14f76b18f9416baf63a5",
+   "ref": "~/.cache/huggingface/hub/models--mlx-community--Qwen2.5-Coder-1.5B-bf16/snapshots/f72319a490488467139c14f76b18f9416baf63a5",
    "snapshot": "f72319a490488467139c14f76b18f9416baf63a5",
    "tokenizer_sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf"
   },
   "prompt_cache": "not passed: speculative_generate_step builds one per model (make_prompt_cache)",
   "draft": {
-   "ref": "/Users/michieldekoninck/.cache/huggingface/hub/models--mlx-community--Qwen2.5-Coder-1.5B-bf16/snapshots/f72319a490488467139c14f76b18f9416baf63a5",
+   "ref": "~/.cache/huggingface/hub/models--mlx-community--Qwen2.5-Coder-1.5B-bf16/snapshots/f72319a490488467139c14f76b18f9416baf63a5",
    "snapshot": "f72319a490488467139c14f76b18f9416baf63a5",
    "tokenizer_sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf"
   },
