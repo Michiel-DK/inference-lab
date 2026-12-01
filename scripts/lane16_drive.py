@@ -74,9 +74,11 @@ def run_job(job, base_swap):
     return rc
 
 
-# The swap budget is the LANE's, not the drive's: measured once, at the first drive start of the lane (drive-8bit.log,
-# 2026-11-26T23:18:59, 2208.5 MB used). A re-started drive must not reset its own meter.
-LANE_START_SWAP_MB = 2208.5
+# The swap budget is the LANE's, not the drive's. Rerun of 1 Dec 2026 (amendment of 27 Nov, decision
+# lab-inf-16-batch-invariance-rerun, A): re-read at the start of this run, 2026-12-01T10:39:56 WET,
+# `vm.swapusage: total = 2048.00M  used = 330.25M` (box up 20:53). The first run's baseline was 2208.5 MB
+# (drive-8bit.log, 26 Nov); its gate files are kept in raw-8bit/ and raw-4bit-run1/ and are not graded.
+LANE_START_SWAP_MB = 330.25
 
 
 def main(which):
