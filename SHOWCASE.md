@@ -18,9 +18,11 @@ committed first: `predictions/early-exit-settle.md` (`0fae6b1`), with the 27 and
 **Headline.** On thinking and answer tokens together (55,436 of 55,768 generated tokens), a perfect exit at each token's
 **prediction depth** (the layer from which the lens top-1 stays equal to the final top-1) would skip **16.2 %** of layers. At
 **first-agree** (CALM's oracle: first layer that agrees, whatever comes after) the figure is 19.3 %. Answer tokens: 14.6 %. No
-token settles before layer **19**, so 100 % settle past the KV boundary (layer 14): an exit here would leave no KV hole. **TIDE's
+token settles before layer **19**, so 100 % settle past the KV boundary (layer 14). By the code read of mlx-lm 0.31.3, an oracle
+exit at layer 14 or later leaves no KV entry missing; no real exit was run. **TIDE's
 convergence label (`cos(h_l, h_34) > 0.98`) never fires** at any checkpoint 3, 7, ..., 31: the cosine is ≈ 0 up to layer 19
-(median −0.01 to 0.003) and reaches a median of 0.909 (max 0.975) at layer 31. Load (1) reproduced lane 04 exactly: 0 of 83
+(median −0.01 to 0.003), steps to 0.654 at layer 23 and reaches a median of 0.909 (max 0.975) at layer 31 (why it steps is
+not tested). Load (1) reproduced lane 04 exactly: 0 of 83
 verdicts moved, per-call token counts identical on 83 of 83, held-out 32/55. No kill fired.
 
 | tokens (prediction depth) | n | median | first-agree median | layer saving (depth) | (first-agree) | settle at 34 (no saving) |
@@ -52,7 +54,7 @@ tokens, and the median depth without them is unchanged (29).
 **Prediction against result.** Held (8 of 10 bands): answer median 29 (27–33), thinking median 29 (24–32), saving on all tokens
 16.3 % (12–30 %), on answer tokens 14.6 % (5–20 %), settled at ≥ 15: 100 % (≥ 85 %), the label fires before 31 on 0 % (0–20 %;
 the mis-exit band is met vacuously), reference mismatches 0.56 % (0–3 %). Refuted: JSON punctuation settles at ≤ 20 on **0.07 %**
-of those tokens, not ≥ 60 % (they settle at a median of 27, earlier than content but not early); and 6 reference mismatches sit at
+of those tokens, not ≥ 60 % (median 27 across thinking ∪ answer; in the answer channel their median is 29, the same as content's); and 6 reference mismatches sit at
 margins ≥ 0.5 nats (predicted: all under 0.5).
 
 **Decider (operator, as briefed).** Queue needs saving ≥ 25 % AND ≥ 90 % past the boundary AND label mis-exits < 1 % of answer
