@@ -3,6 +3,32 @@
 The post: one headline number with its spread, what was refused, the reopen threshold, and how to re-derive it
 (`python3 -m lab check <results file>`).
 
+## Lane 16 batch-invariance: does an answer change with the batch it shares? (MLX, temperature 0, 1 Dec 2026)
+
+**Headline.** On this laptop, under mlx-lm 0.31.3 with `gemma-4-e4b-it-4bit` at temperature 0, the same exam prompt answered in
+a batch of 8 instead of alone gave different token ids on **56 of 60** cases in each of two sittings, and a **different wilco
+verdict on 9 and 6 of 60**. In batches of 4: 49 and 52 of 60 differ in bytes, 4 and 4 verdicts. Answered alone, or alone through
+the batch code (a batch of 1), it changed on **0 of 60**. Verdicts moved both ways: 39 cases pass alone; 39, 43, 40 and 43 pass in
+the four batched sittings. 9 distinct cases moved at least once.
+
+**Their test at laptop size.** "Tell me about Richard Feynman", 200 tokens: 60 completions (4 alone, 56 in batches of 2, 4 and
+8) gave **7 distinct**. That is one completion per batch size and mate set, the same in every slot and in both fresh processes. All
+56 batched completions leave the solo one at the same token (index 53). The batch size, not the code path, is what moves the
+answer, and on this box the result is repeatable for a fixed batch.
+
+**What was refused.** The scope job's ranges: 2–15 of 60 differ in bytes per sitting (got 49–56) and 0–2 verdicts (got 4–9).
+"More distinct with other-length mates than with copies" was refused (4 and 4). Arm 1 held: 7 in the 3–15 range, departure after
+token 20. Kills did not fire: the solo sitting matched `results/dense-gemma-4-e4b-it-4bit.json` load 0 on 60 of 60 verdicts and on
+60 of 60 per-call token counts. The 8-bit champion was not sat (it fell back at gate (b) on 26 Nov).
+
+**What it means for the lab's cards.** "Re-running gives the same verdicts" holds one request at a time (0 of 83 unstable,
+lanes 02, 04 and 10). It does not hold when a request shares a batch: there a re-run gives a different verdict on 4 to 9 of 60
+cases. Not tested: a server under load, Ollama or llama.cpp, the 8-bit pack, other machines. Reopen: a batch-invariant MLX
+kernel, or the 8-bit pack sat in batches.
+
+Re-derive: `~/.pyenv/versions/lewagon/bin/python3 scripts/lane16_rows.py` (reads `docs/probes/batch-invariance/rows.jsonl`,
+compares with `posted.json` and the LESSONS row; exit 1 on drift).
+
 ## Lane 15 cold-start-worker: where a cold start goes on a laptop, behind Runpod's worker interface (26–27 Nov 2026)
 
 **Question.** Runpod took a vLLM worker's `delayTime` from a median of 324 s to ~91 s (3 against 2 trials, Qwen3-32B-FP8 on
