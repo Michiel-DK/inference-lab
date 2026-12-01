@@ -1,6 +1,6 @@
 """Lane 19 (cost-per-correct): hosted against local per exam, with the review cost per miss at which hosted costs less in total.
 
-No model is loaded or called. Reads committed results files and, read-only, the repo-radar price ledger. Stdlib only (plus the
+No model is loaded or called. Reads committed results files and the committed price table (prices.tsv next to the table). Stdlib only (plus the
 lab's own stdlib `lab.results.derive`, so pass counts and costs are re-derived from the rows exactly as `lab check` does).
 
     python3 scripts/lane19_cost.py            # writes docs/probes/cost-per-correct/table.json and table.md
@@ -27,7 +27,7 @@ sys.path.insert(0, ROOT)
 from lab.results import derive  # noqa: E402  (stdlib-only module of this lab)
 
 OUT_DIR = os.path.join(ROOT, "docs", "probes", "cost-per-correct")
-LEDGER = "/Users/michieldekoninck/code/Michiel-DK/repo-radar/data/prices/ledger.tsv"
+LEDGER = os.path.join(OUT_DIR, "prices.tsv")          # public list prices, committed next to the table
 HOSTED = {"haiku": "hosted-claude-haiku-5-5", "sonnet": "hosted-claude-sonnet-5-5", "opus": "hosted-claude-opus-5-5"}
 LEDGER_IDS = {"haiku": "anthropic/claude-haiku-5.5", "sonnet": "anthropic/claude-sonnet-5.5", "opus": "anthropic/claude-opus-5.5"}
 LOCAL = {"champion": "champion-e4b-8bit", "calib4": "calib4-gemma-4-e4b-it-qat-mixed"}
@@ -110,7 +110,7 @@ def check_pair(h, l, hname, lname):
 def ledger_rows(path, recorded=None):
     """Newest date carrying all three ids (or the recorded rows, verified present and unchanged in the live file)."""
     with open(path) as fh:
-        lines = [ln.rstrip("\n").split("\t") for ln in fh if ln.strip()]
+        lines = [ln.rstrip("\n").split("\t") for ln in fh if ln.strip() and not ln.startswith("#")]
     head, body = lines[0], lines[1:]
     idx = {k: head.index(k) for k in ("date", "id", "prompt_per_m", "completion_per_m")}
     rows = [{"date": r[idx["date"]], "id": r[idx["id"]], "prompt_per_m": float(r[idx["prompt_per_m"]]),
@@ -242,7 +242,7 @@ def build(recorded_ledger=None):
     return {
         "lane": "cost-per-correct", "prediction": "predictions/cost-per-correct.md",
         "inputs": {n: {"path": f"results/{n}.json", "sha256": s} for n, s in shas.items()},
-        "ledger": {"path": LEDGER, "sha256_at_build": ledger_sha, "rows": led, "missing_from_live_file": led_missing,
+        "ledger": {"path": os.path.relpath(LEDGER, ROOT), "sha256_at_build": ledger_sha, "rows": led, "missing_from_live_file": led_missing,
                    "tag": "(ledger " + (next(iter(v["date"] for v in led.values() if v), "none")) + ")"},
         "metered_tag": METERED_TAG, "bootstrap": {"resamples": B, "seed": SEED, "lower_rank": 251, "upper_rank": 9750},
         "currency": "hosted in USD; review cost in EUR compared at parity 1 EUR = 1 USD (amendment 7); live rate not checked",
@@ -261,7 +261,7 @@ def render(t):
     out = ["# cost-per-correct: the table", "",
            "Written by `scripts/lane19_cost.py`; `--check` re-derives it. No model loaded or called. Hosted dollars are "
            f"{t['metered_tag']} (the hosted results files' own token counts at their committed list prices) and {led_tag} "
-           "(the same tokens at the repo-radar ledger rate). Local dollars: **unpriced** (electricity not metered), never 0. "
+           "(the same tokens at the public list prices in `prices.tsv`). Local dollars: **unpriced** (electricity not metered), never 0. "
            "Tokens per case are per sitting (Haiku: mean over its 3 sits). **single sit** marks a row resting on one sit. "
            "r* = the review cost per miss above which the hosted model costs less in total (local cost left unpriced): an "
            "upper bound on the total-cost crossover, not a cost per correct answer; r*·P_l/N is the per-correct crossover. "
@@ -492,8 +492,8 @@ def render_lessons_row(t):
                "sits and one sit moves ±2–4 (hosted row), which the interval does not include. A cheap-first cascade is not tested")
     origin = ('{"kind": "repo", "url": "https://github.com/RightNow-AI/inference-cost-truth", "label": "RightNow AI '
               "inference-cost-truth ('874 verified price rows across 24 providers', licence NOASSERTION, last push 18 Sep 2026): "
-              "the question taken, not the data; our prices are the metered costs in the lab's hosted results and the repo-radar "
-              'daily ledger"}')
+              "the question taken, not the data; our prices are the metered costs in the lab's hosted results and a dated public "
+              'price table (prices.tsv)"}')
     first = ("cost-per-correct (no run: committed results only; one prediction: `predictions/cost-per-correct.md`, 1bf2048, with "
              f"the 27 and 30 Nov amendments). origin: {origin}")
     return f"| {first} | {pred} | {res} | {verdict} | posted (SHOWCASE lane 19) |"

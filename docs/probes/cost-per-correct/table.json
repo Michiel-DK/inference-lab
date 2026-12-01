@@ -58,7 +58,7 @@
  "lane": "cost-per-correct",
  "ledger": {
   "missing_from_live_file": [],
-  "path": "/Users/michieldekoninck/code/Michiel-DK/repo-radar/data/prices/ledger.tsv",
+  "path": "docs/probes/cost-per-correct/prices.tsv",
   "rows": {
    "haiku": {
     "completion_per_m": 0.5,
@@ -79,7 +79,7 @@
     "prompt_per_m": 2.0
    }
   },
-  "sha256_at_build": "c3c195911ba05518896ff87e7c255c1190501f814097b5794d7a26ffa65a4fde",
+  "sha256_at_build": "d1acf9311aae96827532a83dd0ee8aae34e418683d2fcfae4b27b1851eff2aa8",
   "tag": "(ledger 2026-11-30)"
  },
  "metered_tag": "(metered 9 Nov)",

@@ -6,8 +6,8 @@ The post: one headline number with its spread, what was refused, the reopen thre
 ## Lane 19 cost-per-correct: at what review cost per miss does a hosted model cost less than the laptop, and is the gap real? (30 Nov 2026)
 
 **Who this is for.** The operator, choosing which model a flow-studio quote names for a triage or field-extraction step (reader
-question B5). No model was loaded or called and no key was used: the lane reads the committed hosted and local results and the
-repo-radar price ledger. Prediction committed first: `predictions/cost-per-correct.md` (`1bf2048`), with the 27 and 30 Nov amendments
+question B5). No model was loaded or called and no key was used: the lane reads the committed hosted and local results and a
+committed table of public list prices (`docs/probes/cost-per-correct/prices.tsv`). Prediction committed first: `predictions/cost-per-correct.md` (`1bf2048`), with the 27 and 30 Nov amendments
 from the full literature read (`docs/literature-2026-11-26-early-exit-cost.md`, section 4).
 
 **The quantity.** r* = the review cost per miss above which the hosted model costs less **in total** (local cost left unpriced). It
@@ -47,8 +47,8 @@ client's business, the laptop's cost per case, anything beyond these 55 cases, f
 **Reopen when** a second Sonnet or Opus sit exists (the single-sit marks go), the laptop's Wh per case is metered (r* stops being a
 bound), or a local row changes on email.
 
-**Re-derive.** `~/.pyenv/versions/lewagon/bin/python3 scripts/lane19_cost.py --check` (exit 0; re-derives `docs/probes/cost-per-correct/table.json`
-and `table.md` from the five committed results files and the ledger rows recorded in the table, and requires this section's
+**Re-derive.** `python3 scripts/lane19_cost.py --check` (exit 0; re-derives `docs/probes/cost-per-correct/table.json`
+and `table.md` from the five committed results files and the price rows recorded in the table (`prices.tsv`), and requires this section's
 marked block and the LESSONS row to equal their rendering; exit 2 if a pair's cases or grader differ).
 
 ## Lane 15 cold-start-worker: where a cold start goes on a laptop, behind Runpod's worker interface (26–27 Nov 2026)

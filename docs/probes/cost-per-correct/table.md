@@ -1,6 +1,6 @@
 # cost-per-correct: the table
 
-Written by `scripts/lane19_cost.py`; `--check` re-derives it. No model loaded or called. Hosted dollars are (metered 9 Nov) (the hosted results files' own token counts at their committed list prices) and (ledger 2026-11-30) (the same tokens at the repo-radar ledger rate). Local dollars: **unpriced** (electricity not metered), never 0. Tokens per case are per sitting (Haiku: mean over its 3 sits). **single sit** marks a row resting on one sit. r* = the review cost per miss above which the hosted model costs less in total (local cost left unpriced): an upper bound on the total-cost crossover, not a cost per correct answer; r*·P_l/N is the per-correct crossover. A cheap-first cascade is not tested here.
+Written by `scripts/lane19_cost.py`; `--check` re-derives it. No model loaded or called. Hosted dollars are (metered 9 Nov) (the hosted results files' own token counts at their committed list prices) and (ledger 2026-11-30) (the same tokens at the public list prices in `prices.tsv`). Local dollars: **unpriced** (electricity not metered), never 0. Tokens per case are per sitting (Haiku: mean over its 3 sits). **single sit** marks a row resting on one sit. r* = the review cost per miss above which the hosted model costs less in total (local cost left unpriced): an upper bound on the total-cost crossover, not a cost per correct answer; r*·P_l/N is the per-correct crossover. A cheap-first cascade is not tested here.
 
 ## Accuracy against dollars (Pareto view), held-out majority passes
 
@@ -66,4 +66,4 @@ Hosted ranges in brackets are min–max over sits. Local rows: 3 loads each (0 u
 - **call-fields**: default **local**
 - **recap**: default **local**
 
-Kill 1 discrepancies: 0; anchor discrepancies: 0; kill 2 fires: False. Ledger sha256 at build: `c3c195911ba05518896ff87e7c255c1190501f814097b5794d7a26ffa65a4fde`.
+Kill 1 discrepancies: 0; anchor discrepancies: 0; kill 2 fires: False. Ledger sha256 at build: `d1acf9311aae96827532a83dd0ee8aae34e418683d2fcfae4b27b1851eff2aa8`.
