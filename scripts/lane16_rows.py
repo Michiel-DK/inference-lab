@@ -22,6 +22,15 @@ FLOOR = ROOT / "results" / "dense-gemma-4-e4b-it-4bit.json"
 LESSONS = ROOT / "LESSONS.md"
 SITTINGS = ("b4-sh0", "b4-sh1", "b8-sh0", "b8-sh1")
 KILL1_MAX_APART = 2
+# gate (b)'s swap growth is read from the drive log (not a row field): the line "gate-b: ... delta +113.8)".
+GATE_B_SWAP_DELTA_MB = None
+
+
+def gate_b_swap_delta():
+    import re
+    m = [re.search(r"gate-b: rc 0 .*delta ([+-][\d.]+)\)", x) for x in (OUT / "drive.log").read_text().splitlines()]
+    m = [x for x in m if x]
+    return float(m[-1].group(1)) if m else None
 
 
 def load_rows():
@@ -37,6 +46,8 @@ def first_departure(a, b):
 
 
 def derive(rows):
+    global GATE_B_SWAP_DELTA_MB
+    GATE_B_SWAP_DELTA_MB = gate_b_swap_delta()
     d = {}
     # ---- gates
     gate = [r for r in rows if r["arm"] == "gate"]
@@ -106,12 +117,18 @@ def derive(rows):
         reask_b = [k for k in keep if k in rs and rs[k].get("reask")]
         verdict = [k for k in keep if k in rs and (rs[k].get("reask") or rs[k]["passed"] != s[k]["passed"])]
         all_moved |= set(verdict)
+        p2f = sum(1 for k in keep if k in rs and s[k]["passed"] and not rs[k].get("reask") and not rs[k]["passed"])
+        f2p = sum(1 for k in keep if k in rs and not s[k]["passed"] and not rs[k].get("reask") and rs[k]["passed"])
+        sizes = sorted(Counter(len([x for x in rs.values() if x["batch_index"] == bi])
+                               for bi in {x["batch_index"] for x in rs.values()}).items())
         sit[name] = {"n": sum(k in rs for k in keep), "byte_diff": len(byte), "content_diff": len(content),
+                     "pass_to_fail": p2f, "fail_to_pass": f2p, "batches": [list(x) for x in sizes],
                      "verdict_diff": len(verdict), "batched_reask": len(reask_b),
                      "pass": sum(bool(rs[k].get("passed")) for k in keep if k in rs),
                      "moved": sorted(f"{e}/{c}" for e, c in verdict)}
     d["arm2_sittings"] = sit
     d["arm2_cases_with_any_verdict_move"] = len(all_moved)
+    d["gate_b_swap_delta_mb"] = GATE_B_SWAP_DELTA_MB
 
     # ---- kills
     floor = json.loads(FLOOR.read_text())
@@ -142,18 +159,42 @@ def lessons_row():
     return None
 
 
-# Strings the LESSONS row must carry, built from the derived numbers (so the row cannot drift from the rows).
-def lessons_tokens(d):
-    t = [f"{d['arm1_distinct']} distinct of {d['arm1_completions']}",
-         f"{d['arm2_solo_reask']} re-ask"]
+# Strings the posts must carry, built from the derived numbers (so neither post can drift from the rows).
+def post_tokens(d):
+    S = d["arm2_sittings"]
+    c = [S[n]["content_diff"] for n in SITTINGS]
+    pc = " · ".join(str(S[n]["pass"]) for n in SITTINGS)
+    common = [f"{d['arm1_distinct']} distinct of {d['arm1_completions']}",
+              f"first departure at token {d['arm1_first_departure_min']}",
+              f"batch-of-1 {d['arm2_b1ref_byte_diff']}/{d['arm2_compared']} bytes",
+              f"{d['arm2_cases_with_any_verdict_move']} cases moved",
+              f"pass {d['arm2_solo_pass']} solo; {pc} batched",
+              f"floor {d['kill1_floor_apart']} apart of {d['kill1_floor_compared']}",
+              f"`gen_tokens` equal on {d['kill1_floor_gen_tokens_equal']} of {d['arm2_compared']}"]
     for n in SITTINGS:
-        x = d["arm2_sittings"][n]
-        t.append(f"{n} {x['byte_diff']}/{x['n']} bytes, {x['verdict_diff']} verdicts")
-    t.append(f"floor {d['kill1_floor_apart']} apart of {d['kill1_floor_compared']}")
-    t.append(f"batch-of-1 {d['arm2_b1ref_byte_diff']}/{d['arm2_compared']} bytes")
-    t.append(f"first departure at token {d['arm1_first_departure_min']}")
-    t.append(f"{d['arm2_cases_with_any_verdict_move']} cases")
-    return t
+        x = S[n]
+        common.append(f"{n} {x['byte_diff']}/{x['n']} bytes, {x['verdict_diff']} verdicts "
+                      f"({x['pass_to_fail']} pass→fail, {x['fail_to_pass']} fail→pass)")
+    lessons = common + [f"{d['arm2_solo_reask']} re-ask",
+                        f"most common {d['arm1_most_common_count']}",
+                        f"content differs on {min(c)}–{max(c)}",
+                        f"copies {d['arm1_copies_distinct_incl_solo']} distinct incl. solo, others "
+                        f"{d['arm1_others_distinct_incl_solo']}",
+                        f"= solo on {d['arm1_b1ref_equal_solo']} of {d['arm1_b1ref_n']}",
+                        f"peak {d['gate_b_peak_memory_gb']} GB, swap {d['gate_b_swap_delta_mb']:+.1f} MB"]
+    return {"lessons": lessons, "showcase": common}
+
+
+def lessons_tokens(d):
+    return post_tokens(d)["lessons"]
+
+
+def showcase_section():
+    s = (ROOT / "SHOWCASE.md").read_text()
+    if "## Lane 16 batch-invariance" not in s:
+        return None
+    s = s[s.index("## Lane 16 batch-invariance"):]
+    return s[: s.index("\n## ", 5)] if "\n## " in s[5:] else s
 
 
 def main(argv):
@@ -178,6 +219,13 @@ def main(argv):
         for t in lessons_tokens(d):
             if t not in row:
                 bad.append(f"LESSONS row lacks {t!r}")
+    sc = showcase_section()
+    if sc is None:
+        bad.append("SHOWCASE.md has no Lane 16 section")
+    else:
+        for t in post_tokens(d)["showcase"]:
+            if t not in sc:
+                bad.append(f"SHOWCASE section lacks {t!r}")
     print(f"rows {len(rows)}; arm1 {d['arm1_distinct']} distinct of {d['arm1_completions']}; arm2 sittings "
           + "; ".join(f"{n} {d['arm2_sittings'][n]['byte_diff']}/{d['arm2_sittings'][n]['n']} bytes "
                       f"{d['arm2_sittings'][n]['verdict_diff']} verdicts" for n in SITTINGS)

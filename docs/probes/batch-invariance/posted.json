@@ -67,6 +67,14 @@
    "n": 60,
    "byte_diff": 49,
    "content_diff": 21,
+   "pass_to_fail": 2,
+   "fail_to_pass": 2,
+   "batches": [
+    [
+     4,
+     15
+    ]
+   ],
    "verdict_diff": 4,
    "batched_reask": 0,
    "pass": 39,
@@ -81,6 +89,14 @@
    "n": 60,
    "byte_diff": 52,
    "content_diff": 18,
+   "pass_to_fail": 0,
+   "fail_to_pass": 4,
+   "batches": [
+    [
+     4,
+     15
+    ]
+   ],
    "verdict_diff": 4,
    "batched_reask": 0,
    "pass": 43,
@@ -95,6 +111,18 @@
    "n": 60,
    "byte_diff": 56,
    "content_diff": 23,
+   "pass_to_fail": 4,
+   "fail_to_pass": 5,
+   "batches": [
+    [
+     4,
+     1
+    ],
+    [
+     8,
+     7
+    ]
+   ],
    "verdict_diff": 9,
    "batched_reask": 0,
    "pass": 40,
@@ -114,6 +142,18 @@
    "n": 60,
    "byte_diff": 56,
    "content_diff": 18,
+   "pass_to_fail": 1,
+   "fail_to_pass": 5,
+   "batches": [
+    [
+     4,
+     1
+    ],
+    [
+     8,
+     7
+    ]
+   ],
    "verdict_diff": 6,
    "batched_reask": 0,
    "pass": 43,
@@ -128,6 +168,7 @@
   }
  },
  "arm2_cases_with_any_verdict_move": 9,
+ "gate_b_swap_delta_mb": 113.8,
  "kill1_floor_compared": 60,
  "kill1_floor_apart": 0,
  "kill1_floor_apart_cases": [],
