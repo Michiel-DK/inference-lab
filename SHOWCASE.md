@@ -3,6 +3,40 @@
 The post: one headline number with its spread, what was refused, the reopen threshold, and how to re-derive it
 (`python3 -m lab check <results file>`).
 
+## Lane 16 batch-invariance: does an answer change with the batch it shares? (MLX, temperature 0, 1 Dec 2026)
+
+**Headline.** On this laptop, under mlx-lm 0.31.3 with `gemma-4-e4b-it-4bit` at temperature 0, wilco's 60 email-triage and
+call-fields prompts were answered alone and then again started in batches of 4 and of 8 (two fixed shuffles each; a batch of 8
+sitting is 7 batches of 8 and one of 4). Against the answer given alone:
+
+- b4-sh0 49/60 bytes, 4 verdicts (2 pass→fail, 2 fail→pass)
+- b4-sh1 52/60 bytes, 4 verdicts (0 pass→fail, 4 fail→pass)
+- b8-sh0 56/60 bytes, 9 verdicts (4 pass→fail, 5 fail→pass)
+- b8-sh1 56/60 bytes, 6 verdicts (1 pass→fail, 5 fail→pass)
+
+So 9 cases moved in at least one sitting, in both directions: pass 39 solo; 39 · 43 · 40 · 43 batched. Through the batch code
+with no mates, batch-of-1 0/60 bytes. Answered alone, the solo sitting matched `results/dense-gemma-4-e4b-it-4bit.json` load 0
+exactly: floor 0 apart of 60 verdicts, and per-call `gen_tokens` equal on 60 of 60.
+
+**Their test at laptop size.** "Tell me about Richard Feynman", 200 tokens, 60 completions (4 alone, 56 in batches of 2, 4 and
+8 with copies of itself or with other prompts): 7 distinct of 60. That is one completion per batch size and mate set, the same in
+every slot and in both fresh processes, and each one differs from the solo answer. Every batched completion leaves the solo one at
+the same place, first departure at token 53 (0-based). Copies of the same prompt (equal length, so no padding) differ from solo
+too. The batch's shape (its size and its mates) moves the answer. The batch code path does not. For a fixed batch the answer
+repeats.
+
+**What was refused.** The scope job's ranges were 2–15 of 60 differing in bytes per sitting (we got 49–56) and 0–2 verdicts (we
+got 4–9). "More distinct with other-length mates than with copies" was also refused: 4 and 4. Arm 1 held: 7 sits inside 3–15, and
+the departure came after token 20. Neither kill fired. The 8-bit champion was not sat: it fell back to 4-bit at gate (b) on 26 Nov.
+
+**What it means for the lab's cards.** "Re-running gives the same verdicts" holds for one request at a time: 0 of 83 unstable in
+lanes 02, 04 and 10. It does not hold when a request shares a batch. There, the same request gives a different verdict on 4 to 9
+of 60 cases. Not tested: a server under load, Ollama or llama.cpp, the 8-bit pack, other machines. Reopen: a batch-invariant MLX
+kernel, or the 8-bit pack sat in batches.
+
+Re-derive: `~/.pyenv/versions/lewagon/bin/python3 scripts/lane16_rows.py`. It reads `docs/probes/batch-invariance/rows.jsonl`,
+compares the result with `posted.json`, the LESSONS row and this section, and exits 1 on drift.
+
 ## Lane 15 cold-start-worker: where a cold start goes on a laptop, behind Runpod's worker interface (26–27 Nov 2026)
 
 **Question.** Runpod took a vLLM worker's `delayTime` from a median of 324 s to ~91 s (3 against 2 trials, Qwen3-32B-FP8 on
