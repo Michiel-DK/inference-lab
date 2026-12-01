@@ -1,0 +1,23 @@
+  [PASS] client-quote-request (train)
+  [FAIL] longcall-support-heldout-2 (heldout)
+{
+ "model": "mlx-community/gemma-4-e2b-it-8bit",
+ "snapshot": "03dcf209f3f549b4075e7191e77cf69b3d48e1b2",
+ "mlx": "0.32.2",
+ "swap_start_mb": 1113.56,
+ "gate_a_wrapped_equals_stock": true,
+ "gate_b_lens34_equals_pre_softcap": true,
+ "gate_b_softcap_lens34_equals_stock": true,
+ "gate_ab_positions": 283,
+ "swap_end_mb": 1729.62,
+ "swap_growth_mb": 616.1,
+ "longest_case": "call-fields/longcall-support-heldout-2",
+ "longest_lane04_tokens": 9701,
+ "gate_c_peak_under_9gb": true,
+ "gate_c_swap_under_2gb": true,
+ "verdicts_match_lane04": true,
+ "gen_tokens_match_lane04": true
+}
+email-triage/client-quote-request {'passed': True, 'lane04_passed': True, 'gen_tokens': [283], 'lane04_gen_tokens': [283], 'tap_gen': [283], 'channels': [{'content_chars': [34, 34], 'reasoning_chars': [1144, 1144], 'n': {'thinking': 266, 'answer': 13, 'marker': 3, 'end': 1}}], 'lens_wall_s': 4.06, 'lens_peak_gb': 6.923, 'prompt_plus_output_tokens': [487], 'positions': 283, 'ref_mismatch': 3, 'ref_mismatch_lt512': 3, 'ref_mismatch_ge512': 0}
+call-fields/longcall-support-heldout-2 {'passed': False, 'lane04_passed': False, 'gen_tokens': [766], 'lane04_gen_tokens': [766], 'tap_gen': [766], 'channels': [{'content_chars': [237, 237], 'reasoning_chars': [2700, 2700], 'n': {'thinking': 679, 'answer': 83, 'marker': 3, 'end': 1}}], 'lens_wall_s': 26.7, 'lens_peak_gb': 7.105, 'prompt_plus_output_tokens': [9701], 'positions': 766, 'ref_mismatch': 4, 'ref_mismatch_lt512': 0, 'ref_mismatch_ge512': 4}
+GATE: pass
