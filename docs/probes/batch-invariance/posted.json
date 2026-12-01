@@ -1,0 +1,140 @@
+{
+ "gate_c_solo_processes": 2,
+ "gate_c_identical": true,
+ "gate_b_rows": 8,
+ "gate_b_peak_memory_gb": 8.19,
+ "models": [
+  "mlx-community/gemma-4-e4b-it-4bit"
+ ],
+ "arm1_solo": 4,
+ "arm1_batched": 56,
+ "arm1_solo_identical": true,
+ "arm1_completions": 60,
+ "arm1_distinct": 7,
+ "arm1_b1ref_n": 2,
+ "arm1_b1ref_equal_solo": 2,
+ "arm1_per_config": {
+  "b2-copies": {
+   "n": 4,
+   "distinct": 1,
+   "differ_from_solo": 4
+  },
+  "b2-others": {
+   "n": 4,
+   "distinct": 1,
+   "differ_from_solo": 4
+  },
+  "b4-copies": {
+   "n": 8,
+   "distinct": 1,
+   "differ_from_solo": 8
+  },
+  "b4-others": {
+   "n": 8,
+   "distinct": 1,
+   "differ_from_solo": 8
+  },
+  "b8-copies": {
+   "n": 16,
+   "distinct": 1,
+   "differ_from_solo": 16
+  },
+  "b8-others": {
+   "n": 16,
+   "distinct": 1,
+   "differ_from_solo": 16
+  }
+ },
+ "arm1_copies_n": 28,
+ "arm1_copies_differ_from_solo": 28,
+ "arm1_copies_distinct_incl_solo": 4,
+ "arm1_others_n": 28,
+ "arm1_others_differ_from_solo": 28,
+ "arm1_others_distinct_incl_solo": 4,
+ "arm1_departures_n": 56,
+ "arm1_first_departure_min": 53,
+ "arm1_first_departure_max": 53,
+ "arm1_solo_n_tokens": 200,
+ "arm1_most_common_count": 16,
+ "arm2_cases": 60,
+ "arm2_solo_reask": 0,
+ "arm2_solo_pass": 39,
+ "arm2_compared": 60,
+ "arm2_b1ref_byte_diff": 0,
+ "arm2_b1ref_verdict_diff": 0,
+ "arm2_sittings": {
+  "b4-sh0": {
+   "n": 60,
+   "byte_diff": 49,
+   "content_diff": 21,
+   "verdict_diff": 4,
+   "batched_reask": 0,
+   "pass": 39,
+   "moved": [
+    "call-fields/mixed-heldout-dense",
+    "call-fields/pricing-objection-heldout-short",
+    "email-triage/intro-no-ask",
+    "email-triage/paid-workshop-invite"
+   ]
+  },
+  "b4-sh1": {
+   "n": 60,
+   "byte_diff": 52,
+   "content_diff": 18,
+   "verdict_diff": 4,
+   "batched_reask": 0,
+   "pass": 43,
+   "moved": [
+    "call-fields/mixed-heldout-dense",
+    "call-fields/quiet-checkin-short-train",
+    "call-fields/renewal-heldout-medium",
+    "email-triage/intro-no-ask"
+   ]
+  },
+  "b8-sh0": {
+   "n": 60,
+   "byte_diff": 56,
+   "content_diff": 23,
+   "verdict_diff": 9,
+   "batched_reask": 0,
+   "pass": 40,
+   "moved": [
+    "call-fields/longcall-mixed-heldout-3",
+    "call-fields/longcall-support-train-1",
+    "call-fields/mixed-heldout-dense",
+    "call-fields/pricing-objection-heldout-short",
+    "call-fields/quiet-checkin-medium-train",
+    "call-fields/quiet-checkin-short-train",
+    "call-fields/renewal-heldout-medium",
+    "email-triage/intro-no-ask",
+    "email-triage/paid-workshop-invite"
+   ]
+  },
+  "b8-sh1": {
+   "n": 60,
+   "byte_diff": 56,
+   "content_diff": 18,
+   "verdict_diff": 6,
+   "batched_reask": 0,
+   "pass": 43,
+   "moved": [
+    "call-fields/longcall-support-train-1",
+    "call-fields/mixed-heldout-dense",
+    "call-fields/quiet-checkin-medium-train",
+    "call-fields/quiet-checkin-short-train",
+    "call-fields/renewal-heldout-medium",
+    "email-triage/intro-no-ask"
+   ]
+  }
+ },
+ "arm2_cases_with_any_verdict_move": 9,
+ "kill1_floor_compared": 60,
+ "kill1_floor_apart": 0,
+ "kill1_floor_apart_cases": [],
+ "kill1_floor_gen_tokens_equal": 60,
+ "kill1_fired": false,
+ "kill2_fired": false,
+ "decider_b8_verdict_moves": 15,
+ "decider_max_byte_diff_share": 0.9333,
+ "decider_flips": true
+}
