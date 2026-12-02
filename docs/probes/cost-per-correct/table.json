@@ -34,22 +34,27 @@
  "inputs": {
   "calib4-gemma-4-e4b-it-qat-mixed": {
    "path": "results/calib4-gemma-4-e4b-it-qat-mixed.json",
+   "rows_sha256": "66a4e6d0ff9c7ba663562fc307575fc44872860ff4fb96cde94e13d40ee77c5c",
    "sha256": "9d91eef194c146a0ad6e6415d040cb7dd6e766fa2df9acb77df603e3a835f87e"
   },
   "champion-e4b-8bit": {
    "path": "results/champion-e4b-8bit.json",
+   "rows_sha256": "c6635188d4641aa1bf377065f969458ea88ae4aed207babc4096877ea5e36714",
    "sha256": "4c5b4aec7bf5bb451a0698521b34262d3fa7a6faa7219d8e2c2952a7c4144367"
   },
   "hosted-claude-haiku-5-5": {
    "path": "results/hosted-claude-haiku-5-5.json",
+   "rows_sha256": "b068897517795edefb44652a28ca025f2c65c03d6c20104fe8a9753ab6e7c0dd",
    "sha256": "a3f13b9915b018ff904f8fdcc6dd58b38d99aa5b1b47981cbb9ab1586345615a"
   },
   "hosted-claude-opus-5-5": {
    "path": "results/hosted-claude-opus-5-5.json",
+   "rows_sha256": "c223acf145a3fc4b0f8c7ddd5f0664d13958778033ab2daf70ca9d09d89505c3",
    "sha256": "d45c356cd3adacc739615fa7d496a32acd6f64de2879c0f37a7e3f7edcbec374"
   },
   "hosted-claude-sonnet-5-5": {
    "path": "results/hosted-claude-sonnet-5-5.json",
+   "rows_sha256": "f9e3656efc1bec6b5963d183e2627d920e31076986d5b2d9b6e867f88e05d048",
    "sha256": "f41b0279295c4e014e5c6c792e1a6047f183ceeef649b74bffee499861d29e6c"
   }
  },

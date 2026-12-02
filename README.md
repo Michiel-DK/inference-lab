@@ -1,13 +1,16 @@
 # inference-lab
 
-Hand-written Metal compute kernels, and a lab that measures inference on one laptop. Apple silicon only (M1 Pro, 16 GB).
+A lab that measures small-model inference on one laptop, and one hand-written Metal compute kernel from before the lab
+(rung 1 of 4; the other rungs are not built). Apple silicon only (M1 Pro, 16 GB).
 
 ## The lab
 
 **The question.** What does a small local model pass, and what does a held-out case cost, on a laptop? Three models (4-bit baselines,
-then 8-bit and bf16 in lane 04) run under mlx-lm (in-process, temperature 0, cached models only, no hosted model calls) and sit wilco's three office exams:
+then 8-bit and bf16 in lane 04) run under mlx-lm (in-process, temperature 0, cached models only) and sit wilco's three office exams:
 email-triage, call-fields and recap, with wilco's own scorer. Each case is metered for tokens/s, peak memory and wall time;
 Wh comes only from an operator-started `sudo powermetrics` capture (`lab/energy.py`) and is `null` without one.
+The local runs make no hosted model call. Lane 09 is the one exception to that rule: three hosted Claude models sat the same 55
+held-out cases as a comparison, on its own prediction (`predictions/hosted-baseline.md`) and the operator's go for that lane only.
 
 **The lab rule.** One question per lane. The prediction is committed before the run, the case set is fixed (wilco pinned in
 `docs/CASES.md`), grading is deterministic, negatives stay in, `results/*.json` are committed evidence that is never
@@ -88,9 +91,9 @@ docs/        the ladder, the six projects, the posting gap
 | rung | what | status |
 |---|---|---|
 | 1 | elementwise fusion (GEGLU in Gemma 4's MLP) | **done** — `mk/geglu.py`, `bench/RESULTS.md` |
-| 2 | reductions with threadgroup shared memory (RMSNorm, MaxSim) | next |
-| 3 | tiled matmul with dequantisation inside (what every 4-bit engine is made of) | the real job |
-| 4 | attention as one kernel (flash-attention prefill) | after 3 |
+| 2 | reductions with threadgroup shared memory (RMSNorm, MaxSim) | not planned (8 Nov 2026: only if an on-device application needs it) |
+| 3 | tiled matmul with dequantisation inside (what every 4-bit engine is made of) | not built |
+| 4 | attention as one kernel (flash-attention prefill) | not built |
 
 MLX ships fused `rms_norm`, `rope`, `scaled_dot_product_attention` and quantised matmuls already. A first
 kernel at rungs 2–4 will lose to them; the table must show by how much, then close the gap.

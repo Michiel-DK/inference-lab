@@ -241,7 +241,9 @@ def build(recorded_ledger=None):
     exams_with_crossover = sorted({p["exam"] for p in pairs if p["local"] == LOCAL[COMPARATOR] and p["dpass"] > 0})
     return {
         "lane": "cost-per-correct", "prediction": "predictions/cost-per-correct.md",
-        "inputs": {n: {"path": f"results/{n}.json", "sha256": s} for n, s in shas.items()},
+        # sha256 is the whole file at build: provenance only, because the public cut rewrites path strings inside a results file.
+        # rows_sha256 is the file's own hash of its per-case rows: the cut leaves it byte-equal, and --check compares it.
+        "inputs": {n: {"path": f"results/{n}.json", "sha256": s, "rows_sha256": files[n]["rows_sha256"]} for n, s in shas.items()},
         "ledger": {"path": os.path.relpath(LEDGER, ROOT), "sha256_at_build": ledger_sha, "rows": led, "missing_from_live_file": led_missing,
                    "tag": "(ledger " + (next(iter(v["date"] for v in led.values() if v), "none")) + ")"},
         "metered_tag": METERED_TAG, "bootstrap": {"resamples": B, "seed": SEED, "lower_rank": 251, "upper_rank": 9750},
@@ -549,6 +551,12 @@ def main():
             # The ledger gains rows daily: its whole-file sha is provenance, not a check. The recorded rows must still be in it.
             t["ledger"]["sha256_at_build"] = posted["ledger"]["sha256_at_build"]
             live = sha256_file(LEDGER)
+            # A results file's whole-file sha is provenance too: the public cut rewrites path strings in it and moves no number
+            # (the cut's verify step). Its rows_sha256 stays in the comparison, and every number below is re-derived from the file.
+            moved = sorted(n for n, v in t["inputs"].items() if v["sha256"] != posted["inputs"].get(n, {}).get("sha256"))
+            for n, v in t["inputs"].items():
+                if n in posted["inputs"] and "sha256" in posted["inputs"][n]:
+                    v["sha256"] = posted["inputs"][n]["sha256"]
             probs = []
             if t["ledger"]["missing_from_live_file"]:
                 probs.append(f"ledger rows recorded but not in the live file: {t['ledger']['missing_from_live_file']}")
@@ -563,6 +571,8 @@ def main():
                 probs.append("kill 1: re-derived numbers differ from committed files or anchors (posted as the result)")
             print(f"ledger sha256 now {live} ({'same as' if live == posted['ledger']['sha256_at_build'] else 'moved since'} build); "
                   f"recorded rows present: {not t['ledger']['missing_from_live_file']}")
+            print(f"inputs: {len(t['inputs'])} results files, rows_sha256 compared; whole-file sha moved since build on "
+                  f"{len(moved)} ({', '.join(moved) or 'none'})")
             for p in probs:
                 print("MISMATCH:", p)
             print(f"check: {len(t['pairs'])} pairs, {len(t['pareto'])} rows re-derived, LESSONS row and SHOWCASE block compared verbatim; " + ("FAIL" if probs else "ok"))
