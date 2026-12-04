@@ -1,0 +1,154 @@
+{
+ "schema": "inference-lab/results/v1",
+ "run": "vllm-metal-gate-s1-gemma-4-e2b-it-4bit",
+ "posted": false,
+ "prediction": "predictions/vllm-metal.md",
+ "prediction_commit": "cd923bc99778f49f01941601c4e4a8f006cb871a",
+ "lab_commit": "cd923bc99778f49f01941601c4e4a8f006cb871a",
+ "model": {
+  "ref": "mlx-community/gemma-4-e2b-it-4bit",
+  "snapshot": "238767527555cb75a05732a84dff5d6ba0dd6809",
+  "served_by": "vllm 0.34.0 + vllm-metal 0.34.0 (OpenAI server)",
+  "venv": "~/.venvs/lab-inf-22 (pip freeze: docs/probes/vllm-metal/env.txt)",
+  "mlx": "0.32.4",
+  "mlx_lm": "git 4cfc6478473b0668ede3eb0cc93f2a9181a15052",
+  "server": {
+   "peak_group_rss_mb": 3943.8,
+   "swap_growth_mb": 0.0,
+   "swap_stopped": false,
+   "ready_s": 26.538715362548828
+  },
+  "server_cmd": [
+   "vllm",
+   "serve",
+   "mlx-community/gemma-4-e2b-it-4bit",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "8000",
+   "--max-model-len",
+   "16384",
+   "--kv-cache-memory-bytes",
+   "2147483648",
+   "--no-enable-prefix-caching",
+   "--generation-config",
+   "vllm",
+   "--seed",
+   "0",
+   "--chat-template-content-format",
+   "string",
+   "--default-chat-template-kwargs",
+   "{\"enable_thinking\": true}"
+  ],
+  "server_env": {
+   "VLLM_METAL_MULTIMODAL_MODE": "text-only",
+   "HF_HUB_OFFLINE": "1"
+  },
+  "server_log": "docs/probes/vllm-metal/server-vllm-metal-gate-s1-gemma-4-e2b-it-4bit.log",
+  "loads": [
+   {
+    "load": 0,
+    "n_rows": 1
+   }
+  ],
+  "load_protocol": "one server process for the whole sitting; requests one at a time (concurrency 1)",
+  "per_call_meter": "usage block of each response (prompt_tokens, completion_tokens); wall_s = client-side HTTP round trip; gen_tps/prompt_tps/peak_memory_gb are not measured on this path (None, never 0)"
+ },
+ "wilco": {
+  "dir": "<pin clone>",
+  "pin": "62fcd449d5cb3ef7359a0a0262f0f403c929062d",
+  "cases_sha256": {
+   "email-triage": "955dd3000007048b6472b802a5b8825144bcafa63e584f3096df5a8939314bfd"
+  },
+  "grader": "sandbox/runner.py run_exam (per case), adapter_for -> scripts/lane22_sit.ServerAdapter around router.ChatCompletionsAdapter(base_url=local vllm, extra_body skip_special_tokens false); content/reasoning split by lab.metering.split_thinking",
+  "snapshot_rule": "one sitting: majority of one = the verdict",
+  "agents": {
+   "email-triage": {
+    "temperature": 0.0,
+    "max_tokens": 2048
+   }
+  }
+ },
+ "machine": {
+  "model": "MacBookPro18,1",
+  "macos": "27.2.1",
+  "python": "3.10.6"
+ },
+ "exams": [
+  "email-triage"
+ ],
+ "plan": [
+  [
+   "email-triage",
+   [
+    "client-quote-request"
+   ]
+  ]
+ ],
+ "metric": "heldout_majority_pass_rate",
+ "headline": null,
+ "aggregates": {
+  "n_cases": 1,
+  "n_calls": 1,
+  "pass_rate": 1.0,
+  "gen_tokens_total": 292,
+  "gen_tps": null,
+  "prompt_tps": null,
+  "peak_memory_gb_max": null,
+  "wall_s_total": 6.842073125000752,
+  "wall_s_per_case": 6.842073125000752,
+  "wh_per_case": null,
+  "n_loads": 1,
+  "email-triage.n_cases": 1,
+  "email-triage.train_n": 1,
+  "email-triage.train_majority_pass": 1,
+  "email-triage.heldout_n": 0,
+  "email-triage.heldout_majority_pass": 0,
+  "email-triage.heldout_stable_pass": 0,
+  "email-triage.all_majority_pass": 1,
+  "email-triage.n_unstable": 0,
+  "email-triage.gen_tps": null,
+  "email-triage.peak_memory_gb_max": null,
+  "email-triage.wall_s_per_case": 6.842073125000752,
+  "email-triage.min_per_1000_cases": 114.03455208334587,
+  "email-triage.finish_length_calls": 0,
+  "email-triage.wh_per_1000_cases": null,
+  "heldout_n": 0,
+  "heldout_majority_pass": 0,
+  "heldout_stable_pass": 0,
+  "n_unstable": 0,
+  "n_unique_cases": 1,
+  "heldout_majority_pass_rate": null
+ },
+ "energy": null,
+ "energy_note": "no powermetrics capture in this run (needs the operator's sudo); Wh not metered",
+ "rows": [
+  {
+   "exam": "email-triage",
+   "case": "client-quote-request",
+   "split": "train",
+   "load": 0,
+   "passed": true,
+   "failed_checks": [],
+   "start_utc": "2026-12-04T06:22:24.481360+00:00",
+   "end_utc": "2026-12-04T06:22:31.324183+00:00",
+   "wall_s": 6.842073125000752,
+   "calls": [
+    {
+     "prompt_tokens": 204,
+     "prompt_tps": null,
+     "gen_tokens": 292,
+     "gen_tps": null,
+     "peak_memory_gb": null,
+     "finish_reason": "stop",
+     "wall_s": 6.787197375000687,
+     "content_chars": 34,
+     "reasoning_chars": 1201,
+     "raw_sha256": "c53dcc4d19f57a674e72f6bad590e694ff3edaa2e43eef70b08bf4b4e897f8ce",
+     "content_sha256": "e69387286f1c8171e79a8a137543b08e61fb9d68157a8154c084793733d6cb88"
+    }
+   ]
+  }
+ ],
+ "rows_sha256": "d99a05872bad7645e59a49b39f31c0ec9c1e851818e08898acbf01b71cb7d57f"
+}

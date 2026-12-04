@@ -1,0 +1,11 @@
+# Model B gate, 4 Dec 2026 (mlx-community/gemma-4-e4b-it-8bit through vllm serve; lane 22)
+Plan (written in scripts/lane22_sit.py before the gate): text weights 7.93 GB (safetensors header; vision 0.337 GB and
+audio 0.614 GB towers not loaded under VLLM_METAL_MULTIMODAL_MODE=text-only) + 1 GiB pool (--kv-cache-memory-bytes
+1073741824) + workspace, under the 11.45 GB working set.
+Swap before the start (sysctl vm.swapusage): used = 446.81M of 2048.00M
+Swap after the stop:                         used = 3203.44M of 4096.00M  (+2,757 MB; the watchdog limit is +2,048 MB)
+Server startup line: Metal memory: 17.2GB total, 6.3GB available
+vllm-metal's own refusal (server log, last line of the traceback):
+ValueError: KV commit probe: the machine paged memory out while testing --kv-cache-memory-bytes=1073741824 (1.07GB). Refusing to silently shrink an explicit budget. Lower that value, or free memory before retrying. forced 512 MiB resident in 0.20s: available 1.2->1.3 GiB, compressed +592 MiB, swap out +0 MiB
+Result: gate failed (memory). Model B not sat: no S1, C or load arm, no results file. The API server process outlived the
+stop (pid gone after a manual group kill); scripts/lane22_server.py now stops the group before raising.

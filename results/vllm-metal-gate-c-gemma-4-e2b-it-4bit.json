@@ -1,0 +1,124 @@
+{
+ "schema": "inference-lab/results/v1",
+ "run": "vllm-metal-gate-c-gemma-4-e2b-it-4bit",
+ "posted": false,
+ "prediction": "predictions/vllm-metal.md",
+ "prediction_commit": "cd923bc99778f49f01941601c4e4a8f006cb871a",
+ "lab_commit": "cd923bc99778f49f01941601c4e4a8f006cb871a",
+ "model": {
+  "ref": "mlx-community/gemma-4-e2b-it-4bit",
+  "snapshot": "238767527555cb75a05732a84dff5d6ba0dd6809",
+  "mlx": "0.32.4",
+  "mlx_lm": "0.32.3.dev12+g4cfc64784",
+  "loads": [
+   {
+    "load": 0,
+    "load_s": 4.435192166998604,
+    "n_rows": 1
+   }
+  ],
+  "load_protocol": "each load is its own python process (fresh mlx-lm load, weights re-read from disk)"
+ },
+ "wilco": {
+  "dir": "/tmp/lab-inf-22/wilco-pin",
+  "pin": "62fcd449d5cb3ef7359a0a0262f0f403c929062d",
+  "cases_sha256": {
+   "email-triage": "955dd3000007048b6472b802a5b8825144bcafa63e584f3096df5a8939314bfd"
+  },
+  "grader": "sandbox/runner.py run_exam (per case), adapter_for -> lab.metering.MeteredMLX",
+  "snapshot_rule": "sandbox/runner.py aggregate_loads: majority verdict over loads, stable = all agree",
+  "agents": {
+   "email-triage": {
+    "temperature": 0.0,
+    "max_tokens": 2048
+   }
+  }
+ },
+ "machine": {
+  "model": "MacBookPro18,1",
+  "macos": "27.2.1",
+  "python": "3.12.9",
+  "power": [
+   {
+    "load": 0,
+    "battery_start": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23199843) 100%; charged; 0:00 remaining present: true",
+    "battery_end": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23199843) 100%; charged; 0:00 remaining present: true"
+   }
+  ]
+ },
+ "exams": [
+  "email-triage"
+ ],
+ "plan": [
+  [
+   "email-triage",
+   [
+    "client-quote-request"
+   ]
+  ]
+ ],
+ "metric": "heldout_majority_pass_rate",
+ "headline": null,
+ "aggregates": {
+  "n_cases": 1,
+  "n_calls": 1,
+  "pass_rate": 1.0,
+  "gen_tokens_total": 278,
+  "gen_tps": 79.78209157503488,
+  "prompt_tps": 534.3711659603479,
+  "peak_memory_gb_max": 2.901010754,
+  "wall_s_total": 3.9445044999993115,
+  "wall_s_per_case": 3.9445044999993115,
+  "wh_per_case": null,
+  "n_loads": 1,
+  "email-triage.n_cases": 1,
+  "email-triage.train_n": 1,
+  "email-triage.train_majority_pass": 1,
+  "email-triage.heldout_n": 0,
+  "email-triage.heldout_majority_pass": 0,
+  "email-triage.heldout_stable_pass": 0,
+  "email-triage.all_majority_pass": 1,
+  "email-triage.n_unstable": 0,
+  "email-triage.gen_tps": 79.78209157503488,
+  "email-triage.peak_memory_gb_max": 2.901010754,
+  "email-triage.wall_s_per_case": 3.9445044999993115,
+  "email-triage.min_per_1000_cases": 65.74174166665519,
+  "email-triage.finish_length_calls": 0,
+  "email-triage.wh_per_1000_cases": null,
+  "heldout_n": 0,
+  "heldout_majority_pass": 0,
+  "heldout_stable_pass": 0,
+  "n_unstable": 0,
+  "n_unique_cases": 1,
+  "heldout_majority_pass_rate": null
+ },
+ "energy": null,
+ "energy_note": "no powermetrics capture in this run (needs the operator's sudo); Wh not metered",
+ "rows": [
+  {
+   "exam": "email-triage",
+   "case": "client-quote-request",
+   "split": "train",
+   "load": 0,
+   "passed": true,
+   "failed_checks": [],
+   "start_utc": "2026-12-04T06:21:50.256833+00:00",
+   "end_utc": "2026-12-04T06:21:54.201494+00:00",
+   "wall_s": 3.9445044999993115,
+   "calls": [
+    {
+     "prompt_tokens": 204,
+     "prompt_tps": 534.3711659603479,
+     "gen_tokens": 278,
+     "gen_tps": 79.78209157503488,
+     "peak_memory_gb": 2.901010754,
+     "finish_reason": "stop",
+     "wall_s": 3.943880333001289,
+     "content_chars": 34,
+     "reasoning_chars": 1138
+    }
+   ]
+  }
+ ],
+ "rows_sha256": "8c8754257e7e271c88662149f48ecc388a3d58d0a7e5231b70c1e410d3e846bc"
+}

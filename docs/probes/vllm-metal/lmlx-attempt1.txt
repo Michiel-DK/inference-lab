@@ -1,0 +1,12 @@
+# L-mlx attempt 1 (4 Dec 2026), client stderr; no rows kept (the driver wrote rows only at the end of an arm)
+L-mlx c=1 round 0: 20 req, 4681 tok, 83.7 s, 55.9 tok/s
+L-mlx c=1 round 1: 20 req, 4681 tok, 83.6 s, 56.0 tok/s
+L-mlx c=1 round 2: 20 req, 4681 tok, 83.6 s, 56.0 tok/s
+L-mlx c=2 round 0: 20 req, 4672 tok, 67.9 s, 68.8 tok/s
+L-mlx c=2 round 1: 20 req, 4736 tok, 68.1 s, 69.5 tok/s
+L-mlx c=2 round 2: 20 req, 4864 tok, 69.2 s, 70.3 tok/s
+L-mlx c=4 round 0: 20 req, 4662 tok, 55.3 s, 84.3 tok/s
+L-mlx c=4 round 1: 20 req, 4727 tok, 56.1 s, 84.3 tok/s
+L-mlx c=4 round 2: 20 req, 4747 tok, 56.1 s, 84.6 tok/s
+L-mlx c=8 round 0: ['paid-workshop-invite: ConnectionError: HTTPConnectionPool(host=\'127.0.0.1\', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError("HTTPConnection(host=\'127.0.0.1\', port=8080): Failed to establish a new connection: [Errno 54] Connection reset by peer"))']
+exit 1
