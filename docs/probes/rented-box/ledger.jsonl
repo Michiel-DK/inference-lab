@@ -1,0 +1,25 @@
+{"event": "up", "arm": "fp8", "utc": "2026-12-08T16:58:36Z", "epoch": 1796749117.0}
+{"event": "down", "arm": "fp8", "utc": "2026-12-08T17:21:12Z", "epoch": 1796750472.6}
+{"event": "up", "arm": "fp8", "utc": "2026-12-08T17:21:37Z", "epoch": 1796750497.2}
+{"step": "cold", "arm": "fp8", "start_utc": "2026-12-08T17:21:37Z", "end_utc": "2026-12-08T17:26:17Z", "seconds": 275.2, "rate_usd_h": 1.0572}
+{"step": "gate", "arm": "fp8", "start_utc": "2026-12-08T17:26:37Z", "end_utc": "2026-12-08T17:27:22Z", "seconds": 44.3, "rate_usd_h": 1.0572}
+{"step": "warm", "arm": "fp8", "start_utc": "2026-12-08T17:27:24Z", "end_utc": "2026-12-08T17:27:36Z", "seconds": 12.4, "rate_usd_h": 1.0572}
+{"step": "sit", "arm": "fp8", "start_utc": "2026-12-08T17:27:42Z", "end_utc": "2026-12-08T17:48:48Z", "seconds": 1265.3, "rate_usd_h": 1.0572, "n_rows": 83}
+{"step": "bracket-ctrl1", "arm": "fp8", "start_utc": "2026-12-08T17:49:18Z", "end_utc": "2026-12-08T17:53:58Z", "seconds": 280.7, "rate_usd_h": 1.0572}
+{"event": "down", "arm": "fp8", "utc": "2026-12-08T17:54:16Z", "epoch": 1796752456.5}
+{"event": "up", "arm": "bf16", "utc": "2026-12-08T17:54:19Z", "epoch": 1796752459.9}
+{"event": "down", "arm": "bf16", "utc": "2026-12-08T18:05:07Z", "epoch": 1796753107.6}
+{"event": "up", "arm": "bf16", "utc": "2026-12-08T18:05:56Z", "epoch": 1796753156.7}
+{"event": "down", "arm": "bf16", "utc": "2026-12-08T18:09:51Z", "epoch": 1796753391.3}
+{"event": "up", "arm": "bf16", "utc": "2026-12-08T18:10:04Z", "epoch": 1796753404.1}
+{"step": "cold", "arm": "bf16", "start_utc": "2026-12-08T18:10:04Z", "end_utc": "2026-12-08T18:12:37Z", "seconds": 148.0, "rate_usd_h": 1.0572}
+{"step": "gate", "arm": "bf16", "start_utc": "2026-12-08T18:12:37Z", "end_utc": "2026-12-08T18:13:32Z", "seconds": 54.7, "rate_usd_h": 1.0572}
+{"step": "warm", "arm": "bf16", "start_utc": "2026-12-08T18:13:32Z", "end_utc": "2026-12-08T18:13:48Z", "seconds": 15.8, "rate_usd_h": 1.0572}
+{"step": "sit", "arm": "bf16", "start_utc": "2026-12-08T18:13:56Z", "end_utc": "2026-12-08T18:45:51Z", "seconds": 1915.4, "rate_usd_h": 1.0572, "n_rows": 83}
+{"step": "bracket-cand", "arm": "bf16", "start_utc": "2026-12-08T18:46:05Z", "end_utc": "2026-12-08T18:52:58Z", "seconds": 413.7, "rate_usd_h": 1.0572}
+{"event": "down", "arm": "bf16", "utc": "2026-12-08T18:53:20Z", "epoch": 1796756000.9}
+{"event": "up", "arm": "fp8", "utc": "2026-12-08T18:53:20Z", "epoch": 1796756001.0}
+{"step": "cold", "arm": "fp8", "start_utc": "2026-12-08T18:53:20Z", "end_utc": "2026-12-08T18:56:27Z", "seconds": 179.6, "rate_usd_h": 1.0572}
+{"step": "bracket-ctrl2", "arm": "fp8", "start_utc": "2026-12-08T19:03:23Z", "end_utc": "2026-12-08T19:10:15Z", "seconds": 412.4, "rate_usd_h": 1.0572}
+{"step": "load", "arm": "fp8", "start_utc": "2026-12-08T19:10:20Z", "end_utc": "2026-12-08T19:30:30Z", "seconds": 1209.7, "rate_usd_h": 1.0572}
+{"event": "down", "arm": "fp8", "utc": "2026-12-08T19:30:48Z", "epoch": 1796758248.8}

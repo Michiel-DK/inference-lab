@@ -106,3 +106,98 @@ sweep + a load), with a ceiling of €12 for the go note. Command:
 
 **Kill clause, added.** No max-throughput cost line is posted without the saturation bound named (KV preemption or a tok/s
 plateau) and the replay marked timing-only.
+
+## Amendment 8 Dec 2026 (before any run; the brief as rewritten 3–4 Dec: Modal, cap $5, concurrency 1, protocol)
+
+Written 8 Dec 2026 before any paid call (Modal billing before: metered 0.00, billed $0.00,
+`docs/probes/rented-box/billing-summary-before.txt`). The brief changed after 16 Nov. Where this amendment and the text above
+differ, **this amendment is the prediction the lane is judged on**. The text above stays as written.
+
+**What changed and what is void.** The box is **Modal**: vLLM behind Modal's web endpoint (`@modal.web_server`) replaces
+"Terraform or the provider's CLI" of the 16 Nov brief. The provider guess above (Scaleway or RunPod, €0.45–0.80/h) is refuted
+by the brief, not by a run. The cap is $5, with a stop at $4.00. The timing is one warm container at concurrency 1. Under that
+cap these are void: the max-throughput sweep, the W8A8 arms for the 14B, and the Qwen3-14B rows (not cached, not needed for the
+decider). The 16–32-concurrency cost line is void with them.
+
+**Box.** One Nvidia L4 (24 GB), `cpu=4`, `memory=16 GiB`. Today's rates (`docs/probes/rented-box/billing-rates-2026-12-08.txt`):
+L4 $0.74/h, CPU $0.0473/core/h, memory $0.008/GiB/h, so **$1.0572 per container-hour**. The T4 is skipped by the modal rules'
+own test ("the smallest GPU that loads the model"): Turing has no bf16 and no fp8, and the bf16 resident weights (about 15 GB
+with the per-layer embedding table) leave no KV room on 16 GB. EUR at the ECB reference rate of 8 Dec 2026, **1 EUR = 1.0846 USD**
+(`docs/probes/rented-box/ecb-usd-eur.csv`).
+
+**Arms.**
+- **F (primary, the decider's arm):** `google/gemma-4-E4B-it@fee6332c1abaafb77f6f9624236c63aa2f1d0187`, the revision
+  mlx-community converted the laptop packs from. vLLM 0.34.0 (the upstream lane 22 ran under vllm-metal), `--quantization
+  fp8` (online W8A8 FP8, Ada sm_89). This is the **nearest build** to the laptop's 8-bit champion. The mlx affine 8-bit pack
+  does not load in vLLM, so the row is counted apart.
+- **B (second exam arm):** the same checkpoint in bf16, the unquantised source. Count it apart too.
+- Server flags as lane 22's S1: `--max-model-len 16384 --no-enable-prefix-caching --seed 0 --generation-config vllm
+  --chat-template-content-format string --default-chat-template-kwargs '{"enable_thinking": true}'`, plus
+  `--language-model-only`. The client sends `skip_special_tokens: false`, and the lab's `split_thinking` runs on the client.
+  Tokenizer and chat template are byte-identical to the laptop's (sha256 of `tokenizer.json` `cc8d3a0c…`, of
+  `chat_template.jinja` `2f1b4d75…`, google@fee6332c vs mlx-community e4b-8bit@4255b21b).
+- **Added arm, one, from the radar's 12-03 list: Superfluid ("servers compared under load").** On F only, after both exam arms
+  are graded, and only if the tally leaves room. The 8 email-triage held-out cases first by id, closed loop, at c = 1, 2, 4, 8.
+  Each level is 6 rounds, with a c = 1 control before and after (protocol rule 2). Timing only, not graded. It is set beside lane
+  22's L and L-mlx tables (laptop, e2b) for shape, not as a like-for-like row.
+
+**Laptop row compared against.** `results/champion-e4b-8bit.json` (mlx-community/gemma-4-e4b-it-8bit, 3 loads, 0 unstable),
+**load 0** (one sitting against one sitting): held-out 16 · 13 · 12 = 41/55. **p95 per task = 56.7 s** (nearest rank, the 79th
+of 83 case walls). Mean 22.9 s per case, gen 29.3 tok/s. The slowest cases are recap, 1,550–1,860 generated tokens, so the p95
+is decode-bound.
+
+**Ceiling first (rule 1).** Bytes read per decode token, from the safetensors header at fee6332c:
+- decoder layers 8.00 GB, read in full;
+- tied `embed_tokens` as the LM head 1.34 GB, read in full;
+- `per_layer_model_projection` 0.06 GB;
+- `embed_tokens_per_layer` (5.64 GB) is a gather of one row per token and is not counted;
+- audio and vision towers are not loaded.
+
+So bf16 is **9.40 GB per token** and fp8 is **5.40 GB** (layers halved; vLLM's fp8 leaves the embedding/LM head in bf16).
+Bandwidth is measured on the box by a device-to-device copy before vLLM loads. Predicted **240–270 GB/s** (spec 300, rank C).
+That gives a ceiling of **bf16 25.5–28.7 tok/s and fp8 44.5–50.0 tok/s**. The run replaces these with the measured figure, and
+every tok/s is posted also as a share of it.
+
+**Numbers (unsure on all).**
+- **Single-stream decode** (completion tokens / (e2e − TTFT), bracket prompt): F 30–40 tok/s (60–85% of ceiling), B 19–24
+  tok/s (70–90%). F/laptop 1.0–1.4×; B is slower than the laptop's 29.3.
+- **Bracket (rule 2):** fp8 vs bf16 (F control, B candidate, F control). 6 samples each of one fixed request: wilco's first
+  request for recap `long-day-train-3`, the train split, about 1,700 generated tokens. B/F decode 0.55–0.70×. A gap within the
+  two F controls' spread is posted as `no difference shown`.
+- **p95 per task, one sitting, 83 cases, client wall including the network:** F 41–56 s, so **F/laptop 0.72–1.0**. B 65–85 s.
+- **Cost per 1,000 cases at concurrency 1** (container rate × mean case wall; metered dollars and EUR): F mean 15–20 s →
+  **$4.4–5.9 (€4.1–5.4)**; B 26–33 s → $7.6–9.7 (€7.0–8.9). The laptop's cost line is not re-derived here (lane 19's row
+  stands).
+- **Verdicts:** F vs champion load 0, 4–10 of 83 move (another quantiser, kernels and runtime: lane 22 moved 4 of 83 on the
+  same weights and a different path). Held-out F 38–44 /55. B vs champion: 3–8 move, held-out 39–44.
+- **Prompt identity (gate):** all 83 captured requests tokenise identically on the server (`/tokenize`) and on the laptop
+  (mlx-lm TokenizerWrapper). P = 0.85. A mismatch stops the lane before F is sat.
+- **Cold start** (first request to a scaled-to-zero app until the first 200 on `/health`, client clock; image and weights
+  already on Modal): 90–240 s. Network round trip laptop→endpoint (median `/health`): 0.1–0.3 s. It is in every case wall,
+  and the post names it.
+- **Superfluid:** c8/c1 email-triage throughput ×4–6. At c = 8, the email-triage cost per 1,000 cases falls to €0.4–0.8, the
+  only place the €1 line is predicted to be crossed. That is one exam, timing only, under load.
+- **Total metered for the lane: $1.8–3.0** (about 2–2.8 container-hours: download, three server loads, two exam sittings,
+  bracket, load arm). **Billed: $0.00** (inside the included $30).
+
+**The decider, predicted.** The flip to "name the rented GPU" needs all three at concurrency 1: same verdicts (≤ 3 of 83
+moved, lane 22's bound), p95 ≤ 28.4 s (half of 56.7), and under €1 per 1,000 cases. I predict **all three fail on F**: p95
+about 0.8× the laptop, cost about €4–5, 4–10 verdicts moved. The offer keeps **"local only"**, with what the box cost. Only
+the Superfluid arm can show the €1 line crossed, and only with batching, which the decider's text does not name. That is a
+question for the operator, not this lane's call.
+
+**Kills.**
+1. F does not serve one request on the L4 after load (fp8 + Gemma 4 + vLLM 0.34.0). The post is the failure with its log, and
+   B is sat as the only arm.
+2. The prompt-identity gate fails on more than 0 of 83. No exam is sat, and the post is the mismatch.
+3. The spend tally reaches $4.00. Everything stops where it is, apps are stopped, and the partial rows stay in.
+4. Rule 3: no row is called faster or cheaper unless its verdicts are within the ≤ 3 bound against the laptop. Otherwise the
+   table is labelled "verdicts not equal".
+
+The reopen threshold, copied from the brief: a provider price change that moves the cost per 1,000 cases by a quarter.
+
+**Mechanism (added).** Decoding one stream reads every counted weight byte once per token. The L4's ~1.3× bandwidth edge over
+the M1 Pro is spent by bf16 moving 1.9× the bytes of the laptop's 8-bit pack (9.4 vs ~5 GB), and only fp8 brings the byte count
+back to the laptop's. So per-stream speed is about equal, and per-task latency, which is decode-bound on the slow cases, cannot
+halve. Cost per case at one stream is the container's hourly rate times that wall. At $1.06/h and ~17 s that is dollars per
+thousand, not cents. Only batching (shared weight reads) divides it, which the load arm shows.

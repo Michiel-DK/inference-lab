@@ -1,0 +1,20 @@
+{
+ "source": "safetensors header of google/gemma-4-E4B-it@fee6332c1abaafb77f6f9624236c63aa2f1d0187 model.safetensors (HTTP range read, 8 Dec 2026)",
+ "header_sha256": "3d3bfac0fbdf7bd65981df4033efb7690240a8fe6f92eb2f3e3846b289a6f994",
+ "groups_gb": {
+  "model.audio_tower.layers": 0.6043,
+  "model.audio_tower.output_proj": 0.0031,
+  "model.audio_tower.subsample_conv_projection": 0.0022,
+  "model.embed_audio.embedding_projection": 0.0079,
+  "model.embed_vision.embedding_projection": 0.0039,
+  "model.language_model.embed_tokens": 1.3422,
+  "model.language_model.embed_tokens_per_layer": 5.6371,
+  "model.language_model.layers": 8.0018,
+  "model.language_model.per_layer_model_projection": 0.0551,
+  "model.vision_tower.encoder": 0.3021,
+  "model.vision_tower.patch_embedder": 0.0326
+ },
+ "rule": "counted per decode token: decoder layers (read in full) + tied embed_tokens as LM head (read in full) + per_layer_model_projection; not counted: embed_tokens_per_layer (a one-row gather), audio/vision towers (not loaded, --language-model-only); fp8 halves the decoder layers only (vLLM fp8 leaves the embedding/LM head in bf16)",
+ "bf16_gb": 9.399,
+ "fp8_gb": 5.398
+}

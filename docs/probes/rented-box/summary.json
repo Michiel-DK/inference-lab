@@ -1,0 +1,251 @@
+{
+ "rate_usd_h": 1.0572,
+ "usd_per_eur": 1.0846,
+ "eur_rate_day": "2026-12-08",
+ "bandwidth_gbps_median": 233.2,
+ "bandwidth_probes": 11,
+ "laptop": {
+  "heldout": {
+   "call-fields": 13,
+   "email-triage": 16,
+   "recap": 12
+  },
+  "heldout_total": 41,
+  "all_pass": 62,
+  "p50": 18.11,
+  "p95": 56.73,
+  "mean": 22.882,
+  "total_min": 31.65,
+  "e2e_gen_tps": 25.2,
+  "mlx_gen_tps": 29.3
+ },
+ "ceiling_tps_fp8": 43.2,
+ "fp8": {
+  "cases": 83,
+  "heldout": {
+   "call-fields": 9,
+   "email-triage": 16,
+   "recap": 11
+  },
+  "heldout_total": 36,
+  "all_pass": 57,
+  "error_rows": 0,
+  "redirected_calls": 0,
+  "p50": 12.93,
+  "p95": 39.23,
+  "mean": 15.243,
+  "total_min": 21.09,
+  "p95_over_laptop": 0.692,
+  "e2e_gen_tps": 36.51,
+  "usd_per_1000": 4.48,
+  "eur_per_1000": 4.13,
+  "vs_laptop": {
+   "cases": 83,
+   "moved": 7,
+   "moved_ids": [
+    "call-fields/longcall-pricing-heldout-1",
+    "call-fields/longcall-renewal-train-1",
+    "call-fields/longcall-support-train-1",
+    "call-fields/renewal-heldout-digits",
+    "call-fields/support-heldout-long",
+    "call-fields/support-heldout-short",
+    "recap/automated-but-actionable"
+   ],
+   "fail_to_pass": 1,
+   "pass_to_fail": 6
+  },
+  "same_verdicts": false,
+  "first_call_prompt_tokens_same": 83,
+  "decider": {
+   "same_verdicts": false,
+   "p95_at_most_half": false,
+   "under_1_eur": false,
+   "flips": false
+  }
+ },
+ "ceiling_tps_bf16": 24.8,
+ "bf16": {
+  "cases": 83,
+  "heldout": {
+   "call-fields": 14,
+   "email-triage": 16,
+   "recap": 12
+  },
+  "heldout_total": 42,
+  "all_pass": 63,
+  "error_rows": 0,
+  "redirected_calls": 0,
+  "p50": 19.02,
+  "p95": 59.53,
+  "mean": 23.076,
+  "total_min": 31.92,
+  "p95_over_laptop": 1.049,
+  "e2e_gen_tps": 24.61,
+  "usd_per_1000": 6.78,
+  "eur_per_1000": 6.25,
+  "vs_laptop": {
+   "cases": 83,
+   "moved": 7,
+   "moved_ids": [
+    "call-fields/discovery-heldout-long",
+    "call-fields/longcall-mixed-heldout-3",
+    "call-fields/longcall-renewal-train-1",
+    "call-fields/longcall-support-train-1",
+    "call-fields/mixed-heldout-dense",
+    "call-fields/renewal-heldout-digits",
+    "call-fields/support-heldout-short"
+   ],
+   "fail_to_pass": 4,
+   "pass_to_fail": 3
+  },
+  "same_verdicts": false,
+  "first_call_prompt_tokens_same": 83,
+  "decider": {
+   "same_verdicts": false,
+   "p95_at_most_half": false,
+   "under_1_eur": false,
+   "flips": false
+  }
+ },
+ "fp8_vs_bf16": {
+  "cases": 83,
+  "moved": 6,
+  "moved_ids": [
+   "call-fields/discovery-heldout-long",
+   "call-fields/longcall-mixed-heldout-3",
+   "call-fields/longcall-pricing-heldout-1",
+   "call-fields/mixed-heldout-dense",
+   "call-fields/support-heldout-long",
+   "recap/automated-but-actionable"
+  ],
+  "fail_to_pass": 6,
+  "pass_to_fail": 0
+ },
+ "bracket": {
+  "fp8.ctrl1": {
+   "n": 6,
+   "decode_tps_median": 37.83,
+   "e2e_median_s": 46.07,
+   "ttft_median_s": 0.898,
+   "completion_tokens": [
+    1709
+   ],
+   "content_hashes": 1
+  },
+  "bf16.cand": {
+   "n": 6,
+   "decode_tps_median": 25.33,
+   "e2e_median_s": 68.16,
+   "ttft_median_s": 1.096,
+   "completion_tokens": [
+    1700
+   ],
+   "content_hashes": 1
+  },
+  "fp8.ctrl2": {
+   "n": 6,
+   "decode_tps_median": 37.99,
+   "e2e_median_s": 46.16,
+   "ttft_median_s": 1.187,
+   "completion_tokens": [
+    1709
+   ],
+   "content_hashes": 1
+  }
+ },
+ "bracket_verdict": {
+  "ctrl_spread": 0.16,
+  "cand_gap": 12.58,
+  "bf16_over_fp8": 0.668,
+  "difference_shown": true
+ },
+ "share_of_ceiling.fp8.ctrl1": 0.876,
+ "share_of_ceiling.bf16.cand": 1.021,
+ "share_of_ceiling.fp8.ctrl2": 0.879,
+ "load": {
+  "phase0_c1": {
+   "level": 1,
+   "rounds": 6,
+   "throughput": 35.2,
+   "e2e_p50": 7.63,
+   "e2e_p95": 10.8,
+   "usd_per_1000": 2.499,
+   "answers_differ_from_c1_round0": 0,
+   "requests": 48
+  },
+  "phase1_c2": {
+   "level": 2,
+   "rounds": 6,
+   "throughput": 69.0,
+   "e2e_p50": 7.98,
+   "e2e_p95": 10.9,
+   "usd_per_1000": 1.29,
+   "answers_differ_from_c1_round0": 5,
+   "requests": 48
+  },
+  "phase2_c4": {
+   "level": 4,
+   "rounds": 6,
+   "throughput": 110.3,
+   "e2e_p50": 7.98,
+   "e2e_p95": 10.19,
+   "usd_per_1000": 0.724,
+   "answers_differ_from_c1_round0": 2,
+   "requests": 48
+  },
+  "phase3_c8": {
+   "level": 8,
+   "rounds": 6,
+   "throughput": 212.1,
+   "e2e_p50": 8.37,
+   "e2e_p95": 10.4,
+   "usd_per_1000": 0.381,
+   "answers_differ_from_c1_round0": 0,
+   "requests": 48
+  },
+  "phase4_c1": {
+   "level": 1,
+   "rounds": 6,
+   "throughput": 35.4,
+   "e2e_p50": 7.62,
+   "e2e_p95": 10.78,
+   "usd_per_1000": 2.49,
+   "answers_differ_from_c1_round0": 0,
+   "requests": 48
+  }
+ },
+ "load_c8_over_c1": 6.01,
+ "load_c1_ctrl_spread": 0.2,
+ "load_eur_per_1000.phase2_c4": 0.67,
+ "load_eur_per_1000.phase3_c8": 0.35,
+ "cold_start_s": [
+  275.2,
+  148.0,
+  179.6
+ ],
+ "rtt_median_s": [
+  0.411,
+  0.473,
+  0.599
+ ],
+ "rtt_min_s": 0.41,
+ "rtt_max_s": 0.6,
+ "bytes_per_token_gb": {
+  "bf16": 9.4,
+  "fp8": 5.4
+ },
+ "starts": {
+  "total": 11,
+  "served": 4,
+  "failed": 3,
+  "respawn": 4
+ },
+ "billing": {
+  "metered_first": 2.46,
+  "metered_last": 2.38,
+  "billed_last": 0.0,
+  "report_sum": 2.37,
+  "report_l4": 1.65
+ },
+ "ledger_tally_usd": 2.655
+}

@@ -1,0 +1,21 @@
+# modal app list after teardown, 2026-12-08T19:31:08Z
+                                      Apps                                      
+                                                                                
+                              Descript                     Created    Stopped   
+  App ID                      ion        State     Tasks   at         at        
+ ────────────────────────────────────────────────────────────────────────────── 
+  ap-yZDRwNmEaTHo4HvMB6r2O9   inf07-re   stopped   0       2026-12-   2026-12-  
+                              nted-box                     08 18:09   08 19:30  
+                                                           WET        WET       
+  ap-Bg6ro1zE3h380yUsHYiU2b   inf07-re   stopped   0       2026-12-   2026-12-  
+                              nted-box                     08 18:05   08 18:09  
+                                                           WET        WET       
+  ap-K63Evdr5jvWUOSuodjw0fA   inf07-re   stopped   0       2026-12-   2026-12-  
+                              nted-box                     08 17:21   08 18:05  
+                                                           WET        WET       
+                                                                                
+
+# modal container list --json
+[]
+# modal volume list --json
+[]

@@ -1,0 +1,71 @@
+{
+ "source": "one row per probe-*.json (every container start ran the probe first); outcome read from the app logs (modal app logs, not committed: they carry the workspace's endpoint names)",
+ "starts": [
+  {
+   "arm": "fp8",
+   "probe_utc": "2026-12-08T17:09:09Z",
+   "outcome": "failed",
+   "note": "flashinfer sampler JIT build failed (start-failures.md 1)"
+  },
+  {
+   "arm": "fp8",
+   "probe_utc": "2026-12-08T17:20:29Z",
+   "outcome": "respawn",
+   "note": "Modal restart for queued /health polls, old image; stopped"
+  },
+  {
+   "arm": "fp8",
+   "probe_utc": "2026-12-08T17:20:55Z",
+   "outcome": "respawn",
+   "note": "Modal restart for queued /health polls; stopped with the app at 17:20:56"
+  },
+  {
+   "arm": "fp8",
+   "probe_utc": "2026-12-08T17:21:46Z",
+   "outcome": "served",
+   "note": "cold row 1; gate, warm-up, sit F, bracket ctrl1"
+  },
+  {
+   "arm": "bf16",
+   "probe_utc": "2026-12-08T17:54:28Z",
+   "outcome": "failed",
+   "note": "no KV room at vLLM defaults (start-failures.md 2)"
+  },
+  {
+   "arm": "bf16",
+   "probe_utc": "2026-12-08T18:04:47Z",
+   "outcome": "respawn",
+   "note": "Modal restart for queued polls; stopped"
+  },
+  {
+   "arm": "bf16",
+   "probe_utc": "2026-12-08T18:05:05Z",
+   "outcome": "respawn",
+   "note": "Modal restart for queued polls; stopped with the app"
+  },
+  {
+   "arm": "bf16",
+   "probe_utc": "2026-12-08T18:06:09Z",
+   "outcome": "failed",
+   "note": "no KV room with --max-num-seqs 8 (start-failures.md 3)"
+  },
+  {
+   "arm": "bf16",
+   "probe_utc": "2026-12-08T18:10:15Z",
+   "outcome": "served",
+   "note": "cold row 2; gate, warm-up, sit B, bracket cand"
+  },
+  {
+   "arm": "fp8",
+   "probe_utc": "2026-12-08T18:53:29Z",
+   "outcome": "served",
+   "note": "cold row 3; scaled down after 120 s idle before ctrl2 (the lane's waiter had a shell error)"
+  },
+  {
+   "arm": "fp8",
+   "probe_utc": "2026-12-08T19:03:39Z",
+   "outcome": "served",
+   "note": "fresh container; its start was absorbed by bracket ctrl2's uncounted first request; ctrl2 and the load arm"
+  }
+ ]
+}

@@ -3,6 +3,99 @@
 The post: one headline number with its spread, what was refused, the reopen threshold, and how to re-derive it
 (`python3 -m lab check <results file>`).
 
+## Lane 07 rented-box: one rented GPU against the laptop, the same three exams (8 Dec 2026)
+
+**Who this is for.** The operator, deciding whether the offer's "local first" text names one rented GPU as the step up for a
+client who outgrows a laptop-class machine, or keeps "local only" and states what the box cost (reader question B5). Private
+level: it lands in this working repo only. Prediction committed first: `predictions/rented-box.md`, amendment of 8 Dec
+(`f625d3d`), written before any paid call.
+
+**The box.** Modal, one Nvidia L4 (24 GB), `cpu=4`, 16 GiB memory, vLLM `0.34.0` behind Modal's web endpoint (`@modal.web_server`,
+proxy auth). This replaces "Terraform or the provider's CLI" from the 16 Nov brief. The day's rates (`modal billing rates`, 8 Dec)
+give **$1.0572 per container-hour** (the L4 plus 4 cores and 16 GiB). Euros at the ECB reference rate of 8 Dec, 1 EUR = 1.0846 USD.
+The model is `google/gemma-4-E4B-it@fee6332c`, the revision the laptop's mlx packs were converted from. The tokenizer and chat
+template are byte-identical to the laptop pack's, and all 83 prompts tokenise identically on both (83 of 83 first-call
+prompt-token counts equal on each arm). vLLM cannot load the mlx 8-bit pack, so there are two arms, each counted apart:
+- **F**, fp8: vLLM online W8A8 FP8, the nearest build to the laptop's 8-bit champion;
+- **B**, bf16: the unquantised source.
+
+The laptop row is `results/champion-e4b-8bit.json`, load 0: held-out 41/55, p95 56.73 s per task, mean 22.882 s per case.
+Timing is one warm container at concurrency 1, with warm-up requests sent before the clock starts. Case walls are the client's
+clock and include the network round trip, 0.41–0.6 s per call to Modal's us-east endpoint.
+
+**Headline: local only, as predicted.** None of the decider's three conditions holds on either arm:
+
+| at concurrency 1, 83 cases, one sitting | laptop champion (mlx 8-bit) | F (fp8) | B (bf16) |
+|---|---|---|---|
+| held-out email · call · recap = /55 | 16 · 13 · 12 = 41 | 16 · 9 · 11 = 36 | 16 · 14 · 12 = 42 |
+| verdicts moved vs laptop (of 83; decider bound ≤ 3) | — | 7 (6 pass→fail, 1 fail→pass) | 7 (4 fail→pass, 3 pass→fail) |
+| p95 per task, s (decider: ≤ half the laptop's) | 56.73 | 39.23 (0.692×) | 59.53 (1.049×) |
+| p50 · mean per case, s | 18.11 · 22.882 | 12.93 · 15.243 | 19.02 · 23.076 |
+| end-to-end gen tok/s (gen tokens / call wall, the same quantity on all three) | 25.2 | 36.51 | 24.61 |
+| cost per 1,000 cases (decider: < €1) | lane 19's row | $4.48 = €4.13 | $6.78 = €6.25 |
+| wilco error-bucket rows | 0 | 0 | 0 |
+
+Kill 4 applies: **verdicts not equal**, so no row is called faster or cheaper than the laptop. F and B differ from each other on
+6 of 83 cases, every one a case that B passes and F fails (fail→pass from F to B: 6), mostly call-fields. The timing ratios
+below are measured quantities under that label, not a claim that either build is the faster way to sit these exams.
+
+**Ceiling first (protocol rule 1).** Memory bandwidth was measured on the card before vLLM loaded: a 1 GiB device-to-device
+copy, median 233.2 GB/s over 11 container starts. Bytes per decode token come from the safetensors header
+(`docs/probes/rented-box/bytes-per-token.json`): 9.40 GB in bf16, 5.40 GB in fp8. The ceilings are therefore **43.2 tok/s for
+fp8 and 24.8 for bf16**. **Bracket (rule 2):** 6 samples each of one fixed request, recap `long-day-train-3`. fp8 control 37.83,
+bf16 candidate 25.33, fp8 control 37.99 decode tok/s (medians). The controls' spread is 0.16, so the difference is shown: bf16 is
+0.668× fp8. As a share of the ceiling: fp8 0.876 and 0.879, **bf16 1.021**. A share above 1 means the ceiling is too low, not
+that bf16 beats physics. A copy test moves read and write bytes, and a decode stream mostly reads, so the copy figure understates
+the read bandwidth decode can use. The shares are an upper bound, and the method needs a read-only probe next time.
+
+**Added arm: Superfluid (servers under load, from the radar's list of 3 Dec).** fp8 only, after both exams were graded. The 8 email-triage
+held-out cases first by id, closed loop, 6 rounds per level, with a c = 1 control before and after. This is timing only, not
+graded.
+
+| level | c = 1 (before) | c = 2 | c = 4 | c = 8 | c = 1 (after) |
+|---|---|---|---|---|---|
+| throughput, tok/s (median of 6 rounds) | 35.2 | 69.0 | 110.3 | 212.1 | 35.4 |
+| e2e p95 per request, s | 10.8 | | | 10.4 | 10.78 |
+| $ per 1,000 email-triage cases | 2.499 | | 0.724 (€0.67) | 0.381 (€0.35) | |
+| answers differing from c = 1 round 0 (of 48) | 0 | 5 | 2 | 0 | 0 |
+
+c8/c1 is **6.01×**. The two c = 1 controls are 0.2 tok/s apart. Per-request latency did not grow up to c = 8, so the card is far
+from busy at one stream. **Only batching takes the €1 line**, and only on one exam: email-triage on fp8 at c = 4 or 8. That is the
+arm whose verdicts are not equal to the laptop's. The decider names concurrency 1, so this does not flip it. It is a question for
+the operator.
+
+**What the lane cost.** Metered **$2.38**, billed **$0.00**: inside Modal's included $30, and under the $4.00 stop of the $5 cap.
+The last read is in `docs/probes/rented-box/billing-after.txt`. Its report rows sum to $2.37; a first read a minute after the
+last stop said $2.46. The ledger's conservative client tally was $2.655. The card was started 11 times
+(`docs/probes/rented-box/starts.json`, one bandwidth probe per start). 4 starts served, 3 failed in vLLM, and 4 were restarts
+Modal made for queued health polls, which I stopped (`start-failures.md`):
+- one fp8 failure: flashinfer's sampler JIT-build failed against the pip nvcc;
+- two bf16 failures: no KV room on 24 GB, first at vLLM's defaults, then with 8 sequences.
+
+Cold starts measured: 275.2, 148.0 and 179.6 s (container, bandwidth probe, weights from a Volume, torch.compile). Control 2 and
+the load arm ran on a fresh fp8 container: the one from the third cold start scaled down after its idle window, and the
+bracket's uncounted first request absorbed the new start. Teardown:
+apps stopped, no container, the Volume and the proxy token deleted (`docs/probes/rented-box/teardown.txt`).
+
+**What was refused or not shown.**
+- No bf16 row under load, so the arm whose verdicts beat the laptop has no batched cost line. Estimating one would be a
+  modelled number.
+- No 4-bit build on the card (no AWQ/GPTQ e4b checked) and no Qwen3-14B: both are void under the cap.
+- No energy: there is no package meter on a rented card.
+- B started with `--max-num-seqs 8 --kv-cache-memory-bytes 2147483648`; F kept vLLM's defaults. That changes nothing at
+  concurrency 1, but it is not byte-for-byte the same server command.
+- One sitting per arm: wilco's majority-of-three was not sat on the card.
+- The laptop's network-free in-process walls are set beside client walls that include 0.41–0.6 s per call of internet.
+- The 5.40 GB fp8 byte count assumes vLLM leaves the tied embedding / LM head in bf16 (the weight size vLLM logged at load is consistent with
+  it, not proof). The laptop's mlx decode rate, 29.3 tok/s, is a different quantity from the end-to-end rates in the table.
+
+**Reopen when** a provider price change moves the cost per 1,000 cases by a quarter (the brief's threshold), or the operator
+names a batched decider.
+
+**Re-derive.** `python3 -m lab check results/rented-box-fp8.json` and `results/rented-box-bf16.json` (exit 0), and
+`python3 scripts/lane07_rows.py --check`. The second re-derives every number in this section from the committed results, probe
+files, rates and ECB file, and requires each posted number to appear here.
+
 ## Lane 19 cost-per-correct: at what review cost per miss does a hosted model cost less than the laptop, and is the gap real? (30 Nov 2026)
 
 **Who this is for.** The operator, choosing which model a flow-studio quote names for a triage or field-extraction step (reader

@@ -1,0 +1,5 @@
+# modal billing summary BEFORE the first paid call, 2026-12-08T16:49:54Z
+                         
+  Metered Cost:    0.00  
+  Billed Cost:    $0.00  
+                         
