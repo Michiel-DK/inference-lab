@@ -1,0 +1,15 @@
+{
+ "pack": "8bit",
+ "model": "mlx-community/gemma-4-e2b-it-8bit",
+ "snapshot": "03dcf209f3f549b4075e7191e77cf69b3d48e1b2",
+ "mlx": "0.32.2",
+ "mlx_lm": "0.31.3",
+ "load_s": 2.42,
+ "forced_wall_s": 1181.2,
+ "calls": 83,
+ "positions": 57639,
+ "peak_memory_gb": 6.025,
+ "swap_lane_start_mb": 390.69,
+ "swap_peak_mb": 1012.62,
+ "rows_sha256": "d3431e1554a66174887fe248edf84470391cd7c4cb4b95e1330968ce0b1c2d29"
+}

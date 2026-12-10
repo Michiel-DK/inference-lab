@@ -1,0 +1,15 @@
+{
+ "pack": "4bit",
+ "model": "mlx-community/gemma-4-e2b-it-4bit",
+ "snapshot": "238767527555cb75a05732a84dff5d6ba0dd6809",
+ "mlx": "0.32.2",
+ "mlx_lm": "0.31.3",
+ "load_s": 1.95,
+ "forced_wall_s": 880.4,
+ "calls": 83,
+ "positions": 57639,
+ "peak_memory_gb": 3.711,
+ "swap_lane_start_mb": 390.69,
+ "swap_peak_mb": 860.44,
+ "rows_sha256": "db87a62c94c22a1b6b9f7c3dd87e58063f0f3be51d228ad65e65dab683c6b805"
+}

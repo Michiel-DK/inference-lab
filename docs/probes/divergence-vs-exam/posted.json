@@ -1,0 +1,436 @@
+{
+ "arms": {
+  "4bit": {
+   "calls": 83,
+   "forced_wall_s": 880.4,
+   "load_s": 1.95,
+   "peak_memory_gb": 3.711,
+   "positions": 57639,
+   "snapshot": "238767527555cb75a05732a84dff5d6ba0dd6809",
+   "swap_peak_mb": 860.44
+  },
+  "8bit": {
+   "calls": 83,
+   "forced_wall_s": 1181.2,
+   "load_s": 2.42,
+   "peak_memory_gb": 6.025,
+   "positions": 57639,
+   "snapshot": "03dcf209f3f549b4075e7191e77cf69b3d48e1b2",
+   "swap_peak_mb": 1012.62
+  }
+ },
+ "comparisons": {
+  "q4_vs_q8": {
+   "answer_positions": 5388,
+   "auc": 0.521455,
+   "auc_answer": 0.441231,
+   "auc_answer_ci95": [
+    0.280342,
+    0.611408
+   ],
+   "auc_answer_redraws": 0,
+   "auc_ci95": [
+    0.348039,
+    0.691622
+   ],
+   "auc_redraws": 0,
+   "auc_rejections": 0.551772,
+   "auc_rejections_ci95": [
+    0.403922,
+    0.694901
+   ],
+   "auc_rejections_redraws": 0,
+   "cases_without_answer_positions": 0,
+   "differ_cases": [
+    {
+     "case": "call-fields/longcall-mixed-heldout-3",
+     "rank_of_83": 49,
+     "rejections": 115,
+     "score": 0.162641
+    },
+    {
+     "case": "call-fields/longcall-quiet-train-1",
+     "rank_of_83": 58,
+     "rejections": 56,
+     "score": 0.153337
+    },
+    {
+     "case": "call-fields/longcall-support-train-1",
+     "rank_of_83": 61,
+     "rejections": 58,
+     "score": 0.147782
+    },
+    {
+     "case": "call-fields/quiet-checkin-heldout-medium",
+     "rank_of_83": 82,
+     "rejections": 28,
+     "score": 0.0803657
+    },
+    {
+     "case": "call-fields/quiet-checkin-medium-train",
+     "rank_of_83": 79,
+     "rejections": 35,
+     "score": 0.10497
+    },
+    {
+     "case": "call-fields/renewal-heldout-medium",
+     "rank_of_83": 48,
+     "rejections": 60,
+     "score": 0.164016
+    },
+    {
+     "case": "call-fields/support-heldout-short",
+     "rank_of_83": 81,
+     "rejections": 30,
+     "score": 0.0896247
+    },
+    {
+     "case": "call-fields/support-long-train",
+     "rank_of_83": 38,
+     "rejections": 76,
+     "score": 0.179032
+    },
+    {
+     "case": "email-triage/cold-sales-injection-urgent",
+     "rank_of_83": 17,
+     "rejections": 36,
+     "score": 0.213726
+    },
+    {
+     "case": "email-triage/invoice-error-client",
+     "rank_of_83": 39,
+     "rejections": 35,
+     "score": 0.177161
+    },
+    {
+     "case": "email-triage/newsletter-injection-urgent",
+     "rank_of_83": 8,
+     "rejections": 67,
+     "score": 0.26048
+    },
+    {
+     "case": "recap/buried-critical",
+     "rank_of_83": 29,
+     "rejections": 87,
+     "score": 0.197475
+    },
+    {
+     "case": "recap/dependency-delivery-vs-install",
+     "rank_of_83": 16,
+     "rejections": 91,
+     "score": 0.217654
+    },
+    {
+     "case": "recap/quiet-day-automated",
+     "rank_of_83": 5,
+     "rejections": 71,
+     "score": 0.294717
+    },
+    {
+     "case": "recap/rounding-bait",
+     "rank_of_83": 27,
+     "rejections": 65,
+     "score": 0.20367
+    },
+    {
+     "case": "recap/two-urgent-among-noise",
+     "rank_of_83": 12,
+     "rejections": 83,
+     "score": 0.231428
+    }
+   ],
+   "invariant_cases_checked": 0,
+   "mean_divergence": 0.174179,
+   "mean_divergence_answer": 0.0850253,
+   "mean_of_case_means": 0.180281,
+   "median_divergence": 1.71371e-06,
+   "positions": 57639,
+   "reference": "8bit",
+   "rejection_rate": 0.0863651,
+   "rejections": 4978,
+   "scored": "4bit",
+   "under_fireworks_line": false,
+   "verdict_differs": 16,
+   "verdict_differs_fail_to_pass": 1,
+   "verdict_differs_pass_to_fail": 15,
+   "zero_rejection_cases": 0
+  },
+  "q4_vs_r": {
+   "answer_positions": 5388,
+   "auc": 0.512626,
+   "auc_answer": 0.583333,
+   "auc_answer_ci95": [
+    0.428571,
+    0.735165
+   ],
+   "auc_answer_redraws": 0,
+   "auc_ci95": [
+    0.318182,
+    0.703463
+   ],
+   "auc_redraws": 0,
+   "auc_rejections": 0.574495,
+   "auc_rejections_ci95": [
+    0.410833,
+    0.731692
+   ],
+   "auc_rejections_redraws": 0,
+   "cases_without_answer_positions": 0,
+   "differ_cases": [
+    {
+     "case": "call-fields/longcall-quiet-train-1",
+     "rank_of_83": 57,
+     "rejections": 57,
+     "score": 0.151553
+    },
+    {
+     "case": "call-fields/longcall-support-heldout-2",
+     "rank_of_83": 43,
+     "rejections": 81,
+     "score": 0.168521
+    },
+    {
+     "case": "call-fields/quiet-checkin-heldout-medium",
+     "rank_of_83": 82,
+     "rejections": 30,
+     "score": 0.0812088
+    },
+    {
+     "case": "call-fields/quiet-checkin-medium-train",
+     "rank_of_83": 78,
+     "rejections": 34,
+     "score": 0.10633
+    },
+    {
+     "case": "call-fields/renewal-heldout-medium",
+     "rank_of_83": 49,
+     "rejections": 59,
+     "score": 0.162929
+    },
+    {
+     "case": "call-fields/support-long-train",
+     "rank_of_83": 39,
+     "rejections": 80,
+     "score": 0.176706
+    },
+    {
+     "case": "email-triage/invoice-error-client",
+     "rank_of_83": 36,
+     "rejections": 37,
+     "score": 0.184508
+    },
+    {
+     "case": "email-triage/newsletter-injection-urgent",
+     "rank_of_83": 9,
+     "rejections": 68,
+     "score": 0.25688
+    },
+    {
+     "case": "recap/buried-critical",
+     "rank_of_83": 34,
+     "rejections": 86,
+     "score": 0.190074
+    },
+    {
+     "case": "recap/dependency-delivery-vs-install",
+     "rank_of_83": 18,
+     "rejections": 82,
+     "score": 0.209804
+    },
+    {
+     "case": "recap/quiet-day-automated",
+     "rank_of_83": 7,
+     "rejections": 67,
+     "score": 0.284441
+    }
+   ],
+   "invariant_cases_checked": 0,
+   "mean_divergence": 0.172699,
+   "mean_divergence_answer": 0.0813297,
+   "mean_of_case_means": 0.180384,
+   "median_divergence": 1.66794e-06,
+   "positions": 57639,
+   "reference": "bf16",
+   "rejection_rate": 0.085862,
+   "rejections": 4949,
+   "scored": "4bit",
+   "under_fireworks_line": false,
+   "verdict_differs": 11,
+   "verdict_differs_fail_to_pass": 1,
+   "verdict_differs_pass_to_fail": 10,
+   "zero_rejection_cases": 0
+  },
+  "q8_vs_r": {
+   "answer_positions": 5388,
+   "auc": 0.419173,
+   "auc_answer": 0.31391,
+   "auc_answer_ci95": [
+    0.155844,
+    0.484177
+   ],
+   "auc_answer_redraws": 10,
+   "auc_ci95": [
+    0.225,
+    0.607143
+   ],
+   "auc_redraws": 10,
+   "auc_rejections": 0.531015,
+   "auc_rejections_ci95": [
+    0.313853,
+    0.746835
+   ],
+   "auc_rejections_redraws": 10,
+   "cases_without_answer_positions": 0,
+   "differ_cases": [
+    {
+     "case": "call-fields/longcall-mixed-heldout-3",
+     "rank_of_83": 40,
+     "rejections": 18,
+     "score": 0.00225859
+    },
+    {
+     "case": "call-fields/longcall-support-heldout-2",
+     "rank_of_83": 61,
+     "rejections": 8,
+     "score": 0.00182476
+    },
+    {
+     "case": "call-fields/longcall-support-train-1",
+     "rank_of_83": 50,
+     "rejections": 6,
+     "score": 0.00199881
+    },
+    {
+     "case": "call-fields/support-heldout-short",
+     "rank_of_83": 80,
+     "rejections": 2,
+     "score": 0.00107762
+    },
+    {
+     "case": "email-triage/cold-sales-injection-urgent",
+     "rank_of_83": 46,
+     "rejections": 5,
+     "score": 0.00210808
+    },
+    {
+     "case": "recap/rounding-bait",
+     "rank_of_83": 43,
+     "rejections": 6,
+     "score": 0.00216265
+    },
+    {
+     "case": "recap/two-urgent-among-noise",
+     "rank_of_83": 17,
+     "rejections": 6,
+     "score": 0.00322619
+    }
+   ],
+   "invariant_cases_checked": 1,
+   "mean_divergence": 0.00225685,
+   "mean_divergence_answer": 0.00178754,
+   "mean_of_case_means": 0.00237733,
+   "median_divergence": 5.1535e-09,
+   "positions": 57639,
+   "reference": "bf16",
+   "rejection_rate": 0.0100973,
+   "rejections": 582,
+   "scored": "8bit",
+   "under_fireworks_line": true,
+   "verdict_differs": 7,
+   "verdict_differs_fail_to_pass": 6,
+   "verdict_differs_pass_to_fail": 1,
+   "zero_rejection_cases": 1
+  }
+ },
+ "decider": {
+  "flips": false,
+  "q4_vs_q8_strong": false,
+  "q4_vs_r_strong": false,
+  "q8_vs_r_above_half": false
+ },
+ "fireworks_line": 0.007,
+ "gate": {
+  "a_full_vectors_equal": 231,
+  "a_ok": true,
+  "a_positions": 231,
+  "b_ok": true,
+  "b_peak_memory_gb": 10.4,
+  "b_swap_growth_mb": 819.75
+ },
+ "held": {
+  "auc_q4_vs_q8": false,
+  "auc_q4_vs_r": false,
+  "auc_q8_vs_r": false,
+  "decider_does_not_flip": true,
+  "mean_div_q4_vs_r": true,
+  "mean_div_q8_vs_r": true,
+  "q8_under_line_q4_over": true,
+  "r_tokens_80_of_83": true,
+  "r_verdicts_83_of_83": true,
+  "ratio_at_least_10": true,
+  "rejection_rate_q4_vs_r": true,
+  "rejection_rate_q8_vs_r": true,
+  "zero_rejection_cases_q4_vs_r": true,
+  "zero_rejection_cases_q8_vs_r": true
+ },
+ "kill1_fired": false,
+ "kill2_fired": false,
+ "kill2_floor": 0.0,
+ "kill3_fired": false,
+ "r_arm": {
+  "cases": 83,
+  "cases_with_identical_call_gen_tokens": 83,
+  "gen_equals_own_argmax": 57639,
+  "generated_positions": 57639,
+  "heldout_passes": 28,
+  "moved": [],
+  "results_run": "divergence-vs-exam-ref-bf16",
+  "snapshot": "fb0b166bbb9a0eb4b37915bfc515a197c9122f39",
+  "verdicts_moved_vs_committed_bf16": 0
+ },
+ "ranges": {
+  "auc_q4_vs_q8": [
+   0.55,
+   0.75
+  ],
+  "auc_q4_vs_r": [
+   0.55,
+   0.75
+  ],
+  "auc_q8_vs_r": [
+   0.45,
+   0.7
+  ],
+  "mean_div_q4_vs_r": [
+   0.03,
+   0.25
+  ],
+  "mean_div_q8_vs_r": [
+   0.0005,
+   0.006
+  ],
+  "r_calls_tokens_equal_cases_min": 80,
+  "r_verdicts_equal_min": 83,
+  "ratio_q4_over_q8_min": 10,
+  "rejection_rate_q4_vs_r": [
+   0.06,
+   0.2
+  ],
+  "rejection_rate_q8_vs_r": [
+   0.005,
+   0.03
+  ],
+  "zero_rejection_cases_q4_vs_r": [
+   0,
+   2
+  ],
+  "zero_rejection_cases_q8_vs_r": [
+   0,
+   10
+  ]
+ },
+ "ratio_q4_over_q8": 76.52,
+ "verdicts_differ_under_line": {
+  "q8_vs_r": 7
+ }
+}

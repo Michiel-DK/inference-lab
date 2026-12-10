@@ -1,0 +1,9 @@
+{
+ "case": "call-fields/longcall-support-heldout-2",
+ "prompt_tokens": 8935,
+ "positions": 934,
+ "positions_past_512": 934,
+ "argmax_equal": 934,
+ "top16_ids_equal": 934,
+ "top16_bits_equal": 934
+}

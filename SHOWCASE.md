@@ -3,6 +3,73 @@
 The post: one headline number with its spread, what was refused, the reopen threshold, and how to re-derive it
 (`python3 -m lab check <results file>`).
 
+## Lane 24 divergence-vs-exam: does Fireworks' divergence measure see what the exam sees? (10 Dec 2026)
+
+**What this is, and is not.** A laptop version of Fireworks' way to judge a quantised pack ("How Fireworks evaluates quantization
+precisely and interpretably", 1 Aug 2024, read in full in `docs/literature-2026-11-24.md`, source 6). The 16-bit pack generates, and
+each quantised pack is then forced along the 16-bit pack's own tokens. Here that is done on `gemma-4-e2b-it` (bf16 as the reference,
+then the 8-bit and 4-bit mlx-community packs) over the lab's 83 cases, and set against the exam verdicts already committed for those
+packs. It covers generated positions only (no prefill), one model family and one machine. The log-probabilities are bfloat16, as
+mlx-lm returns them on these packs (`gate.json`), and the divergence is computed on those exact values. About 91 % of the positions
+are not answer tokens, mostly thinking (answer 5,388 of 57,639), so a mean set beside Fireworks' line covers a different mix of positions from theirs. It does not say which pack is better: a
+distance has no direction, and the exam puts the 8-bit above its own reference. Prediction committed first:
+`predictions/divergence-vs-exam.md` (`603302c`).
+
+**Names.** *Divergence* is KL(reference ‖ pack) in nats at a generated position, over the reference's top 16 tokens with both sides
+renormalised. Fireworks do not state the direction; this one is ours. *Rejection* means the pack's top token is not the reference's
+token. *Verdict differs* means the exam's pass or fail for a case differs between two packs in the committed results, load 0. It is
+not Dutta et al.'s "flips", which count correct → incorrect only.
+
+**Headline.** Per pack, the measure orders the packs as the bit widths say. Mean divergence over 57,639 generated positions is
+**0.00226** for the 8-bit and **0.173** for the 4-bit, 76.5 times as far. Fireworks' line, in their words: "we generally see that KL
+divergence of < 0.007 results in high-quality deployments". That is a rule of thumb with no table behind it, and it is not a pass
+mark here. The 8-bit sits under it, yet **7 of 83 verdicts differ** between it and its 16-bit reference. Per case, the measure does
+not tell which cases' verdicts differ. Each AUC below is the per-case mean divergence used as a score for "verdict differs", with a
+95 % bootstrap interval (10,000 resamples of cases, seed 24):
+
+| comparison (along the 16-bit path) | verdicts differ | mean divergence | rejection rate | AUC, all positions | AUC, answer positions only | AUC, count of rejections |
+|---|---|---|---|---|---|---|
+| 8-bit against 16-bit | 7 (6 fail → pass, 1 pass → fail) | 0.00226 | 1.01 % | **0.419** [0.225, 0.607] | 0.314 [0.156, 0.484] | 0.531 [0.314, 0.747] |
+| 4-bit against 16-bit | 11 (1 fail → pass, 10 pass → fail) | 0.173 | 8.59 % | **0.513** [0.318, 0.703] | 0.583 [0.429, 0.735] | 0.574 [0.411, 0.732] |
+| 4-bit against 8-bit (the 8-bit's top 16) | 16 (15 fail → pass, 1 pass → fail) | 0.174 | 8.64 % | **0.521** [0.348, 0.692] | 0.441 [0.280, 0.611] | 0.552 [0.404, 0.695] |
+
+Every interval in the main column contains 0.5. The 7 cases where the 8-bit's verdict differs from the 16-bit's rank 17, 40, 43, 46,
+50, 61 and 80 of 83 by divergence. The answer-only interval for the 8-bit (upper end 0.484) is one of nine secondary intervals,
+chosen with no prior reason, and is not a finding. The median position is near zero for every pack (8-bit 5e-9, 4-bit 1.7e-6
+nats), so a pack's mean comes from a minority of positions. Only one case (8-bit, `email-triage/newsletter-substack`) has no
+rejection at all; its verdict does not differ, as it cannot. For the 4-bit, no case is free of rejections.
+
+**Checks.** Arm R (the bf16 load with the top 16 recorded) reproduced lane 04 exactly: 0 of 83 verdicts moved, per-call token counts
+identical on 83 of 83, held-out 28/55. Gate (a): the bf16 pack forced over its own tokens returned the generation-time
+log-probability vector bit for bit at 231 of 231 positions (`mx.array_equal`) on the smoke train case (one prefill chunk, every
+position under 512). After the arms, the same check on the longest call (8,935 prompt tokens, 5 prefill chunks, 934 positions, all
+past 512; `scripts/lane24_longcheck.py`, `longcheck.json`) matched argmax, top-16 ids and top-16 bits on 934 of 934. Kill 2's floor
+is therefore 0. The forced arms run the library's own step-by-step generation loop with a fixed sampler, not lane 18's chunked
+teacher-forced pass, which mismatched at 0.56 % of positions. Every forced call yielded exactly R's tokens.
+Gate (b): peak 10.40 GB on the longest case. No kill fired. The 4-bit is the farther pack, so kill 3 did not fire either.
+
+**Decider (admission of a new local pack).** It flips only on AUC ≥ 0.80 with a lower bound above 0.60 for the 4-bit against both
+the 16-bit and the 8-bit, with the 8-bit's AUC above 0.5. All three conditions fail, so **it does not flip**. A new pack still sits
+the exam. Divergence is posted beside the exam as a description, never as a gate. Read for a pack, the number ranked the 4-bit far
+from the reference and the 8-bit near it. It did not say which answers move, and an 8-bit under Fireworks' line still changed 7 of
+83 verdicts on these exams.
+
+**Prediction against result.** Held: R's verdicts and token counts, both packs' mean divergence (8-bit 0.0005 to 0.006, 4-bit 0.03
+to 0.25), the ratio of at least 10, the 8-bit under the line and the 4-bit over it, both rejection rates (0.5 to 3 %, 6 to 20 %),
+cases with no rejection (8-bit 1, band 0 to 10; 4-bit 0, band 0 to 2), and no decider flip. Refuted: all three per-case AUCs fall
+below their bands (0.513 and 0.521 against 0.55 to 0.75; 0.419 against 0.45 to 0.70). The "loose" link the mechanism expected is not
+seen at all at this n.
+
+**What was not run.** Prefill positions. A 16-bit reference for the e4b, which does not fit this machine. GGUF packs under Ollama.
+Fireworks' own quantisation levels. No re-sit of the quantised packs: their verdicts are the committed ones, which lanes 10 and 18
+showed are reproducible on this path.
+
+Re-derive (every number in this section and the LESSONS row):
+```sh
+python3 scripts/lane24_rows.py --check                                       # stdlib; rows + committed results -> posted.json; exit 1 on drift
+python3 -m lab check results/divergence-vs-exam-ref-bf16.json   # arm R: held-out 28/55
+```
+
 ## Lane 07 rented-box: one rented GPU against the laptop, the same three exams (8 Dec 2026)
 
 **Who this is for.** The operator, deciding whether the offer's "local first" text names one rented GPU as the step up for a
