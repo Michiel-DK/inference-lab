@@ -70,6 +70,71 @@ python3 scripts/lane24_rows.py --check                                       # s
 python3 -m lab check results/divergence-vs-exam-ref-bf16.json   # arm R: held-out 28/55
 ```
 
+## Lane 23 ngram-spec: speculative decoding with no draft model, under vllm-metal (10 Dec 2026)
+
+**Who this is for.** The inference lab's speculative-decoding card and reader question C5 ("does the trick everyone talks
+about hold?"). Lane 06 turned speculation off on this laptop for a draft model. This lane covers the case with no draft
+model: vLLM's built-in `ngram` proposer drafts from the prompt and the output so far, and reads no extra weights. Origin:
+arXiv 2612.01605 (prompt-based speculative decoding for GEC, 12.24× at batch 1 on an A100; read at [F] in
+`docs/literature-2026-12-09.md`). Its PAN-SD tie-break is not in vLLM's proposer, so nothing here is about PAN-SD.
+
+**Protocol.**
+- **Prediction first.** `predictions/ngram-spec.md` was committed (`b815a37`) before any model was loaded.
+- **Arm N.** Model A `mlx-community/gemma-4-e2b-it-4bit` on lane 22's server. Setup:
+  - vllm-metal 0.34.0 and mlx 0.32.4, in `~/.venvs/lab-inf-22`, with nothing installed;
+  - `--speculative-config {"method":"ngram","num_speculative_tokens":3,"prompt_lookup_min":2,"prompt_lookup_max":4}`;
+  - concurrency 1, temperature 0, all 83 cases, graded by wilco at pin `62fcd449`.
+- **Baseline.** Lane 22's committed S1: the same server, the same command, speculation off.
+- **Bracket.** The same 6 train cases with speculation off, sat before N (b0) and after it (b1), to show the server's
+  state and today's machine.
+- **N5 was not sat.** The prediction sits it only if N does not kill, and kill 3 fired.
+
+**Headline.**
+- **Kill 3 fired. On this laptop, n-gram drafting is exact but not faster.**
+- **Speed.** N runs at **39.97 gen tok/s against S1's 42.57 (×0.939)**, and it is below 1.0 on all three exams.
+- **Verdicts and bytes.** 0 of 83 verdicts moved, and every answer is byte-identical to S1 (83 of 83).
+- **Drafting.** Acceptance is 0.503: 16,525 of 32,850 drafted tokens were kept, with a mean acceptance length of 2.51.
+- **Memory.** Peak server-group RSS was 4846.4 MB (×0.968 of S1), with swap +0.
+
+| exam | N/S1 gen tok/s | verdicts moved vs S1 |
+|---|---|---|
+| call-fields | ×0.964 | 0 |
+| email-triage | ×0.969 | 0 |
+| recap | ×0.886 | 0 |
+| **all 83** | **×0.939** | **0** (bytes equal on 83) |
+
+**What the bracket says.**
+- **The machine.** b0 ran at ×0.962 of S1 and b1 at ×0.972, and b1/b0 is ×1.01 with 0 moves. So the laptop was a few
+  percent slower than on lane 22's day, and the server did not drift across N.
+- **Against the same-day control.** On the bracket's 6 cases, N is ×0.991 of b0, so it stays below 1.0.
+
+**Where the speed goes (post-hoc, not pre-registered).**
+- **The scheduling switch.** vllm-metal forces synchronous scheduling whenever speculation is on ("Speculative decoding on
+  Metal requires synchronous scheduling; disabled async_scheduling"). S1 ran async.
+- **The probe.** bs is the same 6 cases with speculation off and `--no-async-scheduling`. It ran at ×0.859 of S1.
+- **What it shows.** On those cases, N is ×1.11 of bs. Drafting gains about 11% over plain synchronous decoding, and the
+  forced switch costs about as much. The N/S1 ratio is the pre-registered number, and it is what an operator gets by
+  turning n-gram on.
+
+**What this cannot say.**
+- It says nothing about a draft model (lane 06), the paper's GEC task or PAN-SD, or mlx-lm's own prompt lookup.
+- It covers concurrency 1 only, one laptop, one vllm-metal release and one model.
+- The KV commit probe refused three starts on 9 Dec and two on 10 Dec, before any request. Machine memory caused it,
+  with speculation on and off alike. The logs are under `docs/probes/ngram-spec/*-kv-probe.log`.
+
+**Re-derive.**
+```sh
+python3 -m lab check results/ngram-spec-gate-n-gemma-4-e2b-it-4bit.json
+python3 -m lab check results/ngram-spec-n-gemma-4-e2b-it-4bit.json
+python3 scripts/lane23_rows.py --check      # every number above, the bracket and the post-hoc bs included
+```
+
+**Reopen threshold.**
+- **Async scheduling.** A vllm-metal release that keeps async scheduling with speculation on: the post-hoc ×1.11 would
+  then be the gain to test.
+- **The proposer.** A proposer that searches the input only and breaks ties by position, as PAN-SD does.
+- **The workload.** A flow whose answers copy far more of the prompt than these exams do (acceptance well above 0.503).
+
 ## Lane 07 rented-box: one rented GPU against the laptop, the same three exams (8 Dec 2026)
 
 **Who this is for.** The operator, deciding whether the offer's "local first" text names one rented GPU as the step up for a
@@ -724,6 +789,10 @@ three totals are table rows in `experiments/RESULTS.md` at `de60f16`: 99 at :193
 - A 5- or 6-bit pack recovers ≥ 4 of the e4b's 4 → 8 gain under 9.18 GB peak; that would move the rule.
 
 ## Lane 06: speculative decoding (10 Nov 2026)
+
+**Later (lane 23, 10 Dec 2026):** with no draft model (vLLM's `ngram` proposer under vllm-metal, k = 3) speculation is
+exact here (83 of 83 answers byte-identical, 0 verdicts moved) but ×0.939 of the plain server, below 1.0 on every exam:
+speculation stays off on this laptop, n-gram too. See "Lane 23 ngram-spec" above.
 
 **Question.** Where mlx-lm supports a draft model, what tokens/s gain do the exams see, with the pass fraction unchanged?
 At temperature 0, speculative decoding must not change outputs. If it does, the harness is broken, and that is the
