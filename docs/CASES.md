@@ -1,11 +1,11 @@
 # Cases
 
-The case set is three exams from **wilco** (`~/code/Michiel-DK/agent-exam-suite`, GitHub `Michiel-DK/wilco`). They are read
+The case set is three exams from **wilco** (`~/code/Michiel-DK/agent-exam-suite`, GitHub `Michiel-DK/wilco`; the lab reads a worktree of it held at the pin, `~/code/Michiel-DK/agent-exam-suite-pin`, since 17 Dec 2026). They are read
 in place, never copied or edited, and pinned to one commit and to the sha256 of each `cases.json`. `lab run` refuses if
 wilco's HEAD is not the pin, if an exam's `evals/` or `agents/` directory has uncommitted edits, or if a `cases.json` hash
 moved (`lab/cases.py: verify_pin`; `tests/lab/test_lab.py` asserts it on a machine with the checkout).
 
-**Pin:** `62fcd449d5cb3ef7359a0a0262f0f403c929062d` (wilco `main`, 6 Nov 2026, "docs(inbox): where this repo sits under
+**Pin:** `62fcd449d5cb3ef7359a0a0262f0f403c929062d` (wilco's default branch, 6 Nov 2026, "docs(inbox): where this repo sits under
 automations-first").
 
 | exam | mode (wilco) | train | held-out | total | cases.json sha256 | cases.json last changed |

@@ -19,9 +19,10 @@ $P -m lab energy results/<run>.json --capture F --idle-start ISO --idle-end ISO 
 
 - `results/*.json` are committed evidence; a lane reads them and never regenerates them.
 - A number is posted only with the command that re-derives it.
-- No hosted model calls. mlx-lm on this machine only, cached models only (never download inside a run). The one exception on
+- No hosted model calls. mlx-lm on this machine only, cached models only (never download inside a run). The first exception on
   record is lane 09 (`predictions/hosted-baseline.md`): hosted comparison rows on the operator's go for that lane only. A new
   exception needs the same: its own committed prediction and the operator's go.
+  The second on record is lane 07 (`predictions/rented-box.md`): the same cases on one rented GPU under vLLM, on the same terms.
 - wilco is read-only and pinned (`docs/CASES.md`); moving the pin is its own commit with the new hashes.
 - Wh comes only from an operator-started `sudo powermetrics` capture (`lab/energy.py`); without one it is `null`, never 0.
 - Work in a worktree from `origin/main`; open a PR; never merge from a lane.

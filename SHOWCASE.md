@@ -138,9 +138,8 @@ python3 scripts/lane23_rows.py --check      # every number above, the bracket an
 ## Lane 07 rented-box: one rented GPU against the laptop, the same three exams (8 Dec 2026)
 
 **Who this is for.** The operator, deciding whether the offer's "local first" text names one rented GPU as the step up for a
-client who outgrows a laptop-class machine, or keeps "local only" and states what the box cost (reader question B5). Private
-level: it lands in this working repo only. Prediction committed first: `predictions/rented-box.md`, amendment of 8 Dec
-(`f625d3d`), written before any paid call.
+client who outgrows a laptop-class machine, or keeps "local only" and states what the box cost (reader question B5).
+Prediction committed first: `predictions/rented-box.md`, amendment of 8 Dec (`f625d3d`), written before any paid call.
 
 **The box.** Modal, one Nvidia L4 (24 GB), `cpu=4`, 16 GiB memory, vLLM `0.34.0` behind Modal's web endpoint (`@modal.web_server`,
 proxy auth). This replaces "Terraform or the provider's CLI" from the 16 Nov brief. The day's rates (`modal billing rates`, 8 Dec)
@@ -756,7 +755,7 @@ flow arm stays `gemma4-e2b-ctx16k`, at 76/155 on all three passes (private-flow-
 **Update, 10 Nov evening: the flow arm ran, and the rule does not carry over to it.** The operator pulled
 `gemma4:e4b-it-q8_0` at 11:14, which met the first reopen threshold below. This job built `gemma4-e4b-ctx16k-q8` from
 it (`num_ctx 16384`, digest `0f992909c10f…`). It ran private-flow-repo experiment 15-local-8bit once, with the
-prediction committed first. That repo's draft PR #50 holds the files, and its `node experiments/check.js` exits 0. The
+prediction committed first. That repo's PR #50 (merged 11 Nov 2026) holds the files, and its `node experiments/check.js` exits 0. The
 three totals are table rows in `experiments/RESULTS.md` at `de60f16`: 99 at :193, 105 at :163, 76 at :133.
 - **Pass count: 99/155.** The prediction was 107, band 102–112.
 - **Against 76** (the e2b-ctx16k arm): +23.
