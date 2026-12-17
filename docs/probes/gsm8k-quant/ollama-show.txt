@@ -1,0 +1,54 @@
+# 16 Dec 2026, after ollama create llama31-kurt-q4_0 -f Modelfile (FROM the downloaded file; no model loaded)
+$ ollama --version
+ollama version is 0.40.22
+$ ollama list | grep kurt
+llama31-kurt-q4_0:latest                                           fcc5fd456402    4.7 GB    11 minutes ago    
+$ ollama show llama31-kurt-q4_0
+  Model
+    architecture        llama                 
+    parameters          8.0B                  
+    context length      131072                
+    embedding length    4096                  
+    quantization        Q4_0                  
+    template source     gguf_chat_template    
+
+  Capabilities
+    tools         
+    completion    
+
+  Parameters
+    draft_num_predict    0                        
+    num_ctx              4096                     
+    repeat_penalty       1                        
+    stop                 "<|start_header_id|>"    
+    stop                 "<|end_header_id|>"      
+    stop                 "<|eot_id|>"             
+    temperature          0                        
+
+$ ollama show --modelfile llama31-kurt-q4_0 (comment lines dropped)
+
+FROM ~/.ollama/models/blobs/sha256-f7ebc346ecc5b4b13b4bcdd8c9ee3913a27dae2495def098babf62694e34d153
+TEMPLATE "<|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+Today Date: 26 Jul 2024
+
+<|eot_id|>
+{{- range .Messages }}<|start_header_id|>{{ .Role }}<|end_header_id|>
+
+{{ .Content }}<|eot_id|>
+{{- end }}<|start_header_id|>assistant<|end_header_id|>
+
+"
+PARAMETER num_ctx 4096
+PARAMETER repeat_penalty 1
+PARAMETER stop <|start_header_id|>
+PARAMETER stop <|end_header_id|>
+PARAMETER stop <|eot_id|>
+PARAMETER temperature 0
+PARAMETER draft_num_predict 0
+
+$ ollama show -v llama31-kurt-q4_0 | grep tokenizer.ggml.add_bos_token
+    tokenizer.ggml.add_bos_token              true                                                   
+$ shasum -a 256 <blob>
+f7ebc346ecc5b4b13b4bcdd8c9ee3913a27dae2495def098babf62694e34d153  ~/.ollama/models/blobs/sha256-f7ebc346ecc5b4b13b4bcdd8c9ee3913a27dae2495def098babf62694e34d153

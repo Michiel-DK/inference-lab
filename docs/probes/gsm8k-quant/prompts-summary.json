@@ -1,0 +1,29 @@
+{
+ "questions": 1319,
+ "requests_recorded": 1319,
+ "request_settings": [
+  {
+   "max_tokens": 256,
+   "seed": 1234,
+   "stop": [
+    "Question:",
+    "</s>",
+    "<|im_end|>"
+   ],
+   "temperature": 0.0
+  }
+ ],
+ "requests_equal_samples": true,
+ "distinct_message_hashes": 1319,
+ "longest_prompt_tokens": 1429,
+ "longest_doc_id": 961,
+ "longest_plus_256": 1685,
+ "num_ctx": 4096,
+ "smoke_doc_id": 0,
+ "smoke_expected_prompt_tokens": 972,
+ "tokenizer_from": [
+  "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit@241a666dad6cb93c8ff213d39a7f34a36bf26db4",
+  "mlx-community/Meta-Llama-3.1-8B-Instruct-8bit@142d428004044c37c441272c91316251d9aecc58"
+ ],
+ "problems": []
+}

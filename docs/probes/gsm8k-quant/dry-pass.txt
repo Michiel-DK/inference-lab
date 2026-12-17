@@ -1,0 +1,33 @@
+# Dry pass, 16 Dec 2026 (lane gsm8k-quant-1-prep): no model. All 1,319 questions through scripts/gsm8k_quant_run.py and the
+# real lm_eval v0.4.9.2 against scripts/gsm8k_quant_fake_server.py --mode half (the reference number for the 660 questions
+# with an even test index, a wrong number for the other 659: 660 / 1,319 = 50.04%), as arm-runs G sit 1, M4 sits 1 and 2,
+# M8 sit 1 (--endpoint to the fake server, so no model server and no Ollama call). Then scripts/gsm8k_quant_readout.py
+# --tokens on those rows (kept outside the repo: they are scripted, not measured). The decision lines below read scripted
+# answers and mean nothing about any model; they show the readout's wording. Readout re-run on the same rows after
+# the fix of 16 Dec (line (c) is blocked and every later line labelled when the kill clause fires).
+# Runner lines:
+#   G sit 1: 1319 questions, flexible 50.04%, strict 50.04% (= lm_eval's printed values)
+#   M4 sit 1, M4 sit 2, M8 sit 1: the same; fake server saw 5,276 requests (4 x 1,319)
+# compare M4-sit1 vs M4-sit2: 1319 of 1319 answers byte-equal, exit 0
+
+## Arm-runs (flexible-extract and strict-match exact match, percent of n; ± harness SE; Wilson 95%)
+G sit 1: n 1319; flexible 50.04 ± 1.38 [47.34, 52.73]; strict 50.04 ± 1.38 [47.34, 52.73]; floor 100.00% ok; answers reaching 256 tokens 0.00%
+M4 sit 1: n 1319; flexible 50.04 ± 1.38 [47.34, 52.73]; strict 50.04 ± 1.38 [47.34, 52.73]; floor 100.00% ok; answers reaching 256 tokens 0.00%
+M4 sit 2: n 1319; flexible 50.04 ± 1.38 [47.34, 52.73]; strict 50.04 ± 1.38 [47.34, 52.73]; floor 100.00% ok; answers reaching 256 tokens 0.00%
+M8 sit 1: n 1319; flexible 50.04 ± 1.38 [47.34, 52.73]; strict 50.04 ± 1.38 [47.34, 52.73]; floor 100.00% ok; answers reaching 256 tokens 0.00%
+
+## Sits, byte for byte
+G: 1 sit(s), nothing to compare
+M4 sit 1 vs sit 2: 1319 of 1319 byte-equal, first differing doc id None, flexible verdicts differ on 0
+M8: 1 sit(s), nothing to compare
+
+## Paired differences on sit 1 (flexible-extract, points; A - B)
+G - M4: +0.00 on n 1319; G right and M4 wrong 0, M4 right and G wrong 0; exact McNemar p 1; paired bootstrap 95% [+0.00, +0.00]; inside ±2.4
+M8 - M4: +0.00 on n 1319; M8 right and M4 wrong 0, M4 right and M8 wrong 0; exact McNemar p 1; paired bootstrap 95% [+0.00, +0.00]; inside ±2.4
+M8 - G: +0.00 on n 1319; M8 right and G wrong 0, G right and M8 wrong 0; exact McNemar p 1; paired bootstrap 95% [+0.00, +0.00]; inside ±2.4
+
+## Decision lines (predictions/gsm8k-quant.md, decides:)
+(a) their number | ours: Kurt Q4_0 GSM8K FE 75.66 (n 1,319) | G 50.04 (n 1319), -25.62 points; outside 72.4 to 78.9: their cell is not reproduced on this laptop; every later number reads "not comparable to Kurt 2601.14277"
+(b) house rule "8-bit over 4-bit on mlx-community packs": M8-M4 +0.00 [+0.00, +0.00], inside ±2.4: the rule's size does not carry over; the README rule gets that caveat in a later pull request of the operator's (not comparable to Kurt 2601.14277: the kill clause fired)
+(c) quoting a GGUF paper's 4-bit number for the MLX 4-bit pack: G-M4 +0.00 [+0.00, +0.00], inside ±2.4: G did not land on their number, so the paper's 4-bit number may not be quoted for the MLX pack; not comparable to Kurt 2601.14277
+kill clause fired: G outside 72.4 to 78.9
