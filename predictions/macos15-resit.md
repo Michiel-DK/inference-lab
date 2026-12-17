@@ -15,7 +15,7 @@ ProductName:		macOS
 ProductVersion:		27.2.1
 BuildVersion:		26B131
 $ uname -a
-Darwin MacBook-Pro-van-Michiel.local 27.2.0 Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000 arm64
+Darwin <host> 27.2.0 Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000 arm64
 $ python3 -c "import mlx.core as mx, mlx_lm; print(mx.__version__, mlx_lm.__version__); print(mx.metal.device_info())"
 0.32.2 0.31.3
 {'device_name': 'Apple M1 Pro', 'max_recommended_working_set_size': 12713115648, 'memory_size': 17179869184, 'architecture': 'applegpu_g13s', 'max_buffer_length': 9534832640, 'resource_limit': 499000}

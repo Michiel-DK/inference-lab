@@ -21,7 +21,7 @@ import urllib.request
 from pathlib import Path
 
 VENV = Path.home() / ".venvs" / "lab-inf-22"
-LAB_PY = Path.home() / ".pyenv" / "versions" / "lewagon" / "bin" / "python3"
+LAB_PY = Path(os.environ.get("LAB_PY", "python3"))   # the lab env's python (requirements.txt pins); set LAB_PY if it is not the first python3 on PATH
 SWAP_STOP_MB = 2048.0
 KV_POOL_BYTES = 2 * 1024 ** 3          # Model A: 2 GiB explicit pool (lane 20's read, section 2 row 5)
 MAX_MODEL_LEN = 16384                  # lane 02's longest call: 8,935 prompt + 4,096 generated tokens

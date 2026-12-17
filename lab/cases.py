@@ -8,7 +8,8 @@ import os
 import subprocess
 from pathlib import Path
 
-WILCO_DIR = Path(os.environ.get("LAB_WILCO_DIR", Path.home() / "code" / "Michiel-DK" / "agent-exam-suite"))
+# A worktree of agent-exam-suite held at WILCO_PIN (17 Dec 2026: the main checkout moved past the pin on 14 Dec).
+WILCO_DIR = Path(os.environ.get("LAB_WILCO_DIR", Path.home() / "code" / "Michiel-DK" / "agent-exam-suite-pin"))
 WILCO_PIN = "62fcd449d5cb3ef7359a0a0262f0f403c929062d"
 
 # sizes are what wilco's own cases.json states (counted from its "split" field at the pin), not chosen here

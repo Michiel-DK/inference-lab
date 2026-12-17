@@ -38,3 +38,6 @@ Correctness (`tests/test_geglu.py`): six shapes incl. non-multiples of the 256-t
 The sentence: "I have written one Metal kernel; it beats the compiled stock path by 1.4–1.9× at prefill sizes and does
 nothing at decode size, and I can say why." Next rung: a reduction (RMSNorm, with MLX's own fused `mx.fast.rms_norm` as
 the bar to clear), then the dequantising matmul for project 1 (`docs/projects.md`).
+
+Later (8 Nov 2026): rung 2 is not planned unless an on-device application needs it, and rungs 3 and 4 are not built. The
+README ladder has the current status.

@@ -2,14 +2,14 @@
 
 The kernels all live here. What integrates into existing repos is the *measurement* of each kernel,
 because none of the existing repos owns an inference engine: private-exam-repo, rlvr-codegen and
-restaurant-brain all talk to a model over an HTTP endpoint.
+private-documents-repo all talk to a model over an HTTP endpoint.
 
 | # | project | kernel (rung) | the number at the end | where the measurement lands | exists there already? |
 |---|---|---|---|---|---|
 | 1 | **the 27B fits in 16 GB without paging** | dequantise-inside-the-matmul for a 2-bit / ternary pack (rung 3) | peak GB and decode tok/s before/after on an exam already scored | private-exam-repo probe: re-sit J11 (`docs/probes/j11-bonsai2-27b-2026-09-30`: 17.2 GB peak, 11 tok/s prompt, 5.7 tok/s decode, pages) | yes — J11 results + the `mlx` provider |
 | 2 | **deterministic kernels** | matmul + reductions with a fixed summation order regardless of batch (rung 2–3) | a flip table that reads 0 under concurrent load | private-exam-repo `docs/probes/determinism-batch-invariance-2026-09-28/DESIGN.md` (registered, not fired) | yes — design registered |
 | 3 | **faster long-prompt prefill** | chunked flash-attention prefill (rung 4) | prompt tok/s; the long exams J11 could not run, scored on the laptop | private-exam-repo: the long exams (transcript-en, crm-followup, call-fields, recap, reply-draft) | yes — the exams |
-| 4 | **late-interaction retrieval (MaxSim)** | fused max-over-token-pair dot products, never materialising the score tensor (rung 2) | queries/s and memory at ~32k companies | mast (IDEAS S84-B3 ColBERT-style); mast is dormant and embeds through a hosted API → demo only | note only |
+| 4 | **late-interaction retrieval (MaxSim)** | fused max-over-token-pair dot products, never materialising the score tensor (rung 2) | queries/s and memory at ~32k companies | private-retrieval-repo (IDEAS S84-B3 ColBERT-style); private-retrieval-repo is dormant and embeds through a hosted API → demo only | note only |
 | 5 | **image generation on the laptop** | fused GroupNorm+SiLU, then UNet/DiT attention (rung 2 → 4) | images/s and peak memory | nowhere yet — new surface; the one project touching diffusion / ViT | no |
 | 6 | **speech front end** | mel spectrogram + encoder blocks for a Whisper-class model (rung 2) | wall s per audio minute | private-exam-repo sprint K, arm K2 ("Whisper-class via MLX or whisper.cpp"); enters only if K2 trips its kill ("large cannot finish an evening on 10 calls") — the laptop alternative to renting a GPU (K5) | planned, not run |
 
